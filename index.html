@@ -203,7 +203,7 @@ ol button:hover,ol .ted{background:var(--papir)}
 <label for="priText">Co je špatně nebo co chybí?</label><textarea id="priText" placeholder="Třeba: brána měla věž o patro vyšší. Pomůže i odkud to víš."></textarea>
 <label for="priRok">Kterého roku se to týká</label><input id="priRok" type="number" inputmode="numeric" min="1119" max="2026" step="1">
 <input id="priFoto" type="file" accept="image/*" multiple><label class="fotoT" for="priFoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20v11.500H4z"/><circle cx="12" cy="13" r="3.500"/></svg>Přidat fotky</label><div id="priFotky"></div>
-<p id="priStav" role="status"></p><div class="priT"><button class="hl" type="submit">Poslat</button><button id="priZrus" type="button">Zrušit</button></div><p class="priP">Vybereš si, kam to pošleš, třeba do Messengeru nebo e-mailem. Sám model nic neodesílá.</p></form>
+<p id="priStav" role="status"></p><div class="priT"><button class="hl" id="priPosli" type="submit">Poslat</button><button id="priJinak" type="button" hidden>Poslat zprávou</button><button id="priZrus" type="button">Zrušit</button></div><p class="priP">Text, pohled na místo a fotky se uloží správci modelu a nikde se nezveřejní. Jméno psát nemusíš.</p></form>
 <div id="priHotovo" hidden><p id="priZprava"></p><div class="priT"><button id="priUloz" class="hl" type="button">Uložit obrázky</button><button id="priKopie" type="button">Zkopírovat text</button><button id="priDalsi" type="button">Další připomínka</button><button id="priKonec" type="button">Hotovo</button></div></div></section>
 <div id="pesCekej" hidden><b>Připravuju ulice</b></div>
 <div id="chyba" hidden><p id="chText">Grafická karta model zavřela.</p><button id="znovu" type="button">Načíst znovu</button></div>
@@ -6481,19 +6481,20 @@ function vanoce(S,maly){
   if(t!==bylo){bylo=t;auta&&auta.volno(t?TR.zona:null);}}};}
 
 return {vanoce};})();
-const MOD_pripominka=(()=>{"use strict";// Připomínka k modelu: ťukneš na místo, napíšeš, co je špatně, přiložíš fotky a pošleš to, kam chceš. Bez přihlášení, nic se nikam neodesílá samo.
+const MOD_pripominka=(()=>{"use strict";// Připomínka k modelu: ťukneš na místo, napíšeš, co je špatně, přiložíš fotky a pošleš. Bez přihlášení. Uloží se do tabulky správce modelu (pripominky/apps-script.gs).
+const ULOZISTE='https://script.google.com/macros/s/AKfycby-uRtAWViIDqvWZ43qjYWUXtruuUg2Vc5U8RUg9ynlTJ7xUJYZge8_IdJmc0b6fRLH/exec';
 const $=id=>document.getElementById(id);
 function pripominka({najdi,nazev,rok,kamera,snimek,naObraz,pamet}){
  // v rámu na claude.ai nejde soubor uložit ani sdílet, tam jsou komentáře stránky
  let vRamu=false;try{vRamu=self!==top;}catch(e){vRamu=true;}if(vRamu)for(const i of['prip','pesPrip'])$(i).style.display='none';
- let P=null,F=[],cil=null,hotove=null;const D=$('pri'),B=$('priVyber'),T=$('priText'),R=$('priRok'),sdili=!!(navigator.canShare&&navigator.share);
+ let P=null,F=[],cil=null,hotove=null,bezi=false;const KAM=()=>globalThis.RVC_PRIPOMINKY||ULOZISTE;const D=$('pri'),B=$('priVyber'),T=$('priText'),R=$('priRok'),sdili=!!(navigator.canShare&&navigator.share);
  const stav=t=>{$('priStav').textContent=t||'';},adresa=()=>location.origin+location.pathname+'#p='+[P.x,P.y].map(v=>v.toFixed(1)).join(',')+'&r='+(+R.value||P.rok)+'&k='+P.k.map(v=>+v.toFixed(1)).join(',');
  const vyber=z=>{B.hidden=!z;document.body.classList.toggle('vybiram',z);cil=z?1:null;};
  const cti=v=>pamet.cti('rvc-pripominka')||v;
  // obrázek z modelu s kolečkem na vybraném místě
  function obrazek(x,y){const c=snimek(),w=c.width,h=c.height,n=document.createElement('canvas'),q=Math.min(1,1400/Math.max(w,h));n.width=Math.round(w*q);n.height=Math.round(h*q);const g=n.getContext('2d');g.drawImage(c,0,0,n.width,n.height);const p=naObraz(x,y);if(p){const X=p[0]*n.width,Y=p[1]*n.height,r=Math.max(16,n.width*.026);for(const [b,l] of[['#fff',r*.42],['#d6332a',r*.22]]){g.strokeStyle=b;g.lineWidth=l;g.beginPath();g.arc(X,Y,r,0,7);g.stroke();}}return n;}
- function otevri(x,y,jm){vyber(false);P={x,y,rok:rok(),k:kamera(),jm};hotove=null;P.o=obrazek(x,y);$('priNahled').src=P.o.toDataURL('image/jpeg',.8);$('priMisto').textContent=jm;R.value=P.rok;if(!T.value)T.value=cti('');$('priForm').hidden=false;$('priHotovo').hidden=true;stav('');foto();D.hidden=false;D.scrollTop=0;document.body.classList.add('pise');}
- const zavri=()=>{D.hidden=true;vyber(false);document.body.classList.remove('pise');};
+ function otevri(x,y,jm){vyber(false);P={x,y,rok:rok(),k:kamera(),jm};hotove=null;P.o=obrazek(x,y);$('priNahled').src=P.o.toDataURL('image/jpeg',.8);$('priMisto').textContent=jm;R.value=P.rok;if(!T.value)T.value=cti('');$('priForm').hidden=false;$('priHotovo').hidden=true;$('priJinak').hidden=true;stav('');foto();D.hidden=false;D.scrollTop=0;document.body.classList.add('pise');}
+ const zavri=()=>{if(bezi)return;D.hidden=true;vyber(false);document.body.classList.remove('pise');};
  // fotky se zmenší, ať se dají poslat i z telefonu
  async function pridej(L){for(const f of L){if(F.length>=8){stav('Víc než 8 fotek najednou se neposílá, zbytek dej do další připomínky.');break;}stav('Připravuju fotku');try{let b=null;const u=URL.createObjectURL(f);b=await new Promise((a,z)=>{const i=new Image();i.onload=()=>a(i);i.onerror=z;i.src=u;});const q=Math.min(1,2000/Math.max(b.naturalWidth,b.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(b.naturalWidth*q);c.height=Math.round(b.naturalHeight*q);c.getContext('2d').drawImage(b,0,0,c.width,c.height);URL.revokeObjectURL(u);const m=await new Promise(o=>c.toBlob(o,'image/jpeg',.86));F.push({m,u:URL.createObjectURL(m)});stav('');}catch{stav('Tuhle fotku se nepodařilo otevřít. Zkus ji uložit jako JPG.');}}foto();}
  function foto(){const l=$('priFotky');l.replaceChildren();F.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Odebrat fotku '+(i+1));const o=document.createElement('img');o.src=f.u;o.alt='Fotka '+(i+1);b.append(o);b.onclick=()=>{URL.revokeObjectURL(f.u);F.splice(i,1);foto();};l.append(b);});}
@@ -6502,7 +6503,20 @@ function pripominka({najdi,nazev,rok,kamera,snimek,naObraz,pamet}){
   const r=+R.value||P.rok,A=lam(P.jm,44,700),I=lam('Rok '+r+', souřadnice '+P.x.toFixed(1)+' / '+P.y.toFixed(1),28,500),X=lam(T.value.trim(),36,500),U=lam(adresa(),24,500);c.width=W;c.height=h+m+A.length*54+I.length*40+26+X.length*50+30+U.length*34+m;g.fillStyle='#fff';g.fillRect(0,0,W,c.height);const q=Math.max(W/o.width,h/o.height);g.save();g.beginPath();g.rect(0,0,W,h);g.clip();g.drawImage(o,(W-o.width*q)/2,(h-o.height*q)/2,o.width*q,o.height*q);g.restore();
   g.textBaseline='top';let y=h+m*.8;for(const [L,s,v,f,b] of[[A,44,700,54,'#18202e'],[I,28,500,40,'#4f596b'],[X,36,500,50,'#18202e'],[U,24,500,34,'#2546a8']]){g.font=pis(v,s);g.fillStyle=b;for(const t of L){g.fillText(t,m,y);y+=f;}y+=L===I?26:L===X?30:0;}return new Promise(k=>c.toBlob(k,'image/jpeg',.88));}
  const text=()=>`Připomínka k modelu Rakovník v čase\n${P.jm}, rok ${+R.value||P.rok}\n\n${T.value.trim()}\n\n${adresa()}`;
- async function posli(){if(!T.value.trim()){stav('Napiš ještě, co je potřeba opravit.');T.focus();return;}
+ // jeden požadavek na úložiště, při výpadku zkusí ještě dvakrát; opakované odeslání téhož úložiště pozná
+ async function volej(d){let ch;for(let i=0;i<3;i++){try{const z=new AbortController(),c=setTimeout(()=>z.abort(),60000);let v;try{v=await(await fetch(KAM(),{method:'POST',body:JSON.stringify(d),signal:z.signal})).json();}finally{clearTimeout(c);}if(v.ok)return v;ch=new Error(v.chyba);ch.odmitl=true;break;}catch(e){ch=e;await new Promise(o=>setTimeout(o,1200*(i+1)));}}throw ch;}
+ const b64=b=>new Promise((o,z)=>{const r=new FileReader();r.onload=()=>o(String(r.result).split(',')[1]);r.onerror=z;r.readAsDataURL(b);});
+ async function posli(){if(bezi)return;if(!T.value.trim()){stav('Napiš ještě, co je potřeba opravit.');T.focus();return;}
+  if(!KAM()){await predej();return;}
+  bezi=true;const b=$('priPosli');b.disabled=true;let ulozeno=false,chybi=0;P.id=P.id||'p'+[...crypto.getRandomValues(new Uint8Array(8))].map(v=>v.toString(16).padStart(2,'0')).join('');
+  try{stav('Ukládám připomínku');const L=[await new Promise(o=>P.o.toBlob(o,'image/jpeg',.84)),...F.map(f=>f.m)];
+   await volej({akce:'nova',id:P.id,text:T.value.trim().slice(0,4000),misto:P.jm,rok:+R.value||P.rok,x:+P.x.toFixed(1),y:+P.y.toFixed(1),odkaz:adresa().replace(/^[^#]*/,'https://rakovnicko.github.io/v-case/'),obrazku:L.length});ulozeno=true;
+   for(let i=0;i<L.length;i++){if(i)stav(`Ukládám fotku ${i} z ${L.length-1}`);try{await volej({akce:'obrazek',id:P.id,cislo:i,data:await b64(L[i])});}catch{if(i)chybi++;}}
+   konec(chybi?`Připomínka je uložená, ale ${chybi===1?'jedna fotka':'fotky ('+chybi+')'} se nenahrály. Zkus je poslat v další připomínce.`:'Díky, připomínka je uložená. Až se zapracuje, uvidíš to přímo v modelu.',1);
+  }catch(e){if(ulozeno)konec('Připomínka je uložená, fotky se ale nenahrály.',1);else{stav(e&&e.odmitl?e.message:'Uložit se to nepodařilo, zkontroluj signál. Text i fotky tu zůstaly.');$('priJinak').hidden=false;}}
+  finally{bezi=false;b.disabled=false;}}
+ // záloha: předat lístek jiné aplikaci nebo ho uložit do zařízení
+ async function predej(){if(!T.value.trim()){stav('Napiš ještě, co je potřeba opravit.');T.focus();return;}
   const jm=P.jm.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'misto',S=[new File([await listek()],`pripominka-${jm}.jpg`,{type:'image/jpeg'}),...F.map((f,i)=>new File([f.m],`pripominka-${jm}-foto-${i+1}.jpg`,{type:'image/jpeg'}))];hotove=S;
   const d={files:S,title:'Připomínka k modelu',text:text()};if(sdili&&navigator.canShare(d)){try{await navigator.share(d);konec('Připomínka je předaná vybrané aplikaci. Jestli tam zpráva ještě čeká na odeslání, dokonči to v ní.',1);return;}catch(e){if(e&&e.name==='AbortError'){stav('Nic se neodeslalo. Text i fotky tu zůstaly.');return;}}}
   konec('Tenhle prohlížeč neumí poslat fotky rovnou. Ulož si je a přilož ke zprávě nebo e-mailu, text připomínky je na prvním obrázku.',0);}
@@ -6513,7 +6527,7 @@ function pripominka({najdi,nazev,rok,kamera,snimek,naObraz,pamet}){
  $('priDalsi').onclick=()=>{smaz();zavri();zacni();};$('priKonec').onclick=()=>{smaz();zavri();};
  T.addEventListener('input',()=>pamet.uloz('rvc-pripominka',T.value));$('priFoto').addEventListener('change',e=>{pridej([...e.target.files]);e.target.value='';});
  D.addEventListener('paste',e=>{const L=[...(e.clipboardData&&e.clipboardData.files||[])].filter(f=>f.type.startsWith('image/'));if(L.length){e.preventDefault();pridej(L);}});
- D.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')zavri();});D.addEventListener('keyup',e=>e.stopPropagation());$('priX').onclick=zavri;$('priZrus').onclick=zavri;$('priVyberX').onclick=()=>vyber(false);$('priForm').addEventListener('submit',e=>{e.preventDefault();posli();});$('priJine').onclick=()=>{D.hidden=true;document.body.classList.remove('pise');vyber(true);};
+ D.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')zavri();});D.addEventListener('keyup',e=>e.stopPropagation());$('priX').onclick=zavri;$('priZrus').onclick=zavri;$('priVyberX').onclick=()=>vyber(false);$('priForm').addEventListener('submit',e=>{e.preventDefault();posli();});$('priJinak').onclick=predej;$('priJine').onclick=()=>{if(bezi)return;D.hidden=true;document.body.classList.remove('pise');vyber(true);};
  const zacni=()=>{vyber(true);};
  return {get ceka(){return !!cil;},zacni,otevri,misto(z){if(z.nic)return;otevri(z.x,z.y,nazev(z));},get otevreno(){return !D.hidden;},listek,text,pridej};}
 // odkaz z připomínky: #p=x,y&r=rok&k=x,y,d,az,el,z otevře model na stejném místě
