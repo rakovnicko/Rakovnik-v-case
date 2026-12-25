@@ -5810,6 +5810,8 @@ return {vanoce};})();
 const MOD_pripominka=(()=>{"use strict";// Připomínka k modelu: ťukneš na místo, napíšeš, co je špatně, přiložíš fotky a pošleš to, kam chceš. Bez přihlášení, nic se nikam neodesílá samo.
 const $=id=>document.getElementById(id);
 function pripominka({najdi,nazev,rok,kamera,snimek,naObraz,pamet}){
+ // v rámu na claude.ai nejde soubor uložit ani sdílet, tam jsou komentáře stránky
+ let vRamu=false;try{vRamu=self!==top;}catch(e){vRamu=true;}if(vRamu)for(const i of['prip','pesPrip'])$(i).style.display='none';
  let P=null,F=[],cil=null,hotove=null;const D=$('pri'),B=$('priVyber'),T=$('priText'),R=$('priRok'),sdili=!!(navigator.canShare&&navigator.share);
  const stav=t=>{$('priStav').textContent=t||'';},adresa=()=>location.origin+location.pathname+'#p='+[P.x,P.y].map(v=>v.toFixed(1)).join(',')+'&r='+(+R.value||P.rok)+'&k='+P.k.map(v=>+v.toFixed(1)).join(',');
  const vyber=z=>{B.hidden=!z;document.body.classList.toggle('vybiram',z);cil=z?1:null;};
