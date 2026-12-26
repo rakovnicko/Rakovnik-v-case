@@ -1,6 +1,18 @@
 [
  {
   "dne": "2026-12-26",
+  "cas": "19:10",
+  "nazev": "Zajdi na pivo a projdi se starým Rakovníkem",
+  "body": [
+   "V modelu je deset rakovnických hospod. Do tří se dá vejít: Na Střelnici, U Černého orla a U Zlatého hroznu. Sedneš si ke stolu, vybereš pivo a jídlo a pak piješ a jíš. Najdeš je v seznamu míst pod Hospodami.",
+   "V 19. století jezdí městem koňské povozy a kočáry, ve 20. století přibývají první auta, náklaďáky, motorky a kola. Lidé nosí oblečení podle doby a domy na náměstí mají dobové výkladce.",
+   "Nádražní, Vysoká, Palackého a Poštovní mají fasády podle skutečnosti. Dlažba, asfalt, prašné cesty a tráva jsou v centru mnohem podrobnější.",
+   "Větší z koní u bývalé knihovny leží od 25. prosince 2026 na zemi. Můžeš si u něj zanadávat na řidiče a hlášky jsou nově namluvené, i u čtenáře a Sisyfa.",
+   "Pod otazníkem je záložka Podpořit s QR kódem."
+  ]
+ },
+ {
+  "dne": "2026-12-26",
   "cas": "12:00",
   "nazev": "Nakrm kačenky a projdi dřevěnými branami",
   "body": [
