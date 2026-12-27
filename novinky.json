@@ -1,6 +1,19 @@
 [
  {
   "dne": "2026-12-27",
+  "cas": "06:50",
+  "nazev": "Pohodlnější ovládání na telefonu a nová radnice, Slavia, pasáž a policie",
+  "body": [
+   "Na telefonu chodíš tažením palce v levé půlce obrazovky. Kousek je chůze, naplno běh. Tlačítko na chůzi už není potřeba.",
+   "Časová osa jde sbalit do průhledné šipky dole. Klepni na ni nebo za ni zatáhni.",
+   "Při procházce se samy pustí ruchy okolí: vítr, ptáci, auta, voda, v létě v noci cvrčci.",
+   "Název místa se ukáže jen na pět vteřin a minimapa je menší.",
+   "Karta místa má nový vzhled a jde sbalit do malého štítku. Klepnutí do prázdna už žádnou bublinu neotevře.",
+   "Radnice a domy kolem ní, Slavia, pasáž Korzo a policie na náměstí jsou nově vymodelované. Pasáží se dá projít až do dvora."
+  ]
+ },
+ {
+  "dne": "2026-12-27",
   "cas": "02:30",
   "nazev": "Místa z průvodce podle skutečnosti, větší svět a tanec",
   "body": [
