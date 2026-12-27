@@ -1,6 +1,17 @@
 [
  {
   "dne": "2026-12-27",
+  "cas": "07:43",
+  "nazev": "Na telefonu víc místa pro hru",
+  "body": [
+   "Název místa a rok se ukážou nahoře vedle ikonek.",
+   "Štítky s místem a předčítáním jsou menší a posunuly se hned pod ikonky. Když patří ke stejnému místu, zbude z předčítání jen reproduktor.",
+   "Zpátky na mapu je teď ikonka mapy vpravo nahoře.",
+   "Sbalená karta místa je nižší."
+  ]
+ },
+ {
+  "dne": "2026-12-27",
   "cas": "07:25",
   "nazev": "Chůze na iPhonu opravená, tlačítko Běh a čistší obraz",
   "body": [
