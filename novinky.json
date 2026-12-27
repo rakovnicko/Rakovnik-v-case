@@ -1,6 +1,17 @@
 [
  {
   "dne": "2026-12-27",
+  "cas": "07:25",
+  "nazev": "Chůze na iPhonu opravená, tlačítko Běh a čistší obraz",
+  "body": [
+   "Na iPhonu se dalo táhnout palcem, ale postava zůstala stát. Teď jde hned, jak zatáhneš.",
+   "Vpravo dole přibylo tlačítko Běh. Zapneš ho klepnutím a postava běží, dokud ho nevypneš.",
+   "Ze stromů zmizely černé tečky a mřížka v listí.",
+   "Některé domy, ploty a zastávky měly přes sebe dvě stejné plochy a obraz na nich šuměl. Opraveno v celém městě."
+  ]
+ },
+ {
+  "dne": "2026-12-27",
   "cas": "06:50",
   "nazev": "Pohodlnější ovládání na telefonu a nová radnice, Slavia, pasáž a policie",
   "body": [
