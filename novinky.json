@@ -1,6 +1,16 @@
 [
  {
   "dne": "2026-12-29",
+  "cas": "13:10",
+  "nazev": "Stížnosti na hřiště a hlasy v podnicích",
+  "body": [
+   "U každého dětského hřiště si můžeš postěžovat. Celkem je dvanáct hlášek, na každém hřišti zazní tři.",
+   "Strážmistr na policejní stanici, lékárnice u okénka i výčepní v hospodě teď mluví nahlas.",
+   "Tvoje postava odpovídá mužským, nebo ženským hlasem podle toho, za koho hraješ."
+  ]
+ },
+ {
+  "dne": "2026-12-29",
   "cas": "10:15",
   "nazev": "Lékárna, policie, myčka a přehlednější mapa",
   "body": [

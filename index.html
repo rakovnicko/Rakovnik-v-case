@@ -384,6 +384,36 @@ const SVET_GL=`varying vec3 vS;uniform sampler2D uSvet;
     float s=1.+.35*smoothstep(4e3,5e4,D);K=max(vec3(.005),mix(vec3(dot(K,vec3(.3,.55,.15))),K,s));return mix(max(O+dr*f*vo,O*.35),max(K+dn*f*vo,K*.4),k);}`;
 
 return {SVET_R,svet,SVET_GL};})();
+const MOD_hlasky=(()=>{"use strict";// Namluvené věty (ElevenLabs): hráč mluví hlasem své postavy (Vojta, nebo Nikol se souborem s předponou z-), strážmistr a výčepní jsou Vojta, lékárnice Nikol. Soubory nahravky/hlaska-<klíč>.mp3, texty k namluvení vypíše skripty/hlasky_texty.ts.
+// věty hráče začínají klíčem ja-; stížnosti hrist-
+const HRISTE=[
+ 'Pískoviště bez písku. Takže vlastně jen prkna kolem hlíny.',
+ 'Písku je tu tak málo, že ho víc odneseme domů v botách, než co tu zbude.',
+ 'Oplocení? To jsem tady já s roztaženýma rukama.',
+ 'Míč letí na silnici a dítě za ním. Plot by stál míň než moje nervy.',
+ 'Tahle prolézačka je ještě za komunistů. A už tehdy byla na opravu.',
+ 'Na sochu za deset milionů se peníze našly. Na kyblík písku se pořád hledají.',
+ 'Sochy máme na každém rohu. Škoda, že se na nich nedá houpat.',
+ 'Houpačka pro batole? Tu by člověk v Rakovníku hledal dýl než místo na parkování.',
+ 'Psi na dětské hřiště nesmí. Jenže tenhle neumí číst a jeho páníček to jen tají.',
+ 'Na Facebooku je pod hřištěm přes sto komentářů. Houpačka z nich zatím nevyrostla.',
+ 'Když prší, není s dětmi kam jít. Doma pak máme lezeckou stěnu ze skříně.',
+ 'Děti se ptají, kdy bude nové hřiště. Říkám jim, že ho stihnou se svými dětmi.'];
+const LEK={dobry:'Dobrý den, co pro vás můžu udělat?',vybrali:'Dobrý den, tak co jsme vybrali?',uklidim:'Nevadí, uklidím to. Kdybyste si to rozmysleli, jsem tady.',kod:'Nadiktujte mi prosím kód.',zase:'Zase vy? Tak znovu ten kód.',dekuju:'Děkuju. A ať vám to pomůže.',trapi:'Copak vás trápí?',
+ kody:[['Á, dva, B, šest, něco','Něco je bohužel moc krátké. Ale podle občanky to najdu, léky vám připravím.'],['Mám ho v telefonu, ale ten je vybitý','Klasika. Nabíječku tu nevydáváme ani na předpis, najdu vás podle občanky.'],['Doktorka to psala rukou','Rukou? To už luštíme jen o svátcích. Stačí občanka.']],
+ rady:[['Bolí mě v krku','Pastilky jsou v regálu u výlohy. Kdyby to do pár dní nepřešlo, zajděte k doktorovi.'],['Bolí mě záda','Mast je v regálu Bolest. A zkuste vstát od té obrazovky, to je zadarmo.'],['Bolí mě, kolik to stojí','Na to máme jen kapesníky. Velké balení za 39 korun.']]};
+const HOS={vitej:'Vítej, co si dáš?',bude:'Co to bude?',jidlo:'A k pivu? Vyber si něco k jídlu.',sedni:'Sedni si ke stolu, donesu ti to.',zdravi:'Tak na zdraví.',chut:'Tak na zdraví a dobrou chuť.',jeste:'Dáš si ještě jedno?'};
+const HOSJA={ono:'To je ono.',dopito:'A je dopito.',mnam:'Mňam, to je dobrota.',vyborne:'Výborné.',dosta:'Snědeno do posledního sousta.'};
+const POL={dobry:'Dobrý den. Kdo, co, kdy a komu? A musí to být zrovna dneska?',zase:'Vy zase? Tak povídejte.',tusil:'Já to tušil. Co dál?',vse:'To už jste nahlásili úplně všechno. Chcete rovnou služební průkaz?'};
+const JA={nashle:'Děkuju, na shledanou.',recept:'Mám eRecept.',porad:'Poraďte mi.'};
+const ZAKL=['nahravky/hlaska-','https://rakovnicko.github.io/Rakovnik-v-case/nahravky/hlaska-'];let A=null,F=[],k=null,z=0,Z=null;
+function dal(){k=F.shift()||null;if(!k)return;z=0;A.src=ZAKL[0]+k+'.mp3';A.play().catch(()=>{});}
+const mluvi=()=>!!k&&!!A&&!A.paused;
+function ticho(){F=[];k=null;if(A)A.pause();}
+// L: klíče, které se přehrají za sebou; prázdné se přeskočí
+function pust(ZVU,HR_,...L){ticho();if(!ZVU.C||ZVU.ztis)return;if(!A){A=new Audio();A.addEventListener('ended',dal);A.addEventListener('error',()=>{if(!k)return;if(!z){z=1;A.src=ZAKL[1]+k+'.mp3';A.play().catch(()=>{});}else dal();});}Z=HR_;F=L.filter(Boolean).map(q=>/^(ja|hrist)-/.test(q)&&HR_&&HR_.zena?'z-'+q:q);dal();}
+
+return {HRISTE,LEK,HOS,HOSJA,POL,JA,mluvi,ticho,pust};})();
 const MOD_stavitel=(()=>{"use strict";// Malý stavitel sítí pro vodu, mosty a vlaky. Souřadnice x, y, z nahoru; barva k = [materiál, r, g, b] podle web/sochy.js.
 function stavitel(THREE,lin){const P=[],N=[],C=[],M=[],BR=new Map();let ot=null;
  const br=k=>{let c=BR.get(k);if(!c){c=lin(k.slice(1,4));BR.set(k,c);}return c;};
@@ -3987,6 +4017,8 @@ function roviny(h0){const B=[],M=new Map(),N=40;for(const [x,y,l,w,deg,p,vod,zz,
 const naHristi=(x,y)=>ROVINY.some((q,i)=>{if(i<2||q[2]===13||q[0]<-1650)return false;const dx=x-q[0],dy=y-q[1],c=Math.cos(q[4]*RAD),s=Math.sin(q[4]*RAD);return Math.abs(dx*c+dy*s)<q[2]/2+.5&&Math.abs(-dx*s+dy*c)<q[3]/2+.5;});
 
 const BI=[0,236,236,230],ZLU=[0,226,186,70],MODC=[0,60,110,176],CER=[0,24,24,26],CR=[0,196,38,34],ZEL=[7,38,92,62],OC=[7,150,154,156],BET=[6,176,170,158],DR=[9,150,92,46],DRT=[9,104,64,36],PIS=[3,216,196,158],ANT=[13,86,122,62],UTR=[13,112,130,92],TAR=[0,168,74,62],MTAR=[0,64,102,152],ASF=[6,138,134,128],ANTUKA=[0,196,112,74],GUM=[0,74,76,82],TRAVA=[13,96,116,62],TRAVB=[13,108,128,72];
+// dětská hřiště, u kterých si jde při procházce postěžovat (cinnosti.js): [x, y, dosah, rok]
+const DETSKA=[];
 function hriste(S,{mat,maly,mob}){const {THREE,scene,hgt,tOf,lin}=S,SK=[],KAR=[],nah=(i,k=0)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v);};
  const mc=mat.clone();mc.onBeforeCompile=mat.onBeforeCompile;mc.customProgramCacheKey=()=>'sochyPl';mc.polygonOffset=true;mc.polygonOffsetFactor=-2;mc.polygonOffsetUnits=-4;
  const lm=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.62,depthWrite:false});
@@ -4175,7 +4207,7 @@ function hriste(S,{mat,maly,mob}){const {THREE,scene,hgt,tOf,lin}=S,SK=[],KAR=[]
  pridej('mini',-1556.7,638.2,-24.5,1985,50,600,m=>{for(let i=0;i<18;i++){const u=-36+(i%6)*14.4+3*nah(i),v=-18+Math.floor(i/6)*17+4*(nah(i,2)-.5),g=90+30*(nah(i,3)-.5),o=m.os(u,v,g),k=[0,86,128,96];o.kv(-3.1,3.1,-.5,.5,-.1,.10,k);for(const e of[-.54,.54])o.kv(-3.1,3.1,e-.05,e+.05,-.1,.22,CR);o.kv(3.1,3.2,-.6,.6,-.1,.22,CR).tr([[3.7,0,0],[3.7,0,.1]],.7,k,18);if(i%3===0)o.kv(.2,.5,-.5,-.15,.1,.4,ZLU).kv(.2,.5,.15,.5,.1,.4,ZLU);else if(i%3===1){for(const s of[-1,1])o.ctyr([[.4*s+.4,-.5,.11],[.4*s+.4,.5,.11],[.4,.5,.36],[.4,-.5,.36]],[0,110,150,120]);}else o.tr([[.6,-.5,.1],[.6,-.35,.5],[.6,.35,.5],[.6,.5,.1]],.03,ZLU,6);}});
  karta('Minigolf Rakovník',-1556.7,638.2,-24.5,40,28,1,1985,'Areál minigolfu je z OpenStreetMap, rozmístění a tvar drah jsou jen odhad.','rok neznáme',{d:110,az:330,el:30,z:0});
  // ----- dětská hřiště na sídlištích: prvky, které zná mapa, zbytek podle leteckého snímku
- const det=(id,x,y,d,od,r,f)=>pridej(id,x,y,d,od,r,480,f);
+ const det=(id,x,y,d,od,r,f)=>{DETSKA.push(id==='dh5'?[-173.7,592.4,26,od]:[x,y,Math.max(11,r),od]);pridej(id,x,y,d,od,r,480,f);};DETSKA.length=0;DETSKA.push([198.6,-250.5,17,2010]);
  det('dh1',-790,276,0,2010,24,m=>{lanovka(m,-1.3,-3.1,70.3,23.6);pisek(m,16,-4,3.4,2.6,20,1);houpacka(m,15.7,-3.8,24,{kmen:0,h:2.3,k:CR});kopule(m,17.9,-9.6,1.6,MODC);kopule(m,-1.3,15.7,1.5,CR);pingpong(m,-10.6,19.1,56);lavicka(m,8,4,20);lavicka(m,-6,12,110);});
  det('dh2',-586,259,0,2010,18,m=>{pisek(m,1.4,3.7,8,4.8,24,2);vezicka(m,-1.5,2.5,24,{});vezicka(m,3.6,4.8,204,{barvy:0});vahadlo(m,-1.5,12,30);hrazda(m,-8.6,-10.8,20);m.os(5.2,-4.1,30).kv(-1.8,1.8,-.09,.09,.3,.44,DR).kv(-1.5,-1.3,-.1,.1,0,.3,DRT).kv(1.3,1.5,-.1,.1,0,.3,DRT);lavicka(m,8,8,200);lavicka(m,-9,3,120);});
  karta('Dětské hřiště v Hlavačově ulici a okolí',-584.6,262.7,24,7.3,4.3,2.6,2010,'Herní sestava, houpadlo, hrazdy a kladina mezi panelovými domy. Místa prvků jsou z OpenStreetMap, tvary jsou zjednodušené.','rok neznáme',{d:40,az:20,el:24,z:.5});
@@ -4207,7 +4239,7 @@ function hriste(S,{mat,maly,mob}){const {THREE,scene,hgt,tOf,lin}=S,SK=[],KAR=[]
  function kresli(T,kx,ky,d){let nove=0,zb=0;const pes=typeof document!=='undefined'&&document.body.classList.contains('pesky');for(const s of SK){const r=Math.hypot(s.x-kx,s.y-ky),vid=!(pes&&s.id==='vysM')&&T>=s.t0&&r-s.r<Math.max(s.lim*.45,d*.9)&&d<s.lim;if(vid&&!s.m){if(nove){zb=1;continue;}postav(s);nove=1;}if(s.m)for(const o of s.m){const v=vid&&(!o.sit||d<(maly?110:190));if(o.visible!==v){o.visible=v;zb=zb||0;}}}return nove+zb;}
  return {kresli,KAR,SK};}
 
-return {KOSE,ROVINY,roviny,naHristi,hriste,CVIK};})();
+return {KOSE,ROVINY,roviny,naHristi,DETSKA,hriste,CVIK};})();
 const MOD_brod=(()=>{"use strict";// Voda z map let 1250 a 1841 (voda.png) pro chůzi: hloubka u břehu, aby do rybníků nevcházeli chodci ani povozy a postava se v nich brodila. K tomu rákosí a lekníny.
 async function mapaVody(url){const im=new Image();im.src=url;await im.decode();const W=2048,cv=document.createElement('canvas');cv.width=cv.height=W;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,W);const d=g.getImageData(0,0,W,W).data,M=[0,1,2].map(k=>{const a=new Uint8Array(W*W);for(let i=0;i<W*W;i++)a[i]=d[i*4+k];return a;});cv.width=cv.height=1;
  const half=h=>{const e=h>>10&31,m=h&1023,s=h&32768?-1:1;return e===0?s*m*2**-24:e===31?s*1e9:s*(1+m/1024)*2**(e-15);};
@@ -8074,6 +8106,7 @@ const MOD_stanice=(()=>{"use strict";// Policejní stanice na Husově náměstí
 const {figura,stoj,mixP}=MOD_figury;
 const {lin}=MOD_lide;
 const {oblecNPC}=MOD_hrac;
+const {pust,ticho,mluvi,POL}=MOD_hlasky;
 const PI=Math.PI,mez=(v,a,b)=>v<a?a:v>b?b:v,hl=(a,b,x)=>{const t=mez((x-a)/(b-a),0,1);return t*t*(3-2*t);};
 // ---------- rozhovor u pultu: kdo mluví, co říká a tlačítka s odpověďmi; používá ho i lékárna
 function rozhovor($){let E=null,F=null,klik=0;const el=()=>{if(E)return E;E=document.createElement('div');E.id='rozh';E.hidden=true;E.setAttribute('role','dialog');E.setAttribute('aria-label','Rozhovor');E.innerHTML='<div class="kdo"></div><div class="co" aria-live="polite"></div><div class="odp"></div>';$('pesHud').append(E);E.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();const n=performance.now();if(n-klik<220)return;klik=n;if(F)F(+b.dataset.i);});
@@ -8151,29 +8184,30 @@ const stanice={od:1991,zved:.42,okno:[0,-2.35,1.75,1.1],
   b.box(PX+.12,-.42,1.07,PX+.34,.12,1.085,[246,246,240]).box(PX+.1,-.36,1.085,PX+.32,.02,1.095,[250,250,246]).valec(PX+.2,.36,1.07,1.16,.04,[236,236,232],{m:3}).valec(PX+.2,-.72,1.07,1.10,.035,MO,{m:3}).valec(PX+.2,-.72,1.10,1.17,.012,TM,{m:3});b.valec(PX-.05,1.2,1.07,1.10,.06,[206,170,70],{m:3,r1:.05}).valec(PX-.05,1.2,1.10,1.13,.014,TM,{m:3});
   for(const [x,y] of[[1.6,-1.9],[1.6,1.2],[4.9,-1.9],[4.9,1.2]]){b.box(x-.6,y-.15,H-.05,x+.6,y+.15,H-.012,[250,250,246],{m:4});b.lampa(x,y,H-.12,.95,[1,.98,.94]);}
   b.box(3.3,.0,-1,3.31,.01,-.99,TM);}};
-function stanovani({S,r,CH,HR_,ZVU,$,MALY,obal,titul,rada,DOTYK}){const P=CH.P,RZ=rozhovor($),KDE=[2.42,-.15],ST=[3.95,-.12];let t=0,on=false,hov=false,mluv=0,pise=0,co=null,kr=0;const HOT=new Set();try{for(const k of JSON.parse(localStorage.getItem('rvc-hlaseni')||'[]'))HOT.add(k);}catch{}
+function stanovani({S,r,CH,HR_,ZVU,$,MALY,obal,titul,rada,DOTYK}){const P=CH.P,RZ=rozhovor($),KDE=[2.42,-.15],ST=[3.95,-.12];let t=0,on=false,hov=false,mluv=0,pise=0,co=null,kr=0,nash=0;const HOT=new Set();try{for(const k of JSON.parse(localStorage.getItem('rvc-hlaseni')||'[]'))HOT.add(k);}catch{}
  const uloz=()=>{try{localStorage.setItem('rvc-hlaseni',JSON.stringify([...HOT]));}catch{}};
  const F=clovek(S,{kdo:4,c1:0x27406e,c2:0x1a2338,c3:0x4a3524,MALY,obal});{const [x,y]=r.svet(...ST);Object.assign(F.P,{x,y,z:r.Z0,yz:r.Z0,te:r.smer(-1,0),sm:0});r.KO.LID.push([x,y,.3,0]);}
  const C_=()=>ZVU.C;function tuk(f,g,d){const C=C_();if(!C)return;const o=C.createOscillator(),e=C.createGain(),q=C.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,q);o.frequency.exponentialRampToValueAtTime(f*.5,q+d);e.gain.setValueAtTime(g,q);e.gain.exponentialRampToValueAtTime(.0004,q+d);o.connect(e).connect(ZVU.ven);o.start(q);o.stop(q+d+.02);}
  const razitko=()=>{tuk(150,.55,.16);setTimeout(()=>tuk(95,.4,.2),40);},papir=()=>{const C=C_();if(!C)return;const n=C.sampleRate*.22|0,B=C.createBuffer(1,n,C.sampleRate),d=B.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(i/n*PI)*(.4+.6*Math.random());const s=C.createBufferSource(),f=C.createBiquadFilter(),e=C.createGain();s.buffer=B;f.type='bandpass';f.frequency.value=3600;e.gain.value=.10;s.connect(f).connect(e).connect(ZVU.ven);s.start();};
- const KDO='Strážmistr za přepážkou',rekni=(h,L,f)=>{mluv=Math.min(4.5,1+h.replace(/<[^>]*>/g,'').length*.04);RZ.ukaz(KDO,h,L,f);};
- function zacniHovor(){if(hov)return;hov=true;const [x,y]=r.svet(...KDE),az=r.smer(1,0);HR_.PH.michej(.35);CH.rezim('sed',{cilP:[x,y,r.Z0,az],vstan:konecHovoru,akce:null,poza:dt=>({...stoj(t),hy:.06*Math.sin(t*.6)})});Object.assign(P,pohledPultu(az));$('pesNavod').hidden=true;menu(HOT.size?'Vy zase? Tak povídejte.':'Dobrý den. Kdo, co, kdy a komu? A musí to být zrovna dneska?');}
- function konecHovoru(){if(!hov)return;hov=false;RZ.zavri();co=null;HR_.PH.michej(.35);if(P.rezim)CH.rezim(null);P.niz=0;P.z=P.yz=r.Z0;P.d0=2.6;}
- function menu(h){co=null;rekni(h,[...ZLOCINY.map(z=>({t:z.n,tr:HOT.has(z.id)?'hot':''})),{t:'Nic, na shledanou',tr:'pryc'}],i=>{if(i>=ZLOCINY.length){konecHovoru();return;}co=ZLOCINY[i];kr=0;papir();otazka('');});}
- function otazka(pred){const [q,...O]=co.k[kr];rekni((pred?'<p>'+pred+'</p>':'')+'<p>'+q+'</p>',O.map(o=>o[0]),i=>{pise=1.6;const od=O[i][1];kr++;if(kr<co.k.length)otazka(od);else zapis(od);});}
- function zapis(od){const z=co,novy=!HOT.has(z.id);HOT.add(z.id);uloz();setTimeout(razitko,650);pise=1.2;const n=HOT.size,vse=n>=ZLOCINY.length;rekni('<p>'+od+'</p><div class="prot"><b>Úřední záznam č. '+(158+ZLOCINY.indexOf(z))+'</b><dl><dt>Věc</dt><dd>'+z.z[0]+'</dd><dt>Zjištěno</dt><dd>'+z.z[1]+'</dd><dt>Opatření</dt><dd>'+z.z[2]+'</dd></dl><i>VYŘÍZENO</i></div>',['Nahlásit ještě něco','Děkuju, na shledanou'],i=>{if(i)konecHovoru();else menu(vse?'To už jste nahlásili úplně všechno. Chcete rovnou služební průkaz?':'Já to tušil. Co dál?');});
+ const KDO='Strážmistr za přepážkou',H=(...L)=>pust(ZVU,HR_,...L),rekni=(h,L,f)=>{mluv=Math.min(4.5,1+h.replace(/<[^>]*>/g,'').length*.04);RZ.ukaz(KDO,h,L,f);};
+ function zacniHovor(){if(hov)return;hov=true;const [x,y]=r.svet(...KDE),az=r.smer(1,0);HR_.PH.michej(.35);CH.rezim('sed',{cilP:[x,y,r.Z0,az],vstan:konecHovoru,akce:null,poza:dt=>({...stoj(t),hy:.06*Math.sin(t*.6)})});Object.assign(P,pohledPultu(az));$('pesNavod').hidden=true;const zn=HOT.size?'zase':'dobry';menu(POL[zn]);H('pol-'+zn);}
+ function konecHovoru(){if(!hov)return;hov=false;if(!nash)ticho();nash=0;RZ.zavri();co=null;HR_.PH.michej(.35);if(P.rezim)CH.rezim(null);P.niz=0;P.z=P.yz=r.Z0;P.d0=2.6;}
+ function menu(h){co=null;rekni(h,[...ZLOCINY.map(z=>({t:z.n,tr:HOT.has(z.id)?'hot':''})),{t:'Nic, na shledanou',tr:'pryc'}],i=>{if(i>=ZLOCINY.length){H('ja-nashle');nash=1;konecHovoru();return;}co=ZLOCINY[i];kr=0;papir();otazka('');H('ja-'+co.id,'pol-'+co.id+'-0');});}
+ function otazka(pred){const [q,...O]=co.k[kr];rekni((pred?'<p>'+pred+'</p>':'')+'<p>'+q+'</p>',O.map(o=>o[0]),i=>{pise=1.6;const od=O[i][1],K='-'+kr+'-'+i,I=co.id;kr++;if(kr<co.k.length)otazka(od);else zapis(od);H('ja-'+I+K,'pol-'+I+K,kr<co.k.length?'pol-'+I+'-'+kr:'');});}
+ function zapis(od){const z=co,novy=!HOT.has(z.id);HOT.add(z.id);uloz();setTimeout(razitko,650);pise=1.2;const n=HOT.size,vse=n>=ZLOCINY.length;rekni('<p>'+od+'</p><div class="prot"><b>Úřední záznam č. '+(158+ZLOCINY.indexOf(z))+'</b><dl><dt>Věc</dt><dd>'+z.z[0]+'</dd><dt>Zjištěno</dt><dd>'+z.z[1]+'</dd><dt>Opatření</dt><dd>'+z.z[2]+'</dd></dl><i>VYŘÍZENO</i></div>',['Nahlásit ještě něco','Děkuju, na shledanou'],i=>{if(i){H('ja-nashle');nash=1;konecHovoru();}else{const zn=vse?'vse':'tusil';menu(POL[zn]);H('pol-'+zn);}});
   if(novy)titul(vse?'Pět z pěti, čestný oznamovatel města':'Nahlášeno '+n+' z '+ZLOCINY.length,vse?'Máš nahlášeno všechno!':'Sepsáno');}
  const uPultu=()=>{const [x,y]=r.dovnitr(P.x,P.y);return x>1.7&&x<3&&y>-2.2&&y<1.5;};
  return {den:.8,ex:1,odev:0,uvod:['Kdo, co, kdy a komu?',r.M.n],napoveda:'Přijď k <b>přepážce</b> a nahlas zločin. Je jich pět a všechny jsou vymyšlené.',
   ven:()=>{const [u,v]=r.dovnitr(P.x,P.y);return u<1.05&&Math.abs(v)<1.05;},nabidka:()=>hov?null:uPultu()?['hlasit','Nahlásit zločin']:null,udelej(k){if(k!=='hlasit')return false;zacniHovor();return true;},
   zacni(){on=true;},konec(){on=false;if(hov)konecHovoru();RZ.zavri();F.skryj();},get stav(){return {hov,co:co&&co.id,kr,hot:[...HOT]};},_hovor:zacniHovor,
-  krok(dt){t+=dt;if(hov&&P.rezim!=='sed'){hov=false;RZ.zavri();}mluv=Math.max(0,mluv-dt);pise=Math.max(0,pise-dt);const [u,v]=r.dovnitr(P.x,P.y),cil=r.smer(u-ST[0],v-ST[1]),bl=u<3,d=((cil-F.P.te+540)%360+360)%360-180;if(bl&&!pise)F.P.te+=d*(1-Math.exp(-dt*2.2));
+  krok(dt){t+=dt;if(hov&&P.rezim!=='sed'){hov=false;ticho();RZ.zavri();}mluv=mluvi()?Math.max(.2,mluv-dt):Math.max(0,mluv-dt);pise=Math.max(0,pise-dt);const [u,v]=r.dovnitr(P.x,P.y),cil=r.smer(u-ST[0],v-ST[1]),bl=u<3,d=((cil-F.P.te+540)%360+360)%360-180;if(bl&&!pise)F.P.te+=d*(1-Math.exp(-dt*2.2));
    const m=mluv>0?1:0,p=hl(0,.35,pise),q={...stoj(t),hn:.05*m*Math.sin(t*7)+.34*p,hy:.05*Math.sin(t*.7),ruce:[[.50+.16*m*Math.max(0,Math.sin(t*2.1)),1.05,.08,-.12,.05,.4],[.50+.12*p+.10*m*Math.max(0,Math.sin(t*1.7+2)),1.08+.05*p*Math.sin(t*19),.08,-.12+.05*p*Math.sin(t*13),.05,.5]]};F.poza(dt,q);return true;}};}
 
 return {rozhovor,clovek,pohledPultu,stanice,stanovani};})();
 const MOD_drmax=(()=>{"use strict";// Lékárna Dr. Max na Husově náměstí zevnitř: volný prodej v regálech, košík a placení u okénka. Zboží, ceny i lékárnice jsou vymyšlené, skutečné rady patří do skutečné lékárny.
 const {stoj}=MOD_figury;
 const {rozhovor,clovek,pohledPultu}=MOD_stanice;
+const {pust,ticho,mluvi,LEK}=MOD_hlasky;
 const PI=Math.PI,ZE=[62,160,84],mez=(v,a,b)=>v<a?a:v>b?b:v;
 const ZBOZI={chripka:['Chřipka a nachlazení',[['Pastilky na bolavý krk',119],['Kapky do ucpaného nosu',89],['Bylinkový čaj na průdušky',74],['Papírové kapesníky, velké balení',39]]],
  bolest:['Bolest',[['Tablety proti bolesti hlavy',69],['Mast na ztuhlá záda',159],['Chladivý gel na naražené koleno',139],['Náplasti, 20 kusů',49]]],
@@ -8210,24 +8244,25 @@ const drmax={od:2005,zved:.1,okno:[0,3.8,1.45,1.5],
   b.valec(.55,1.85,0,.42,.17,[62,160,84],{r1:.2,kol:1});for(let i=0;i<4;i++)b.box(.41,1.71,.42+i*.05,.69,1.99,.455+i*.05,[206,52,46]);
   for(const [x,y] of[[1.6,.2],[1.6,3.8],[4.0,.6],[4.0,4.0],[6.6,.4],[6.6,2.6]]){b.box(x-.55,y-.15,H-.05,x+.55,y+.15,H-.012,[250,252,250],{m:4});b.lampa(x,y,H-.12,.78,[1,.99,.96]);}
   b.sedadlo(1,1,0);}};
-function nakup({S,r,CH,HR_,ZVU,$,MALY,obal,titul,rada,DOTYK}){const P=CH.P,RZ=rozhovor($),ST=[6.35,.35],KDE=[4.78,.35];let t=0,hov=0,mluv=0,kos=[],zapl=0,recept=0;
+function nakup({S,r,CH,HR_,ZVU,$,MALY,obal,titul,rada,DOTYK}){const P=CH.P,RZ=rozhovor($),ST=[6.35,.35],KDE=[4.78,.35];let t=0,hov=0,mluv=0,kos=[],zapl=0,recept=0,nash=0;
  const F=clovek(S,{kdo:1,c1:0xf2f4f2,c2:0xe6e9e8,c3:0x6a4426,MALY,obal});{const [x,y]=r.svet(...ST);Object.assign(F.P,{x,y,z:r.Z0,yz:r.Z0,te:r.smer(-1,0),sm:0});r.KO.LID.push([x,y,.3,0]);}
  const pip=(f=1480,g=.10,d=.09,z=0)=>{const C=ZVU.C;if(!C)return;const o=C.createOscillator(),e=C.createGain(),q=C.currentTime+z;o.frequency.value=f;e.gain.setValueAtTime(g,q);e.gain.setValueAtTime(g,q+d*.8);e.gain.linearRampToValueAtTime(.0001,q+d);o.connect(e).connect(ZVU.ven);o.start(q);o.stop(q+d+.02);};
  const suma=()=>kos.reduce((a,q)=>a+q[1],0),kc=n=>n+' Kč',veci=n=>n===1?'1 věc':n<5?n+' věci':n+' věcí',stavK=()=>kos.length?'V košíku máš '+veci(kos.length)+' za '+kc(suma())+'.':'Košík je prázdný.';
  function stuj(x0,y0,du,dv,pult){hov=pult?2:1;const [x,y]=r.svet(x0,y0),az=r.smer(du,dv);HR_.PH.michej(.35);CH.rezim('sed',{cilP:[x,y,r.Z0,az],vstan:konec,akce:null,poza:()=>{const q=stoj(t);return pult?q:{...q,hn:.05,ruce:[[.02,.18,.10,.1,.05,.25],[.95+.05*Math.sin(t*1.4),.85,.10,-.05,.05,.3]]};}});Object.assign(P,pohledPultu(az,pult?undefined:-30));$('pesNavod').hidden=true;}
- function konec(){if(!hov)return;hov=0;RZ.zavri();HR_.PH.michej(.35);if(P.rezim)CH.rezim(null);P.niz=0;P.z=P.yz=r.Z0;P.d0=2.6;}
+ function konec(){if(!hov)return;hov=0;if(!nash)ticho();nash=0;RZ.zavri();HR_.PH.michej(.35);if(P.rezim)CH.rezim(null);P.niz=0;P.z=P.yz=r.Z0;P.d0=2.6;}
  function regal(q,pred){const [n,L]=ZBOZI[q[0]];RZ.ukaz('Regál: '+n,(pred?'<p>'+pred+'</p>':'')+'<p>'+stavK()+'</p>',[...L.map(([z,c])=>({t:z+', '+kc(c),tr:kos.some(k=>k[0]===z)?'hot':''})),{t:'Hotovo',tr:'pryc'}],i=>{if(i>=L.length){konec();return;}kos.push(L[i]);pip(620,.05,.05);regal(q,L[i][0]+' je v košíku.');});}
- const rekni=(h,L,f)=>{mluv=Math.min(4,1+h.replace(/<[^>]*>/g,'').length*.035);RZ.ukaz('Lékárnice u okénka',h,L,f);};
- function pult(h){const A=[];if(kos.length)A.push(['Zaplatit '+kc(suma()),platit],['Vrátit všechno zpátky',()=>{kos=[];pult('Nevadí, uklidím to. Kdybyste si to rozmysleli, jsem tady.');}]);A.push(['Mám eRecept',erecept],['Poraďte mi',porad],['Děkuju, na shledanou',konec]);rekni('<p>'+h+'</p>'+(kos.length?'<p>'+stavK()+'</p>':''),A.map((a,i)=>i===A.length-1?{t:a[0],tr:'pryc'}:a[0]),i=>A[i][1]());}
- function erecept(){recept++;const k=recept%2?'<p>Nadiktujte mi prosím kód.</p>':'<p>Zase vy? Tak znovu ten kód.</p>';rekni(k,['Á, dva, B, šest, něco','Mám ho v telefonu, ale ten je vybitý','Doktorka to psala rukou'],i=>pult(['Něco je bohužel moc krátké. Ale podle občanky to najdu, léky vám připravím.','Klasika. Nabíječku tu nevydáváme ani na předpis, najdu vás podle občanky.','Rukou? To už luštíme jen o svátcích. Stačí občanka.'][i]));}
- function porad(){rekni('<p>Copak vás trápí?</p>',['Bolí mě v krku','Bolí mě záda','Bolí mě, kolik to stojí'],i=>pult(['Pastilky jsou v regálu u výlohy. Kdyby to do pár dní nepřešlo, zajděte k doktorovi.','Mast je v regálu Bolest. A zkuste vstát od té obrazovky, to je zadarmo.','Na to máme jen kapesníky. Velké balení za 39 korun.'][i]));}
- function platit(){const s=suma(),L=[...kos];pip();pip(1480,.10,.09,.16);const m={};for(const q of L)m[q[0]]=[(m[q[0]]||[0,q[1]])[0]+1,q[1]];zapl++;kos=[];rekni('<p>Děkuju. A ať vám to pomůže.</p><div class="prot uct"><b>Účtenka č. '+(1000+zapl)+'</b><dl>'+Object.entries(m).map(([n,[k,c]])=>'<dt>'+(k>1?k+'× ':'')+n+'</dt><dd>'+kc(c*k)+'</dd>').join('')+'<dt><b>Celkem</b></dt><dd><b>'+kc(s)+'</b></dd></dl><i>ZAPLACENO</i></div>',['Děkuju, na shledanou','Ještě něco vyberu'],konec);titul(veci(L.length)+' za '+kc(s),'Nakoupeno');}
+ const H=(...L)=>pust(ZVU,HR_,...L),nashle=()=>{H('ja-nashle');nash=1;konec();},rekni=(h,L,f)=>{mluv=Math.min(4,1+h.replace(/<[^>]*>/g,'').length*.035);RZ.ukaz('Lékárnice u okénka',h,L,f);};
+ function pult(h){const A=[];if(kos.length)A.push(['Zaplatit '+kc(suma()),platit],['Vrátit všechno zpátky',()=>{kos=[];pult(LEK.uklidim);H('lek-uklidim');}]);A.push(['Mám eRecept',erecept],['Poraďte mi',porad],['Děkuju, na shledanou',nashle]);rekni('<p>'+h+'</p>'+(kos.length?'<p>'+stavK()+'</p>':''),A.map((a,i)=>i===A.length-1?{t:a[0],tr:'pryc'}:a[0]),i=>A[i][1]());}
+ const vyber=(L,k)=>i=>{pult(L[i][1]);H('ja-'+k+'-'+i,'lek-'+k+'-'+i);};
+ function erecept(){recept++;const k=recept%2?'kod':'zase';rekni('<p>'+LEK[k]+'</p>',LEK.kody.map(q=>q[0]),vyber(LEK.kody,'kod'));H('ja-recept','lek-'+k);}
+ function porad(){rekni('<p>'+LEK.trapi+'</p>',LEK.rady.map(q=>q[0]),vyber(LEK.rady,'rada'));H('ja-porad','lek-trapi');}
+ function platit(){const s=suma(),L=[...kos];pip();pip(1480,.10,.09,.16);const m={};for(const q of L)m[q[0]]=[(m[q[0]]||[0,q[1]])[0]+1,q[1]];zapl++;kos=[];rekni('<p>Děkuju. A ať vám to pomůže.</p><div class="prot uct"><b>Účtenka č. '+(1000+zapl)+'</b><dl>'+Object.entries(m).map(([n,[k,c]])=>'<dt>'+(k>1?k+'× ':'')+n+'</dt><dd>'+kc(c*k)+'</dd>').join('')+'<dt><b>Celkem</b></dt><dd><b>'+kc(s)+'</b></dd></dl><i>ZAPLACENO</i></div>',['Děkuju, na shledanou','Ještě něco vyberu'],i=>i?konec():nashle());H('lek-dekuju');titul(veci(L.length)+' za '+kc(s),'Nakoupeno');}
  const uReg=()=>{const [x,y]=r.dovnitr(P.x,P.y);let b=null,m=1.15;for(const q of REG){const d=q[5]==='oba'?Math.hypot(Math.max(q[1]-x,0,x-q[3]),Math.max(q[2]-y,0,y-q[4])):Math.hypot(Math.max(q[1]-x,0,x-q[3]),q[5]==='dolu'?Math.max(q[2]-y,0):Math.max(y-q[4],0));if(d<m){m=d;b=q;}}return b;},uPultu=()=>{const [x,y]=r.dovnitr(P.x,P.y);return x>4.1&&x<5.35&&y>-1.1&&y<3.9;};
  return {den:.9,ex:1,odev:0,uvod:['Co si dáš do košíku?',r.M.n],napoveda:'Vezmi si něco z <b>regálů</b> a zaplať u <b>pultu</b>.',
   ven:()=>{const [u,v]=r.dovnitr(P.x,P.y);return u<1.05&&Math.abs(v)<.95;},nabidka(){if(hov)return null;if(uPultu())return ['pult',kos.length?'Zaplatit nákup':'Přijít k okénku'];const q=uReg();return q?['regal','Vybrat z regálu: '+ZBOZI[q[0]][0],q]:null;},
-  udelej(k,q){if(k==='pult'){stuj(...KDE,1,0,1);pult(kos.length?'Dobrý den, tak co jsme vybrali?':'Dobrý den, co pro vás můžu udělat?');}else if(k==='regal'&&q){const [x,y]=r.dovnitr(P.x,P.y),x0=mez(x,q[1]+.4,q[3]-.4);if(q[5]==='oba'){const h=y>2.1;stuj(x0,h?2.95:1.25,0,h?-1:1);}else stuj(x0,q[5]==='dolu'?5.0:-.92,0,q[5]==='dolu'?1:-1);regal(q);}else return false;return true;},
+  udelej(k,q){if(k==='pult'){stuj(...KDE,1,0,1);const zn=kos.length?'vybrali':'dobry';pult(LEK[zn]);H('lek-'+zn);}else if(k==='regal'&&q){const [x,y]=r.dovnitr(P.x,P.y),x0=mez(x,q[1]+.4,q[3]-.4);if(q[5]==='oba'){const h=y>2.1;stuj(x0,h?2.95:1.25,0,h?-1:1);}else stuj(x0,q[5]==='dolu'?5.0:-.92,0,q[5]==='dolu'?1:-1);regal(q);}else return false;return true;},
   zacni(){},konec(){if(hov)konec();RZ.zavri();F.skryj();kos=[];},get stav(){return {hov,kos,zapl};},
-  krok(dt){t+=dt;if(hov&&P.rezim!=='sed'){hov=0;RZ.zavri();}mluv=Math.max(0,mluv-dt);const [u,v]=r.dovnitr(P.x,P.y),c=u>3?r.smer(u-ST[0],v-ST[1]):r.smer(-1,0),d=((c-F.P.te+540)%360+360)%360-180,m=mluv>0?1:0;F.P.te+=d*(1-Math.exp(-dt*2));F.poza(dt,{...stoj(t),hn:.05*m*Math.sin(t*6.5),hy:.06*Math.sin(t*.6),ruce:[[.46+.14*m*Math.max(0,Math.sin(t*1.9)),1.05,.08,-.12,.05,.4],[.46+.12*m*Math.max(0,Math.sin(t*1.6+2)),1.05,.08,-.12,.05,.4]]});return true;}};}
+  krok(dt){t+=dt;if(hov&&P.rezim!=='sed'){hov=0;ticho();RZ.zavri();}mluv=mluvi()?Math.max(.2,mluv-dt):Math.max(0,mluv-dt);const [u,v]=r.dovnitr(P.x,P.y),c=u>3?r.smer(u-ST[0],v-ST[1]):r.smer(-1,0),d=((c-F.P.te+540)%360+360)%360-180,m=mluv>0?1:0;F.P.te+=d*(1-Math.exp(-dt*2));F.poza(dt,{...stoj(t),hn:.05*m*Math.sin(t*6.5),hy:.06*Math.sin(t*.6),ruce:[[.46+.14*m*Math.max(0,Math.sin(t*1.9)),1.05,.08,-.12,.05,.4],[.46+.12*m*Math.max(0,Math.sin(t*1.6+2)),1.05,.08,-.12,.05,.4]]});return true;}};}
 
 return {drmax,nakup};})();
 const MOD_vozy=(()=>{"use strict";// Druhy aut: tvar je spočítaný z bočního profilu (u dopředu, výška, poloviční šířka). Rozměry odpovídají běžným vozům, konkrétní značku nenapodobují.
@@ -10076,6 +10111,8 @@ function provoz(S,{data,ulice,smery=[],sd=()=>-9,maly,PRE}){const {hgt}=S,naM=S.
 return {provoz};})();
 const MOD_cinnosti=(()=>{"use strict";// Co jde při procházce dělat kromě chůze: sednout si na lavičku, jezdit na skatu, podivit se ceně sochy a nechat si místo přečíst.
 const {SEDY}=MOD_lavicky;
+const {DETSKA}=MOD_hriste;
+const {HRISTE}=MOD_hlasky;
 const RAD=Math.PI/180,mez=(v,a,b)=>v<a?a:v>b?b:v,hl=(a,b,x)=>{const t=mez((x-a)/(b-a),0,1);return t*t*(3-2*t);};
 // vlastní rýpnutí nad cenami soch; čísla jsou z novin a od města
 const CENY={
@@ -10115,10 +10152,12 @@ function cinnosti(S,{CH,HR_,KOL,ZVU,UM,$,DOTYK,titul,rok,navod=()=>{},ZAB,PRO=()
  function vstan(){if(!P.rezim)return;HR_.PH.michej(.4);if(P.rezim==='sed'&&seda){const {x,y,fx,fy,zem}=seda;CH.rezim(null);P.x=x+fx*.62;P.y=y+fy*.62;P.z=zem;P.vx=P.vy=0;seda=null;}else CH.rezim(null);recPryc();ukaz(null);}
  // ---------- údiv nad cenou
  const soch=()=>{let n=null,d=1e9;for(const o of UM.VO){const c=CENY[o.id==='kun2'?'kun1':o.id];if(!c||rok()<(o.u.od||0)-.2||o.u.do&&rok()>=o.u.do)continue;const q=Math.hypot(P.x-o.x,P.y-o.y);if(q<Math.max(5,o.hl+3.8)&&q<d){d=q;n=o;}}return n;};
+ // dětské hřiště: každé má tři stížnosti z dvanácti
+ const hris=()=>{let n=-1,d=1e9;DETSKA.forEach(([x,y,r,od],i)=>{const q=Math.hypot(P.x-x,P.y-y)-r;if(q<0&&q<d&&rok()>=od){d=q;n=i;}});if(n<0)return null;const [x,y]=DETSKA[n];return {id:'hriste'+n,x,y,hr:[0,1,2].map(j=>(n*3+j*(n%8<4?1:5)+(n%8<4?0:1))%12)};};let ud=null;
  const recPryc=()=>{$('pesRec').hidden=true;rec=0;};
  // namluvené hlášky (ElevenLabs): muž Vojta, žena Nikol (soubory s předponou z-)
  let hA=null,hK=0;const HL_=['nahravky/hlaska-','https://rakovnicko.github.io/Rakovnik-v-case/nahravky/hlaska-'];function hlaska(k){if(hA)hA.pause();if(!k||!ZVU.C||ZVU.ztis)return;if(!hA){hA=new Audio();hA.addEventListener('error',()=>{if(hK<1&&hA.k){hK=1;hA.src=HL_[1]+hA.k+'.mp3';hA.play().catch(()=>{});}});}hK=0;hA.k=k;hA.src=HL_[0]+k+'.mp3';hA.play().catch(()=>{});}
- function podiv(o){const id=o.id==='kun2'?'kun1':o.id,c=CENY[id],i=vN[id]=((vN[id]??-1)+1)%c.v.length,r=$('pesRec');const [vt,vz,vy]=[].concat(c.v[i]);r.children[0].textContent=HR_.zena&&vy||vt;hlaska(vz&&(HR_.zena?'z-':'')+vz);navod();if($('pesNavod'))$('pesNavod').hidden=true;r.children[1].textContent=c.pod?c.pod:c.c?c.n+' stál'+(id==='kun1'?'i ':id==='sisyfos'?'a ':' ')+kc(c.c):c.n+', cena neznámá';r.hidden=false;rec=13;r.classList.remove('je');void r.offsetWidth;r.classList.add('je');
+ function podiv(o){ud=o;const id=o.id==='kun2'?'kun1':o.id,c=o.hr?{pod:'Stížnost na dětské hřiště',v:o.hr.map(q=>[HRISTE[q],'hrist-'+(q+1)])}:CENY[id],i=vN[id]=((vN[id]??-1)+1)%c.v.length,r=$('pesRec');const [vt,vz,vy]=[].concat(c.v[i]);r.children[0].textContent=HR_.zena&&vy||vt;hlaska(vz&&(HR_.zena?'z-':'')+vz);navod();if($('pesNavod'))$('pesNavod').hidden=true;r.children[1].textContent=c.pod?c.pod:c.c?c.n+' stál'+(id==='kun1'?'i ':id==='sisyfos'?'a ':' ')+kc(c.c):c.n+', cena neznámá';r.hidden=false;rec=13;r.classList.remove('je');void r.offsetWidth;r.classList.add('je');
   const p=POSUNKY[i%POSUNKY.length];HR_.PH.michej(.3);let t=0;const az=Math.atan2(o.x-P.x,o.y-P.y)/RAD;CH.rezim('udiv',{cilP:[P.x,P.y,P.z,az],vstan,poza:dt=>{t+=dt;return {nohy:[[-.12,0,.02,-10],[.12,0,.0,12]],...p(t)};}});ZVU.krok('dlazba');}
  // ---------- skatepark
  const SK=[-101.6,-175.5,-21.3],vParku=(m=0)=>{const a=SK[2]*RAD,dx=P.x-SK[0],dy=P.y-SK[1];return Math.abs(dx*Math.cos(a)+dy*Math.sin(a))<31+m&&Math.abs(-dx*Math.sin(a)+dy*Math.cos(a))<13+m&&rok()>=2024.25;};
@@ -10130,7 +10169,7 @@ function cinnosti(S,{CH,HR_,KOL,ZVU,UM,$,DOTYK,titul,rok,navod=()=>{},ZAB,PRO=()
  const ukaz=n=>{co=n;};
  return {CENY,lavicka,get seda(){return seda;},
   // co se dá udělat právě tady: [klíč, popisek]
-  nabidka(){if(P.rezim==='sed'){return ['vstat','Vstát'];}if(P.rezim==='skate')return ['slez','Vrátit skate'];if(P.rezim==='udiv'){const o=soch();return o?['udiv',o.id==='strazkyne'?'Ptát se dál':'Nadávat dál',o]:null;}if(P.rezim)return ZAB.nabidka();const h=PRO()?.uNehody();if(h)return ['nehoda','Pomoct po nehodě',h];const l=lavicka();if(l)return ['sed',l.s.jm==='einstein'?'Přisednout si k Einsteinovi':'Sednout si',l];const z=ZAB.nabidka();if(z)return z;const o=soch();if(o)return ['udiv',o.id==='strazkyne'?'Zeptat se na pramen':o.id==='einstein'?'Zeptat se na cenu':o.id==='kun1p'?'Zanadávat si na řidiče':'Podivit se ceně',o];if(vParku())return ['skate','Půjčit si skate'];return null;},
+  nabidka(){if(P.rezim==='sed'){return ['vstat','Vstát'];}if(P.rezim==='skate')return ['slez','Vrátit skate'];if(P.rezim==='udiv'){const o=ud&&ud.hr?hris():soch();return o?['udiv',o.hr?'Stěžovat si dál':o.id==='strazkyne'?'Ptát se dál':'Nadávat dál',o]:null;}if(P.rezim)return ZAB.nabidka();const h=PRO()?.uNehody();if(h)return ['nehoda','Pomoct po nehodě',h];const l=lavicka();if(l)return ['sed',l.s.jm==='einstein'?'Přisednout si k Einsteinovi':'Sednout si',l];const z=ZAB.nabidka();if(z)return z;const o=soch();if(o)return ['udiv',o.id==='strazkyne'?'Zeptat se na pramen':o.id==='einstein'?'Zeptat se na cenu':o.id==='kun1p'?'Zanadávat si na řidiče':'Podivit se ceně',o];const hd=hris();if(hd)return ['udiv','Postěžovat si na hřiště',hd];if(vParku())return ['skate','Půjčit si skate'];return null;},
   udelej([k,,q]){if(ZAB.udelej([k,,q]))return;if(k==='sed')sedni(q);else if(k==='vstat')vstan();else if(k==='udiv')podiv(q);else if(k==='nehoda'){PRO().pomoz(q);titul('Nikomu se nic nestalo','Auta za chvíli odjedou do servisu');}else if(k==='skate')skate();else if(k==='slez')slez();},
   krok(dt){cas+=dt;ZAB.krok(dt);if(P.rezim==='skate'){prkno();valeni(dt);}else if(G.visible){G.visible=false;if(sum)sum.gain.value=0;}if(rec>0&&((rec-=dt)<=0||P.rezim!=='udiv')){recPryc();if(P.rezim==='udiv')vstan();}},
   konec(){ZAB.konec();if(P.rezim){CH.rezim(null);}seda=null;G.visible=false;if(sum)sum.gain.value=0;recPryc();}};}
@@ -11229,13 +11268,14 @@ return {HOSTE,ruch};})();
 const MOD_hospoda=(()=>{"use strict";// Hospody: vybereš si pivo a jídlo z lístku, sedneš si a po douscích a soustech to sníš. Výpravu místnosti kreslí mistnost.js, tady je jen dění.
 const {vyberCviku}=MOD_zabava;
 const {ruch}=MOD_ruch;
+const {pust,ticho}=MOD_hlasky;
 const RAD=Math.PI/180,mez=(v,a,b)=>v<a?a:v>b?b:v,hl=(a,b,x)=>{const t=mez((x-a)/(b-a),0,1);return t*t*(3-2*t);},mix=(a,b,t)=>a+(b-a)*t;
 // p pivo [název, barva], j jídlo [název, tvar], vyc výčep, u kterého se dá objednat [u, v, poloměr]
 const LISTEK={
  strelnice:{p:[['Pilsner 12°',0xd8901c],['Kozel 10°',0xe0a22c],['Host týdne, polotmavé',0x8a4212]],j:[['Burger s hranolky','burger'],['Žebra s chlebem','zebra'],['Hranolky s tatarkou','hranolky']],vyc:[4.6,-.9,2.4]},
  orel:{p:[['Bakalář 11°',0xdc981f],['Bakalář 12°',0xd28a18],['Černovar',0x2a120a]],j:[['Řízek s bramborovým salátem','rizek'],['Žebra s chlebem','zebra'],['Guláš s knedlíky','gulas']],vyc:[4.8,-1.1,2.3]},
  hrozen:{p:[['Pilsner 12°',0xd8901c],['Kozel 11°',0xd9921f],['Kozel Černý',0x35160b]],j:[['Kuře s krokety','kure'],['Smažený sýr s hranolky','syr'],['Pečeně s hranolky','pecene']],vyc:[8.4,-.9,2.6]}};
-function hospoda({S,r,CH,HR_,ZVU,$,MALY,obal,titul,rada,setmi,DOTYK}){const {THREE}=S,P=CH.P,LI=LISTEK[r.jm],VYB=vyberCviku($),zad=new Set();let t=0,on=false,sum=null,sed=null,vyber=0,pivo=0,jidlo=0,obj=false,U=null;
+function hospoda({S,r,CH,HR_,ZVU,$,MALY,obal,titul,rada,setmi,DOTYK}){const {THREE}=S,H=(...L)=>pust(ZVU,HR_,...L),P=CH.P,LI=LISTEK[r.jm],VYB=vyberCviku($),zad=new Set();let t=0,on=false,sum=null,sed=null,vyber=0,pivo=0,jidlo=0,obj=false,U=null;
  const mt=(c,o={})=>{const m=new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,...o});return m;},G=new THREE.Group();G.visible=false;S.scene.add(G);
  const lat=(L,m,n=22)=>new THREE.Mesh(new THREE.LatheGeometry(L.map(([a,h])=>new THREE.Vector2(a,h)),n),m),box=(a,b,c,m)=>new THREE.Mesh(new THREE.BoxGeometry(a,b,c),m),kul=(a,b,c,m,s=10)=>{const q=new THREE.Mesh(new THREE.SphereGeometry(1,s,7),m);q.scale.set(a,b,c);return q;};
  const zapis=g=>g.traverse(o=>{o.layers.set(2);o.frustumCulled=false;o.userData.nekol=true;});
@@ -11268,28 +11308,28 @@ function hospoda({S,r,CH,HR_,ZVU,$,MALY,obal,titul,rada,setmi,DOTYK}){const {THR
  const dal=(u,v)=>{const [x,y]=r.dovnitr(P.x,P.y);return 1/(1+.35*((x-u)**2+(y-v)**2));};function tuk(g){const C=C_();if(!C)return;const s=C.createBufferSource(),f=C.createBiquadFilter(),e=C.createGain(),q=C.currentTime;s.buffer=sumB(C);f.type='lowpass';f.frequency.value=420;e.gain.setValueAtTime(.35*g,q);e.gain.exponentialRampToValueAtTime(.0004,q+.12);s.connect(f).connect(e).connect(ZVU.ven);s.start(q,Math.random());s.stop(q+.14);}
  const RU=ruch({S,r,piva:LI.p.map(q=>q[1]),cink:(u,v,g)=>cink(g*dal(u,v)),tuk:(u,v)=>{tuk(dal(u,v));setTimeout(()=>tuk(dal(u,v)*.8),420);}});r.ruch=RU;let hl_=0;
  // ---------- lístek: nejdřív pivo, pak jídlo
- function listek(k){vyber=k;const L=(k===1?LI.p:LI.j).map((q,i)=>({i,n:q[0]}));if(k===2)L.push({i:3,n:'Jen pivo'});VYB.ukaz(L,k===1?pivo:jidlo,zad,i=>{cink(.3);if(vyber===1){pivo=i;listek(2);rada('A k pivu? Vyber si <b>jídlo</b>.');}else{jidlo=i;zavri();obj=true;if(sed)prines();else{titul(LI.p[pivo][0]+(i<3?' a '+LI.j[i][0].toLowerCase():''),'Objednáno');rada('Sedni si k volnému <b>stolu</b>, donesou ti to.');}}});}
+ function listek(k){vyber=k;const L=(k===1?LI.p:LI.j).map((q,i)=>({i,n:q[0]}));if(k===2)L.push({i:3,n:'Jen pivo'});VYB.ukaz(L,k===1?pivo:jidlo,zad,i=>{cink(.3);if(vyber===1){pivo=i;listek(2);H('hos-jidlo');rada('A k pivu? Vyber si <b>jídlo</b>.');}else{jidlo=i;zavri();obj=true;if(sed)prines();else{titul(LI.p[pivo][0]+(i<3?' a '+LI.j[i][0].toLowerCase():''),'Objednáno');H('hos-sedni');rada('Sedni si k volnému <b>stolu</b>, donesou ti to.');}}});}
  const zavri=()=>{vyber=0;VYB.skryj();};
- function prines(){setmi(()=>{if(!sed)return;for(const o of[M&&M.g,M&&M.pod,T])if(o)G.remove(o);M=pullitr(LI.p[pivo][1]);T=jidlo<3?talir(LI.j[jidlo][1]):null;G.add(M.g,M.pod);if(T)G.add(T);zapis(G);obj=false;U={piv:1,jid:T?1:0,d:0,s:0,p:0,co:0,vy:0};M.g.plno(1);if(T)T.sousta(1);G.visible=true;poloz();if(!RU.pripij(sed.u,sed.v))cink(.6);titul('Na zdraví'+(T?' a dobrou chuť':''),LI.p[pivo][0]);rada(DOTYK?'Tlačítko střídá <b>doušek</b> a <b>sousto</b>. Pohybem vstaneš.':'<b>F</b> nebo <b>mezerník</b> střídá doušek a sousto. Pohybem vstaneš.');});}
+ function prines(){setmi(()=>{if(!sed)return;for(const o of[M&&M.g,M&&M.pod,T])if(o)G.remove(o);M=pullitr(LI.p[pivo][1]);T=jidlo<3?talir(LI.j[jidlo][1]):null;G.add(M.g,M.pod);if(T)G.add(T);zapis(G);obj=false;U={piv:1,jid:T?1:0,d:0,s:0,p:0,co:0,vy:0};M.g.plno(1);if(T)T.sousta(1);G.visible=true;poloz();if(!RU.pripij(sed.u,sed.v))cink(.6);titul('Na zdraví'+(T?' a dobrou chuť':''),LI.p[pivo][0]);H(T?'hos-chut':'hos-zdravi');rada(DOTYK?'Tlačítko střídá <b>doušek</b> a <b>sousto</b>. Pohybem vstaneš.':'<b>F</b> nebo <b>mezerník</b> střídá doušek a sousto. Pohybem vstaneš.');});}
  const misto=(f,b)=>{const {u,v,a}=sed,c=Math.cos(a),s=Math.sin(a);return r.svet(u+f*c+b*s,v+f*s-b*c);};
  function poloz(){if(!T)return;const [x,y]=misto(.44,-.08);T.position.set(x,r.Z0+.754,-y);T.rotation.y=(P.te+180)*-RAD;}
  const volne=()=>{const [x,y]=r.dovnitr(P.x,P.y);let n=null,d0=1e9;r.SEDY.forEach((q,i)=>{if(r.obs.has(i))return;const d=Math.hypot(q[0]-x,q[1]-y);if(d<d0){d0=d;n=i;}});return d0<1.1?n:null;};
  function sedni(i){const [u,v,a]=r.SEDY[i];setmi(()=>{if(!on)return;const [x,y]=r.svet(u+.02*Math.cos(a),v+.02*Math.sin(a)),z=r.Z0,az=r.smer(Math.cos(a),Math.sin(a));let c=0;sed={i,u,v,a};U=null;HR_.PH.michej(.05);CH.rezim('sed',{cilP:[x,y,z,az],vstan,akce:()=>{const n=nab();if(n)delej(n[0]);},poza:(dt,sc)=>{c+=dt;return poza(c,dt,sc);}});const kz=r.smer(.75,-Math.sign(Math.sin(a))*.62);Object.assign(P,{x,y,z,yz:z,te:az,sm:az,az:kz,az0:kz,el:-13,el0:-13,d0:1.75,d:1.75,dk:.6,niz:.22});
-   if(obj)prines();else{listek(1);titul('Co to bude?',r.M.n);rada('Vyber si <b>pivo</b> z lístku vlevo.');}});}
+   if(obj)prines();else{listek(1);titul('Co to bude?',r.M.n);H('hos-bude');rada('Vyber si <b>pivo</b> z lístku vlevo.');}});}
  function vstan(){if(!sed)return;const {u,v,a}=sed;setmi(()=>{if(!on||!sed)return;sed=null;U=null;zavri();G.visible=false;const K=[[0,0],[-.62,0],[-.62,.7],[-.62,-.7],[0,.8],[0,-.8]];let X=null;for(const [f,b] of K){const c=Math.cos(a),s=Math.sin(a),[x,y]=r.svet(u+f*c+b*s,v+f*s-b*c);if(r.KO.volno(x,y,r.Z0)){X=[x,y];break;}}const [x,y]=X||r.svet(u-.6*Math.cos(a),v-.6*Math.sin(a));CH.rezim(null);Object.assign(P,{x,y,z:r.Z0,yz:r.Z0,d0:2.7,niz:0});});}
  // ---------- postava u stolu: pravou rukou pije nebo bere vidličku
  const dech=c=>.012*Math.sin(c*1.3);function poza(c,dt,sc){let k=0,z=0;if(U&&U.p>0){U.p+=dt;const e=U.co?2.2:3.1;if(U.p>e)U.p=0;else if(U.co){k=hl(.05,.7,U.p)*(1-hl(1.3,2.0,U.p));z=0;}else{k=hl(.05,.85,U.p)*(1-hl(2.1,2.9,U.p));z=hl(.9,1.2,U.p)*(1-hl(1.85,2.1,U.p));}}if(U)U.k=k;
   const kl=[.62,1.10,.10,-.12,.05,.5],us=[1.11+.03*z,2.05+.05*z,-.15,.81,-.60,-.31];return {u:(.46+.09)/sc-.905,f:.02,nak:.06+dech(c)-.05*z,hn:.06*(1-k)-.04*k-.12*z,hy:(1-k)*.35*Math.sin(c*.27),nohy:[[-.13,0,.36,-7],[.13,0,.40,9]],ruce:[[.55,1.12,.10,-.15,.05,.5],kl.map((q,i)=>mix(q,us[i],k))]};}
  const V3=new THREE.Vector3();function stul(){if(!G.visible||!sed||!U||!M)return;const [x,y]=misto(.40,.15),z=r.Z0+.757,k=U.k||0;M.pod.position.set(x,r.Z0+.753,-y);V3.set(.225,.80,-.075).applyMatrix4(HR_.PH.B[16]);const la=P.te*RAD,hx=P.x+V3.x-.065*Math.cos(la),hy=P.y-V3.z+.065*Math.sin(la),hz=P.yz+V3.y,w=U.co?0:hl(.12,.45,k),nk=!U.co&&U.p>.9&&U.p<2.1?Math.sin(hl(.9,2.1,U.p)*Math.PI)*(.55+.55*(1-U.piv)):0;
-  M.g.position.set(mix(x,hx,w),mix(z,hz-.085,w),-mix(y,hy,w));M.g.rotation.set(nk,-la,0,'YXZ');if(!U.co&&U.p>1.6&&!U.vy){U.vy=1;U.d++;U.piv=Math.max(0,U.piv-1/6);dousek();M.g.plno(U.piv);titul(U.piv<.03?'Dopito':'To je ono',U.d+'. doušek');}if(!U.co&&U.p>2.75&&!U.ci){U.ci=1;cink(.45);}
-  vid.visible=!!(U.co&&U.p>0);if(vid.visible){const h=P.te*RAD;vid.position.set(P.x+V3.x-.01*Math.cos(h),P.yz+V3.y+.02,-(P.y-V3.z));vid.rotation.set(-.25-.5*k,-h+Math.PI*.12,0,'YXZ');vid.so.visible=U.p<1.0;if(U.p>1.0&&!U.vy){U.vy=1;U.s++;U.jid=Math.max(0,U.jid-1/6);T.sousta(U.jid);titul(U.jid<.03?'Snědeno do posledního sousta':['Mňam','To je dobrota','Ještě jedno','Výborné'][U.s%4],U.s+'. sousto');}}
-  if(U.p>0&&U.piv<.03&&U.jid<.03&&!U.kon&&U.p>2){U.kon=1;zad.clear();rada('Dáš si ještě jedno? <b>Objednej</b>, nebo pohybem vstaň.');}}
+  M.g.position.set(mix(x,hx,w),mix(z,hz-.085,w),-mix(y,hy,w));M.g.rotation.set(nk,-la,0,'YXZ');if(!U.co&&U.p>1.6&&!U.vy){U.vy=1;U.d++;U.piv=Math.max(0,U.piv-1/6);dousek();M.g.plno(U.piv);titul(U.piv<.03?'Dopito':'To je ono',U.d+'. doušek');if(U.piv<.03)H('ja-dopito');else if(U.d===1)H('ja-ono');}if(!U.co&&U.p>2.75&&!U.ci){U.ci=1;cink(.45);}
+  vid.visible=!!(U.co&&U.p>0);if(vid.visible){const h=P.te*RAD;vid.position.set(P.x+V3.x-.01*Math.cos(h),P.yz+V3.y+.02,-(P.y-V3.z));vid.rotation.set(-.25-.5*k,-h+Math.PI*.12,0,'YXZ');vid.so.visible=U.p<1.0;if(U.p>1.0&&!U.vy){U.vy=1;U.s++;U.jid=Math.max(0,U.jid-1/6);T.sousta(U.jid);titul(U.jid<.03?'Snědeno do posledního sousta':['Mňam','To je dobrota','Ještě jedno','Výborné'][U.s%4],U.s+'. sousto');if(U.jid<.03)H('ja-dosta');else if(U.s===1)H('ja-mnam');else if(U.s===3)H('ja-vyborne');}}
+  if(U.p>0&&U.piv<.03&&U.jid<.03&&!U.kon&&U.p>2){U.kon=1;zad.clear();H('hos-jeste');rada('Dáš si ještě jedno? <b>Objednej</b>, nebo pohybem vstaň.');}}
  const nab=()=>{if(vyber)return null;if(sed){if(!U)return ['objednat','Objednat'];if(U.p>0)return null;const a=U.piv>.03,b=U.jid>.03;if(!a&&!b)return ['objednat','Objednat další'];return a&&(!b||U.d<=U.s)?['napij','Napít se']:['kousni','Ukousnout'];}
   const i=volne();if(i!==null)return ['stul',obj?'Sednout si, už to nesou':'Sednout si ke stolu',i];const [x,y]=r.dovnitr(P.x,P.y),[a,b,c]=LI.vyc;if(!obj&&Math.hypot(x-a,y-b)<c&&y<b+1.1)return ['objednat','Objednat u výčepu'];return null;};
- function delej(k,q){if(k==='stul')sedni(q??volne());else if(k==='objednat'){listek(1);rada('Vyber si <b>pivo</b> z lístku vlevo.');}else if((k==='napij'||k==='kousni')&&U&&!(U.p>0)){U.co=k==='kousni'?1:0;U.p=.001;U.vy=U.ci=0;}else return false;return true;}
+ function delej(k,q){if(k==='stul')sedni(q??volne());else if(k==='objednat'){listek(1);H('hos-bude');rada('Vyber si <b>pivo</b> z lístku vlevo.');}else if((k==='napij'||k==='kousni')&&U&&!(U.p>0)){U.co=k==='kousni'?1:0;U.p=.001;U.vy=U.ci=0;}else return false;return true;}
  return {den:.42,ex:1.05,odev:0,uvod:['Vítej, co si dáš?',r.M.n],napoveda:'Sedni si ke <b>stolu</b>, nebo si <b>objednej</b> u výčepu. Na lístku jsou tři piva a tři jídla.',
   ven:()=>{const [u,v]=r.dovnitr(P.x,P.y),q=r.M.dv;return u<1.05&&Math.abs(v-q)<1.05;},nabidka:nab,udelej:(k,q)=>delej(k,q),
-  zacni(){on=true;obj=false;RU.zacni();hovor(true);},konec(){on=false;sed=null;U=null;zavri();G.visible=false;RU.konec();hovor(false);},
+  zacni(){on=true;obj=false;RU.zacni();hovor(true);H('hos-vitej');},konec(){on=false;sed=null;U=null;zavri();G.visible=false;RU.konec();hovor(false);ticho();},
   ruch:RU,get stav(){return {sed,U,vyber,pivo,jidlo,obj};},_sedni:sedni,_dej(p,j){pivo=p;jidlo=j;zavri();prines();},_krok(co,p){if(U){U.co=co;U.p=p;U.vy=U.ci=0;}},
   krok(dt){t+=dt;RU.krok(dt,r.dovnitr(P.x,P.y));hl_-=dt;if(hl_<0&&sum&&C_()){hl_=.6;sum.g.gain.setTargetAtTime(.070+.030*Math.random()+.045*RU.smich,C_().currentTime,.35);}if(vyber&&!sed){const [x,y]=r.dovnitr(P.x,P.y),[a,b,c]=LI.vyc;if(Math.hypot(x-a,y-b)>c+.6)zavri();}stul();return true;}};}
 
