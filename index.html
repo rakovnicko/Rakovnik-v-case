@@ -384,7 +384,7 @@ const SVET_GL=`varying vec3 vS;uniform sampler2D uSvet;
     float s=1.+.35*smoothstep(4e3,5e4,D);K=max(vec3(.005),mix(vec3(dot(K,vec3(.3,.55,.15))),K,s));return mix(max(O+dr*f*vo,O*.35),max(K+dn*f*vo,K*.4),k);}`;
 
 return {SVET_R,svet,SVET_GL};})();
-const MOD_hlasky=(()=>{"use strict";// Namluvené věty (ElevenLabs): hráč mluví hlasem své postavy (Vojta, nebo Nikol se souborem s předponou z-), strážmistr a výčepní jsou Vojta, lékárnice Nikol. Soubory nahravky/hlaska-<klíč>.mp3, texty k namluvení vypíše skripty/hlasky_texty.ts.
+const MOD_hlasky=(()=>{"use strict";// Namluvené věty (ElevenLabs): hráč mluví hlasem své postavy (Vojta, nebo Nikol se souborem s předponou z-), strážmistr a výčepní jsou Vojta, lékárnice Nikol. Nahrávky jsou v balíčcích nahravky/balik-*.json (skripty/hlasky_balik.py), texty k namluvení vypíše skripty/hlasky_texty.ts, dávky řeže skripty/cteni_kratke.py.
 // věty hráče začínají klíčem ja-; stížnosti hrist-
 const HRISTE=[
  'Pískoviště bez písku. Takže vlastně jen prkna kolem hlíny.',
@@ -406,12 +406,15 @@ const HOS={vitej:'Vítej, co si dáš?',bude:'Co to bude?',jidlo:'A k pivu? Vybe
 const HOSJA={ono:'To je ono.',dopito:'A je dopito.',mnam:'Mňam, to je dobrota.',vyborne:'Výborné.',dosta:'Snědeno do posledního sousta.'};
 const POL={dobry:'Dobrý den. Kdo, co, kdy a komu? A musí to být zrovna dneska?',zase:'Vy zase? Tak povídejte.',tusil:'Já to tušil. Co dál?',vse:'To už jste nahlásili úplně všechno. Chcete rovnou služební průkaz?'};
 const JA={nashle:'Děkuju, na shledanou.',recept:'Mám eRecept.',porad:'Poraďte mi.'};
-const ZAKL=['nahravky/hlaska-','https://rakovnicko.github.io/Rakovnik-v-case/nahravky/hlaska-'];let A=null,F=[],k=null,z=0,Z=null;
-function dal(){k=F.shift()||null;if(!k)return;z=0;A.src=ZAKL[0]+k+'.mp3';A.play().catch(()=>{});}
-const mluvi=()=>!!k&&!!A&&!A.paused;
-function ticho(){F=[];k=null;if(A)A.pause();}
+const ZAKL=['nahravky/balik-','https://rakovnicko.github.io/Rakovnik-v-case/nahravky/balik-'],BA={};let hraje=null,beh=0;
+// balíček {klíč: mp3 v base64} se stáhne až ve chvíli, kdy je potřeba (skripty/hlasky_balik.py)
+const balik=n=>BA[n]||(BA[n]=(async()=>{for(const z of ZAKL)try{const r=await fetch(z+n+'.json');if(r.ok)return await r.json();}catch{}delete BA[n];return {};})()),skup=k=>/^(z-)?[a-z]+/.exec(k)[0];
+async function zvuk(C,k){const b=(await balik(skup(k)))[k];if(!b)return null;const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return C.decodeAudioData(u.buffer);}
+const mluvi=()=>!!hraje;
+function ticho(){beh++;if(hraje){const s=hraje;hraje=null;try{s.stop();}catch{}}}
 // L: klíče, které se přehrají za sebou; prázdné se přeskočí
-function pust(ZVU,HR_,...L){ticho();if(!ZVU.C||ZVU.ztis)return;if(!A){A=new Audio();A.addEventListener('ended',dal);A.addEventListener('error',()=>{if(!k)return;if(!z){z=1;A.src=ZAKL[1]+k+'.mp3';A.play().catch(()=>{});}else dal();});}Z=HR_;F=L.filter(Boolean).map(q=>/^(ja|hrist)-/.test(q)&&HR_&&HR_.zena?'z-'+q:q);dal();}
+async function pust(ZVU,HR_,...L){ticho();const b=beh,C=ZVU.C;if(!C||ZVU.ztis)return;const zn=HR_&&HR_.zena?'z-':'';L=L.filter(Boolean).map(q=>/^(ja|hrist)-/.test(q)?zn+q:q);if(/^(pol|lek|hos)-/.test(L[0]))balik(zn+'ja');
+ try{const Z=L.map(k=>zvuk(C,k));for(const z of Z){const a=await z;if(b!==beh||ZVU.ztis)return;if(!a)continue;await new Promise(ok=>{const s=C.createBufferSource();s.buffer=a;s.connect(C.destination);s.onended=ok;hraje=s;s.start();const h=setInterval(()=>{if(hraje!==s)clearInterval(h);else if(ZVU.ztis)ticho();},150);});if(b!==beh)return;hraje=null;}}catch{if(b===beh)hraje=null;}}
 
 return {HRISTE,LEK,HOS,HOSJA,POL,JA,mluvi,ticho,pust};})();
 const MOD_stavitel=(()=>{"use strict";// Malý stavitel sítí pro vodu, mosty a vlaky. Souřadnice x, y, z nahoru; barva k = [materiál, r, g, b] podle web/sochy.js.
@@ -10112,7 +10115,7 @@ return {provoz};})();
 const MOD_cinnosti=(()=>{"use strict";// Co jde při procházce dělat kromě chůze: sednout si na lavičku, jezdit na skatu, podivit se ceně sochy a nechat si místo přečíst.
 const {SEDY}=MOD_lavicky;
 const {DETSKA}=MOD_hriste;
-const {HRISTE}=MOD_hlasky;
+const {HRISTE,pust,ticho}=MOD_hlasky;
 const RAD=Math.PI/180,mez=(v,a,b)=>v<a?a:v>b?b:v,hl=(a,b,x)=>{const t=mez((x-a)/(b-a),0,1);return t*t*(3-2*t);};
 // vlastní rýpnutí nad cenami soch; čísla jsou z novin a od města
 const CENY={
@@ -10156,7 +10159,7 @@ function cinnosti(S,{CH,HR_,KOL,ZVU,UM,$,DOTYK,titul,rok,navod=()=>{},ZAB,PRO=()
  const hris=()=>{let n=-1,d=1e9;DETSKA.forEach(([x,y,r,od],i)=>{const q=Math.hypot(P.x-x,P.y-y)-r;if(q<0&&q<d&&rok()>=od){d=q;n=i;}});if(n<0)return null;const [x,y]=DETSKA[n];return {id:'hriste'+n,x,y,hr:[0,1,2].map(j=>(n*3+j*(n%8<4?1:5)+(n%8<4?0:1))%12)};};let ud=null;
  const recPryc=()=>{$('pesRec').hidden=true;rec=0;};
  // namluvené hlášky (ElevenLabs): muž Vojta, žena Nikol (soubory s předponou z-)
- let hA=null,hK=0;const HL_=['nahravky/hlaska-','https://rakovnicko.github.io/Rakovnik-v-case/nahravky/hlaska-'];function hlaska(k){if(hA)hA.pause();if(!k||!ZVU.C||ZVU.ztis)return;if(!hA){hA=new Audio();hA.addEventListener('error',()=>{if(hK<1&&hA.k){hK=1;hA.src=HL_[1]+hA.k+'.mp3';hA.play().catch(()=>{});}});}hK=0;hA.k=k;hA.src=HL_[0]+k+'.mp3';hA.play().catch(()=>{});}
+ let hA=null,hK=0;const HL_=['nahravky/hlaska-','https://rakovnicko.github.io/Rakovnik-v-case/nahravky/hlaska-'];function hlaska(k){if(hA)hA.pause();ticho();if(k&&/hrist-/.test(k)){pust(ZVU,HR_,k.replace(/^z-/,''));return;}if(!k||!ZVU.C||ZVU.ztis)return;if(!hA){hA=new Audio();hA.addEventListener('error',()=>{if(hK<1&&hA.k){hK=1;hA.src=HL_[1]+hA.k+'.mp3';hA.play().catch(()=>{});}});}hK=0;hA.k=k;hA.src=HL_[0]+k+'.mp3';hA.play().catch(()=>{});}
  function podiv(o){ud=o;const id=o.id==='kun2'?'kun1':o.id,c=o.hr?{pod:'Stížnost na dětské hřiště',v:o.hr.map(q=>[HRISTE[q],'hrist-'+(q+1)])}:CENY[id],i=vN[id]=((vN[id]??-1)+1)%c.v.length,r=$('pesRec');const [vt,vz,vy]=[].concat(c.v[i]);r.children[0].textContent=HR_.zena&&vy||vt;hlaska(vz&&(HR_.zena?'z-':'')+vz);navod();if($('pesNavod'))$('pesNavod').hidden=true;r.children[1].textContent=c.pod?c.pod:c.c?c.n+' stál'+(id==='kun1'?'i ':id==='sisyfos'?'a ':' ')+kc(c.c):c.n+', cena neznámá';r.hidden=false;rec=13;r.classList.remove('je');void r.offsetWidth;r.classList.add('je');
   const p=POSUNKY[i%POSUNKY.length];HR_.PH.michej(.3);let t=0;const az=Math.atan2(o.x-P.x,o.y-P.y)/RAD;CH.rezim('udiv',{cilP:[P.x,P.y,P.z,az],vstan,poza:dt=>{t+=dt;return {nohy:[[-.12,0,.02,-10],[.12,0,.0,12]],...p(t)};}});ZVU.krok('dlazba');}
  // ---------- skatepark
