@@ -1,6 +1,15 @@
 [
  {
   "dne": "2026-12-29",
+  "cas": "08:25",
+  "nazev": "Novinky do e-mailu",
+  "body": [
+   "Kdo chce, může nechat e-mail a dozví se, co v modelu přibylo. Nabídka přijde jednou, po pěti minutách hraní nebo po pěti objevených místech.",
+   "Stejná nabídka je v části Podpořit projekt. Tam se dá odběr i zrušit a e-mail se tím hned smaže."
+  ]
+ },
+ {
+  "dne": "2026-12-29",
   "cas": "07:40",
   "nazev": "Hezčí sekce Podpořit projekt",
   "body": [
