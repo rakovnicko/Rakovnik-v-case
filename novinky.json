@@ -1,6 +1,19 @@
 [
  {
   "dne": "2026-12-29",
+  "cas": "21:30",
+  "nazev": "Rakovnické groše a pas",
+  "body": [
+   "Za nová místa, otázky a procházky dostáváš Rakovnické groše. Najdeš 45 míst, třináct z nich už dnes nestojí.",
+   "Rakovnický pas ukazuje úkoly, navštívená místa, sbírku a osm odznaků. Otevřeš ho mincí u názvu, při chůzi pod mapkou.",
+   "Stejné místo si můžeš zapsat ve třech různých stoletích a dostaneš bonus. U každého čeká jedna otázka z historie.",
+   "Nový příběh Ztracený dopis z roku 1841: kupec na náměstí ti svěří dopis a dům najdeš jen podle kresby.",
+   "Každý den přijdou tři nové výzvy. Za groše koupíš rámečky do pasu a pohlednice.",
+   "Postup se ukládá jen v prohlížeči. Zálohou ho přeneseš jinam."
+  ]
+ },
+ {
+  "dne": "2026-12-29",
   "cas": "17:40",
   "nazev": "Výbuch v Dělnickém domě jako film",
   "body": [
