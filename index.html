@@ -354,7 +354,7 @@ new MutationObserver(()=>document.body.classList.toggle('vybrano',!k.hidden)).ob
 window.postup=(p,t)=>{const e=document.getElementById('nacitam');e.style.setProperty('--p',Math.max(2,p*100)+'%');if(t)document.getElementById('nText').textContent=t;if(p>=1)e.hidden=true;};
 window.selhalo=e=>{console.error(e);document.getElementById('nacitam').hidden=true;document.getElementById('chyba').hidden=false;let g2=null;try{g2=document.createElement('canvas').getContext('webgl2');}catch{}const zp=String(e&&e.message||e||'').slice(0,140);document.getElementById('chText').textContent=(g2?'Model se nepodařilo spustit. Zkus to znovu, příště se načte v úspornější podobě.':'Model se nepodařilo spustit. Prohlížeč nemá zapnutou grafickou akceleraci (WebGL 2).')+(zp?' Podrobnost: '+zp:'');if(g2)try{localStorage.setItem('rvc-bezi','1');}catch{}document.getElementById('znovu').onclick=()=>location.reload();};}
 </script>
-<script>{const L={"kominy.json":[419,1,"56e4d063"],"udaje.json":[62715,1,"4775290e"],"mesto_ziva.json":[259617,1,"c6119006"],"trasy.json":[10566,1,"96fbc6cc"],"vyjezdy.json":[1659,1,"68263ed2"],"okoli.json":[2941,1,"40bfcc19"],"mista.json":[11075,1,"1ec97442"],"vrchy.json":[1911,1,"66d339c8"],"autori.json":[1492,1,"8105b096"],"pruceli.json":[6193,1,"3b364ff2"],"detail.json":[2502,1,"83947d9b"],"ulicky.json":[3272,1,"5045ed82"],"voda3d.json":[19733,1,"0a6a4d6e"],"mobiliar.json":[12162,1,"bc7a0fe7"],"ostre.json":[173,1,"58d534a3"],"mista_zem.json":[335,1,"f46f63f9"],"ploty.json":[34950,1,"c2c3f5e6"],"ulice.json":[58746,1,"191a0239"],"chodniky.json":[55135,1,"cf886f81"],"sochy.bin":[3548604,1,"1fa5c98d"],"roky16.bin":[1066151,1,"cbd91814"],"teren16.bin":[740400,1,"7692764a"],"teren_stred16.bin":[581209,1,"492e5243"],"teren_kraj16.bin":[575969,1,"0fffa24c"],"stromy16.bin":[326381,1,"084c194a"],"auta.bin":[21920,1,"a5e49ae4"],"okoli.bin":[296313,1,"151acbe5"],"zem1250.webp":[161762,0,"fb02f3d1"],"zem1841.webp":[812094,0,"2a87c5d3"],"zemdnes.webp":[1485908,0,"6a41ed65"],"stred_driv.webp":[474338,0,"0d155555"],"stred_dnes.webp":[1474470,0,"b23db222"],"kraj_driv.webp":[632412,0,"04b997b5"],"kraj_dnes.webp":[2199772,0,"31ff4756"],"pruceli.webp":[2629510,0,"4ef1a70b"],"zem_stred.webp":[459708,0,"c2772450"],"zem_mesto.webp":[658730,0,"73f7b8c2"],"povrch.webp":[623022,0,"76dcbdf5"],"svet.webp":[55610,0,"f86c1c66"],"svet_vysky.webp":[16686,0,"bfa66602"],"voda.png":[212051,0,"a571f42e"],"lesy.png":[592436,0,"f3f546d6"],"fotky.bin":[1952530,0,"5128d6da"]},G='DecompressionStream' in self,F=Object.keys(L).sort((a,b)=>L[b][0]-L[a][0]),fr=F.slice(),P={},cel=F.reduce((a,n)=>a+L[n][0],0);let mam=0;
+<script>{const L={"kominy.json":[441,1,"ac2874e9"],"udaje.json":[62715,1,"4775290e"],"mesto_ziva.json":[259617,1,"c6119006"],"trasy.json":[10566,1,"96fbc6cc"],"vyjezdy.json":[1659,1,"68263ed2"],"okoli.json":[2941,1,"40bfcc19"],"mista.json":[11075,1,"1ec97442"],"vrchy.json":[1911,1,"66d339c8"],"autori.json":[1492,1,"8105b096"],"pruceli.json":[6193,1,"3b364ff2"],"detail.json":[2502,1,"83947d9b"],"ulicky.json":[3272,1,"5045ed82"],"voda3d.json":[19733,1,"0a6a4d6e"],"mobiliar.json":[12162,1,"bc7a0fe7"],"ostre.json":[173,1,"58d534a3"],"mista_zem.json":[335,1,"f46f63f9"],"ploty.json":[34950,1,"c2c3f5e6"],"ulice.json":[58746,1,"191a0239"],"chodniky.json":[55135,1,"cf886f81"],"sochy.bin":[3548604,1,"1fa5c98d"],"roky16.bin":[1066151,1,"cbd91814"],"teren16.bin":[740400,1,"7692764a"],"teren_stred16.bin":[581209,1,"492e5243"],"teren_kraj16.bin":[575969,1,"0fffa24c"],"stromy16.bin":[326381,1,"084c194a"],"auta.bin":[21920,1,"a5e49ae4"],"okoli.bin":[296313,1,"151acbe5"],"zem1250.webp":[161762,0,"fb02f3d1"],"zem1841.webp":[812094,0,"2a87c5d3"],"zemdnes.webp":[1485908,0,"6a41ed65"],"stred_driv.webp":[474338,0,"0d155555"],"stred_dnes.webp":[1474470,0,"b23db222"],"kraj_driv.webp":[632412,0,"04b997b5"],"kraj_dnes.webp":[2199772,0,"31ff4756"],"pruceli.webp":[2629510,0,"4ef1a70b"],"zem_stred.webp":[459708,0,"c2772450"],"zem_mesto.webp":[658730,0,"73f7b8c2"],"povrch.webp":[623022,0,"76dcbdf5"],"svet.webp":[55610,0,"f86c1c66"],"svet_vysky.webp":[16686,0,"bfa66602"],"voda.png":[212051,0,"a571f42e"],"lesy.png":[592436,0,"f3f546d6"],"fotky.bin":[1952530,0,"5128d6da"]},G='DecompressionStream' in self,F=Object.keys(L).sort((a,b)=>L[b][0]-L[a][0]),fr=F.slice(),P={},cel=F.reduce((a,n)=>a+L[n][0],0);let mam=0;
 // data pro webovou verzi: stáhnou se předem s ukazatelem, do paměti se rozbalí, až když je model potřebuje
 const krok=()=>postup(.4*Math.min(1,mam/cel),'Stahuju model města, '+Math.round(Math.min(mam,cel)/1e6)+' z '+Math.round(cel/1e6)+' MB');
 const stahni=async n=>{const [vel,z,v]=L[n];for(let k=0;;k++){let m=0;try{const r=await fetch('d/'+n+(z&&G?'.gz':'')+'?v='+v);if(!r.ok)throw new Error('Soubor '+n+' ('+r.status+')');if(!r.body||!r.body.getReader){const b=await r.blob();mam+=vel;krok();return b;}
@@ -592,8 +592,8 @@ function kresba(THREE){const n=512,a=new Uint8Array(n*n*4),h=(i,j,k=0)=>{const v
 
 return {X0,dlazdice,kresba,Y0,T_,NX,NY};})();
 const MOD_stromy_jysk=(()=>{"use strict";// na parkovišti kamionů a na dvorech stromy nerostou (letecký snímek je zaměnil za návěsy)
-const bezStromu=(x,y)=>x<-838&&x>-1000&&y<-1200+(x+842)*-.23&&y>-1290;
-const STROMY_JYSK=[[-829.5,-1204.6],[-818.2,-1202.2],[-806.4,-1203.6],[-795.6,-1206.4],[-785.2,-1209.8]].map(([x,y],i)=>[x,y,3.6+.3*(i%3),2019+i%2,9999,0]);
+const bezStromu=(x,y)=>x<-838&&x>-1000&&y<-1200+(x+842)*-.23&&y>-1290||x>-613&&x<-545&&y>341&&y<417;   // druhé: dlážděný dvůr pivovaru
+const STROMY_JYSK=[[-322.6,219.2,5.6,1948,9999,0],[69.9,119.4,2.1,1979,9999,0],[67.4,121.2,1.7,1979,9999,0],...[[-829.5,-1204.6],[-818.2,-1202.2],[-806.4,-1203.6],[-795.6,-1206.4],[-785.2,-1209.8]].map(([x,y],i)=>[x,y,3.6+.3*(i%3),2019+i%2,9999,0])];   // první: velký strom na dvorku za průjezdem čp. 123
 
 return {bezStromu,STROMY_JYSK};})();
 const MOD_stromy=(()=>{"use strict";// Stromy zblízka a ze střední dálky: kmen, větve a řídká koruna z trsů listí, přes kterou je vidět na domy. Jen největší dálku kreslí jednodušší tvary v model.js.
@@ -3499,23 +3499,31 @@ function druzba(h){
    // spodek převislých pater
    mat(0);quad(f(0,0,4.1),f(-1.3,6.2,4.1),f(-.2,6.2,4.1),f(.9,.6,4.1),OMS);quad(f(0,0,4.1),f(.9,.6,4.1),f(48.8,.6,4.1),f(48.8,0,4.1),OMS);}
   // ---------------------------------------------------------------- přízemí do náměstí: cihlové obložení, vstupy a výlohy
-  {const v0=.6,g=W([.9,v0],[48.8,v0],-1.2,4.1,[ot(14.6,.8,3.4,2.85,{pruchod:1}),ot(43.3-.9,.95,1.9,2.6,{pruchod:1}),ot(47.1-.9,.85,1.15,2.3,{hl:.3})],CIH,CC);
+  {const v0=.6,g=W([.9,v0],[48.8,v0],-1.2,4.1,[ot(14.6,.8,3.4,2.85,{pruchod:1}),ot(36.55,1.6,2.3,2.1,{pruchod:1}),ot(46.1,1.72,1.7,1.98,{pruchod:1})],CIH,CC);
    deska(g,-.02,48,-1.2,.42,.05,ZUT,Z_);
    // zádveří s dveřmi
-   for(const [s,w,z,v,n] of[[14.6,3.4,.8,2.85,4],[42.4,1.9,.95,2.6,2]]){const a=s-w/2,b=s+w/2,D=-1.3;pl(g,a,b,z,z+v,D,SKT,SKLO);for(let i=0;i<=n;i++)deska(g,a+w*i/n-.05,a+w*i/n+.05,z,z+v,D+.07,RA,0,D);for(const q of[0,.72,1])deska(g,a,b,z+v*q-.05,z+v*q+.05,D+.07,RA,0,D);mat(CC);quad(g(a,z,0),g(a,z,D),g(a,z+v,D),g(a,z+v,0),CIHT);quad(g(b,z,D),g(b,z,0),g(b,z+v,0),g(b,z+v,D),CIHT);mat(0);quad(g(a,z,D),g(a,z,0),g(b,z,0),g(b,z,D),ZU);quad(g(a,z+v,0),g(a,z+v,D),g(b,z+v,D),g(b,z+v,0),OMS);}
-   okno(g,46.2,.85,1.15,2.3,1,.72,RA);
+   for(const [s,w,z,v,n] of[[14.6,3.4,.8,2.85,4],[36.55,2.3,1.6,2.1,2],[46.1,1.7,1.72,1.98,2]]){const a=s-w/2,b=s+w/2,D=-1.3;pl(g,a,b,z,z+v,D,SKT,SKLO);for(let i=0;i<=n;i++)deska(g,a+w*i/n-.05,a+w*i/n+.05,z,z+v,D+.07,RA,0,D);for(const q of[0,.72,1])deska(g,a,b,z+v*q-.05,z+v*q+.05,D+.07,RA,0,D);mat(CC);quad(g(a,z,0),g(a,z,D),g(a,z+v,D),g(a,z+v,0),CIHT);quad(g(b,z,D),g(b,z,0),g(b,z+v,0),g(b,z+v,D),CIHT);mat(0);quad(g(a,z,D),g(a,z,0),g(b,z,0),g(b,z,D),ZU);quad(g(a,z+v,0),g(a,z+v,D),g(b,z+v,D),g(b,z+v,0),OMS);}
    // schody a stříšky nad vstupy
    const sch=(s0,s1,z1,n,k)=>{for(let i=0;i<n;i++){const u=s0+.9,w=s1+.9,d=v0-.02,y=d-.34*(n-i);kvadr(f,(w-u)/2,(d-y)/2,(u+w)/2,(d+y)/2,-1,z1-(n-1-i)*.155,k,Z_);}};
-   sch(12.5,16.7,.8,5,ZU);sch(41.1,43.7,.95,3,ZU);sch(45.4,47,.85,2,ZU);
+   sch(12.5,16.7,.8,5,ZU);
+   // vchody do banky a do fitka: betonové stupně mezi cihlovými zídkami, zábradlí a kolejnice pro kočárky
+   const ZV=c(188,186,180),zid=(s,l,z)=>{kvadr(f,.2,l/2,s+.9,v0-l/2,-1,z,CIHT,CC);kvadr(f,.25,l/2+.05,s+.9,v0-l/2,z,z+.08,ZV);},kolej=(s,z,n)=>{for(const q of[-.17,.17]){const u=s+.9+q,y0=v0-.1,y1=v0-.34*n-.1,z1=z-.155*n+.04;mat(M_);quad(f(u-.08,y1,z1),f(u+.08,y1,z1),f(u+.08,y0,z+.03),f(u-.08,y0,z+.03),KOV);mat(0);}};
+   const madlo=(s,z,n)=>{const u=s+.9,y0=v0-.15,y1=v0-.34*n,zz=y=>z+(y-y0)/(y0-y1)*.155*(n-.4);for(const y of[y0,(y0+y1)/2,y1])tycka(f,[u,y,zz(y)-.2],[u,y,zz(y)+.9],.022,KOV);for(const q of[.9,.5])tycka(f,[u,y0,z+q],[u,y1,zz(y1)+q],.022,KOV);};
+   sch(35.35,37.75,1.6,7,ZV);{for(let i=0;i<3;i++){const y=v0-.34*(7-i),zt=1.6-(6-i)*.155;kvadr(f,1.85,(v0-.95-y)/2,35.8+.9-.05,(v0-.95+y)/2,-1,zt-.002,ZV,Z_);}}
+   zid(38,2.35,2.0);kvadr(f,.2,.5,35.1+.9,v0-.45,-1,3.75,CIHT,CC);kolej(37.2,1.6,7);madlo(36.75,1.6,7);
+   sch(45.25,46.95,1.72,6,ZV);zid(44.95,1.75,2.1);zid(47.25,1.75,2.1);madlo(45.35,1.72,6);
+   // betonový práh a sklepní okna pod výlohou
+   kvadr(f,3.1,.42,41.35+.9,v0-.42,-1,.86,ZV,Z_);
    for(const s of[12.42,16.78])kvadr(f,.24,.95,s+.9,v0-.95,-1,1.35,CIHT,CC);
-   deska(g,12.2,17,3.72,4.12,1.75,TM);deska(g,41,43.8,3.72,4.02,1.3,TM);
+   deska(g,12.2,17,3.72,4.12,1.75,TM);deska(g,34.75,38.25,3.74,4.08,1.9,TM);deska(g,44.7,47.6,3.74,4.04,1.6,TM);
    for(const s of[14.6])tycka(f,[s+.9,v0-1.65,.1],[s+.9,v0-1.65,1.7],.025,KOV);
    if(banka){ced(g,12.35,16.85,3.76,4.08,1.78,{t:'LÉKÁRNA',p:'#1d5fae',b:'#ffffff',o:.72});
     const k=c(40,150,84);for(const d of[1.86]){deska(g,17.35,17.6,2.95,3.75,d-.4,k);deska(g,17.07,17.88,3.22,3.48,d-.4,k);}
-    ced(g,41.1,43.7,3.75,3.99,1.33,{t:'ORDINACE',p:'#5a6068',b:'#ffffff',o:.74});}
+    ced(g,34.85,38.15,3.76,4.06,1.93,{t:'ČESKÁ SPOŘITELNA',p:'#2a2c30',b:'#ffffff',o:.82});ced(g,44.85,47.45,3.76,4.02,1.63,{t:'FITNESS',p:'#2a2c30',b:'#ffffff',o:.8});
+    deska(g,34.2,34.62,2.75,3.5,.42,c(34,92,170),0,.36);deska(g,34.28,34.54,3.2,3.42,.43,c(238,238,234));}
    // výlohy mezi cihlovými pilíři
-   for(const [s0,s1,n] of[[17.9,22.3,4],[23.1,28.3,5],[29.1,34.7,5],[35.8,39.9,4]]){rastr(g,s0,s1,.62,3.6,n,[.24,.78],.03,banka?SED:RA);if(banka&&s0>22&&s0<30){pl(g,s0,s1,.64,1.3,.045,c(34,92,170));}}
-   if(banka)ced(g,24,33.8,3.64,4.0,.4,{t:'ČESKÁ SPOŘITELNA',p:'#e9eef4',b:'#1d4f9a',o:.7});
+   for(const [s0,s1,n] of[[17.9,22.3,4],[23.1,28.3,5],[29.1,34.7,5],[38.35,44.6,5]]){const V=s0>38;rastr(g,s0,s1,V?1.6:.62,3.62,n,V?[.72]:[.24,.78],.03,banka?SED:RA);if(V)for(const q of[38.9,41.7])deska(g,q,q+2.3,.98,1.36,.05,c(150,152,152));}
+   if(banka)ced(g,43.45,44.45,1.75,2.6,.06,{t:'NAILS',p:'#24262a',b:'#e6c33c',o:.8});
    else{ced(g,24.5,33.5,3.62,4.02,.4,{t:'RESTAURACE',p:'#ded2b6',b:'#5a3426',o:.7});
     // kruhový kovový reliéf u nároží
     const G=(s,z,d)=>g(s,z,d),n=20;for(let i=0;i<n;i++){const a=i*2*PI/n,b=(i+1)*2*PI/n,p=(t,r,d)=>G(3.4+Math.cos(t)*r,2.35+Math.sin(t)*r,d);mat(M_);tri(p(a,.95,.1),p(b,.95,.1),p(a,0,.16),c(150,112,70));quad(p(a,1.05,0),p(b,1.05,0),p(b,.95,.1),p(a,.95,.1),c(116,86,56));mat(0);}for(let i=0;i<7;i++){const a=i*PI/3.5;tycka(g,[3.4+Math.cos(a)*.25,2.35+Math.sin(a)*.25,.17],[3.4+Math.cos(a)*.82,2.35+Math.sin(a)*.82,.15],.035,c(196,152,92));}}}
@@ -3571,7 +3579,7 @@ function druzba(h){
     W([36,0],[48.8,0],11.6,13.1,[],OM,O_);deska(po(f,[36,0],[48.8,0]),0,12.8,13.0,13.16,.12,PLE);W([48.6,.2],[36,.2],12.7,13.1,[],OMS,O_);W([19.6,15.2],[50.2,15.1],12.7,13.4,[],OMS,O_);kvadr(f,2.2,2,42,9,12.7,15.1,OMS,O_);kvadr(f,2.35,2.15,42,9,15.1,15.26,PLE);}
    for(const [u,v,z] of banka?[[13.6,9.2,18],[41.2,8.6,18]]:[[13.6,9.2,18]])kvadr(f,.45,.4,u,v,14.5,z,CIHT,CC);}
   // ---------------------------------------------------------------- chodník před domem
-  lampa(f,8.5,-3.9,zem(8.5));lampa(f,29,-3.9,zem(29));lampa(f,45,-3.9,zem(45));stojan(f,19,-1.6,zem(19));stojan(f,37,-1.4,zem(37),3);
+  lampa(f,8.5,-3.9,zem(8.5));lampa(f,29,-3.9,zem(29));lampa(f,43,-3.9,zem(43));stojan(f,19,-1.6,zem(19));stojan(f,40.6,-1.5,zem(40.6),3);
   if(!banka){// letní terasa s pruhovanými slunečníky
    const K=[c(206,64,48),c(238,196,72),c(60,132,150),c(214,110,52)],z=zem(5);for(let i=0;i<4;i++)for(let j=0;j<2;j++){const u=1.8+i*2.75,v=-1.7-j*2.35;slunecnik(f,u,v,z,K[(i+j)%4],BI);stul(f,u+.05,v+.05,z,c(226,222,208));}
    for(let i=0;i<6;i++)kvadr(f,.75,.2,1.2+i*1.95,-5.5,-.4,z+.42,BET,Z_);for(let i=0;i<6;i++)for(let k=0;k<5;k++)soustr(f,.62+i*1.95+k*.29,-5.5,[[.05,z+.4],[.17,z+.52],[.13,z+.68],[0,z+.76]],6,k%2?c(214,58,62):TRA);}
@@ -4058,7 +4066,489 @@ function jidelna({N,ram,st,deska,tycka},{od270=1963.98,od170=1853.49}={}){const 
 }
 
 return {VLASTNI_JIDELNA,jidelna};})();
+const MOD_pivovar=(()=>{"use strict";// Pivovar v Palackého ulici a paneláky naproti (připomínky z prosince 2026). Předlohou jsou Street View z července 2026 a letecký snímek ČÚZK, půdorysy z katastru.
+const {T_,S_,Z_,P__,O_,C_}=MOD_pamatky;
+const VLASTNI_PIVOVAR=[1710,1711,1712,1713,4393];
+const SKLO=25,PI=Math.PI;
+function pivovar(h){const {N,ram,st,deska,ced,tycka}=h,{lin,mat,quad,tri,prizma,kvadr,zed,rimsa,sedlo,valba,soustr,NG,hgt,cc}=N,c=(r,g,b)=>lin([r,g,b]);
+ const SK=c(46,52,58),OKR=c(186,150,84),CIH=c(118,58,48),CIH2=c(98,48,40),KR=c(226,220,206),ZL=c(224,206,158),BI=c(232,226,212),SED=c(108,104,102),HN=c(132,82,44),TM=c(48,40,38),PL=c(126,128,130);
+ // pata: terén těsně před stěnou, aby okna nikde nelezla ze země
+ const pata=(R,a,b,v=-1)=>{let z=-1e9;for(let i=0;i<=8;i++)z=Math.max(z,hgt(...R.sv(a+(b-a)*i/8,v)));return z;};
+ const F=(R,a,b,v0,v1,z,od,do_=9999)=>{const f=R.F(a,b,v0,v1,od,do_);cc({base:z});return f;};
+ const okno=(g,s,z,w,v,n,k,pr=.66)=>{const a=s-w/2,b=s+w/2,e=.05;for(const [p,q,r,o] of[[a,a+e,z,z+v],[b-e,b,z,z+v],[a,b,z,z+e],[a,b,z+v-e,z+v]])deska(g,p,q,r,o,-.1,k,0,-.18);for(let i=1;i<n;i++)deska(g,a+w*i/n-.035,a+w*i/n+.035,z,z+v,-.09,k,0,-.18);if(pr)deska(g,a,b,z+v*pr-.03,z+v*pr+.03,-.085,k,0,-.18);};
+ const obl=(g,a,b,z0,z1,t,k,d=.05)=>{deska(g,a-t,a,z0,z1+t,d,k);deska(g,b,b+t,z0,z1+t,d,k);deska(g,a,b,z1,z1+t,d,k);};
+ const svod=(g,s,z)=>{tycka((u,v,h_)=>g(u,h_,v),[s,.1,.1],[s,.1,z],.055,PL);};
+ const A=1867;
+ // ================================================================ jižní křídlo do Palackého: u od nároží k východu, v do dvora
+ {const R=ram(-639.8,338,-18.41),z=-2.1,f=F(R,0,69.35,0,13,z,A),H=9.6,HA=10.5,V=12.6;
+  const cast=(a,b,k,d,Z=H)=>zed(f,[a,0],[b,0],-3.5,Z,d,k,O_),ot=(s,h_,w,v,o={})=>({s,h:h_,w,v,hl:.18,m:SKLO,k:SK,...o});
+  // a) okrová část u nároží: šest os, dole vysoká okna, v podstřeší čtvercová
+  {const X=[2.2,4.9,7.6,10.3,13],g=cast(.9,17.7,ZL,[...X.flatMap(s=>[ot(s,1.9,1,1.95),ot(s,5.9,1,1.95),ot(s,8.6,.8,.75)]),ot(15.7,5.9,1,1.95),ot(15.7,8.6,.8,.75),ot(15.5,.3,1.5,2.5,{m:P__,k:c(96,52,46)})],HA),q=g(0);const G=(s,h_,d=0)=>g(d)(s,h_);
+   for(const s of[...X,15.7])for(const [z0,v] of[[1.9,1.95],[5.9,1.95]]){if(s>15&&z0<2)continue;okno(G,s,z0,1,v,2,TM);obl(G,s-.5,s+.5,z0-.18,z0+v,.2,OKR);deska(G,s-.7,s+.7,z0-.18,z0,.06,OKR);}
+   deska(G,0,16.8,4.9,5.2,.1,OKR);deska(G,0,16.8,5.2,5.28,.18,OKR);deska(G,0,16.8,9.85,10.5,.14,OKR);svod(G,16.7,9.6);}
+  // b) bílá část s cihlově červenými okny, výplně pod okny jsou také červené
+  {const g=cast(17.7,39.2,KR,[...Array(8)].flatMap((_,i)=>[ot(1.7+i*2.62,1.55,.95,1.75),ot(1.7+i*2.62,5.6,.95,1.6)])),G=(s,h_,d=0)=>g(d)(s,h_),L=21.5;
+   for(let i=0;i<8;i++){const s=1.7+i*2.62;for(const [z0,v,d0] of[[1.55,1.75,.72],[5.6,1.6,4.88]]){okno(G,s,z0,.95,v,2,HN);obl(G,s-.475,s+.475,d0,z0+v,.17,CIH);deska(G,s-.475,s+.475,d0,z0,.03,CIH2);}}
+   deska(G,0,L,4.3,4.62,.1,CIH);deska(G,0,L,4.62,4.72,.2,CIH2);deska(G,0,L,8.35,9.6,.05,CIH);deska(G,0,L,9.3,9.6,.2,CIH2);deska(G,0,L,-2,.72,.05,SED);}
+  // c) čp. 69: bosované lizény, dole široká dřevěná okna, nahoře řada menších
+  {const wi=[[1.4,1],[4.6,3.3],[9.3,3.3],[14,1],[17.4,3.3],[21.7,3.3],[25.4,1],[28.4,1]],up=[3.6,5.8,8,10.2,14,16.4,18.5,20.6,22.7,25.4,28.4],L=30.15,g=cast(39.2,69.35,KR,[...wi.map(([s,w])=>ot(s,1.15,w,2.15)),...up.map(s=>ot(s,5.35,1,1.8))]),G=(s,h_,d=0)=>g(d)(s,h_);
+   for(const [s,w] of wi){okno(G,s,1.15,w,2.15,w>2?5:2,HN);obl(G,s-w/2,s+w/2,1.0,3.3,.17,CIH);deska(G,s-w/2-.17,s+w/2+.17,.98,1.15,.08,CIH);}
+   for(const s of up){okno(G,s,5.35,1,1.8,2,HN);obl(G,s-.5,s+.5,5.2,7.15,.16,CIH);deska(G,s-.66,s+.66,5.19,5.35,.08,CIH);}
+   deska(G,0,L,4.3,4.62,.1,CIH);deska(G,0,L,4.62,4.72,.2,CIH2);deska(G,0,L,8.35,9.6,.05,CIH);deska(G,0,L,9.3,9.6,.2,CIH2);deska(G,0,L,-2,.5,.06,SED);
+   for(const s of[.1,12.1,L-.62])for(let i=0;i<16;i++)deska(G,s,s+.52,.55+i*.49,.55+i*.49+.46,.12,CIH);
+   for(let s=2.2;s<L;s+=2.15)deska(G,s-.16,s+.16,8.72,8.9,.06,TM);svod(G,2.4,9.3);svod(G,L-.05,9.3);}
+  // štít k bráně: červené pásy v omítce, dvorní stěna
+  {const g=zed(f,[69.35,0],[69.35,V],-3.5,H,[ot(8.2,5.2,.9,1.7)],KR,O_,{vrch:[[0,H],[V/2,H+4.7],[V,H]]}),G=(s,h_,d=0)=>g(d)(s,h_);obl(G,7.75,8.65,5.05,6.9,.15,CIH);deska(G,0,.55,.5,H,.08,CIH);deska(G,0,V,4.3,4.62,.08,CIH);deska(G,0,V,8.9,9.2,.08,CIH);deska(G,0,V,-2,.5,.05,SED);
+   mat(0);for(const [a,b] of[[0,V/2],[V,V/2]]){const p=[G(a,H,.09),G(b,H+4.7,.09),G(b,H+4.35,.09),G(a,H-.35,.09)];quad(...(a?p:p.reverse()),CIH);}}
+  zed(f,[17.7,V],[11.8,V],-3.5,HA,[],ZL,O_);zed(f,[17.7,0],[17.7,V],-3.5,HA,[],ZL,O_);zed(f,[69.35,V],[17.7,V],-3.5,H,[...Array(16)].flatMap((_,i)=>[ot(2+i*3.1,1.3,1.1,1.7),ot(2+i*3.1,5.4,1.1,1.6)]),KR,O_);
+  // střechy: okrová a bílá část tašky do oranžova, čp. 69 červená
+  sedlo(f,8.3,V/2,9.4,V/2,HA,4.9,c(186,106,70),T_,{ov:.5,zad:0,polo:[1,0],ks:ZL,ms:O_});sedlo(f,28.4,V/2,11,V/2,H,4.8,c(176,98,66),T_,{ov:.5,zad:0,polo:[0,0],stit:0});sedlo(f,54.3,V/2,15.1,V/2,H,4.7,c(182,70,54),T_,{ov:.5,zad:.25,polo:[0,0],stit:0});
+  for(const u of[24,30,45,58,64])kvadr(f,.35,.3,u,V/2+1.6,H+3,H+5.6,c(168,112,88),C_);
+  // vjezdová brána s klenutým průjezdem mezi čp. 69 a 71
+  {const g=zed(f,[69.35,.35],[73.35,.35],-3.5,3.8,[{s:1.95,h:-1.1,w:3.1,v:4,typ:2,hl:.45,m:P__,k:c(70,46,34)}],KR,O_),G=(s,h_,d=0)=>g(d)(s,h_);prizma(f,[[69.35,.1],[73.35,.1],[73.35,.9],[69.35,.9]],3.8,[[69.35,.3],[73.35,.3],[73.35,.7],[69.35,.7]],4.1,c(176,84,64),T_);deska(G,0,4,3.55,3.75,.08,CIH);deska(G,1.93,1.98,-.9,2.8,-.38,TM,0,-.44);deska(G,2.2,3,.7,1.1,-.36,c(236,236,232),0,-.44);}}
+ // ================================================================ západní křídlo podél silnice: u od severu k nároží, v do dvora
+ {const R=ram(-616.7,400.7,-111.69),z=0,f=F(R,0,65.2,0,13,z,A),ot=(s,h_,w,v,o={})=>({s,h:h_,w,v,hl:.2,m:SKLO,k:SK,...o}),g0=(a,b,k,H,d)=>{const g=zed(f,[a,0],[b,0],-3.5,H,d,k,O_);return(s,h_,q=0)=>g(q)(s,h_);},spin=(G,a,b)=>{const n=Math.round((b-a)/3.4);for(let i=0;i<n;i++){const u=a+(b-a)*(i+.5)/n;deska(G,(b-a)*i/n,(b-a)*(i+1)/n,-2,hgt(...R.sv(u,-1))+.75,.03,c(196,186,164));}};
+  const sam=(G,L)=>{for(const [s,h_,w,v] of L){okno(G,s,h_,w,v,2,TM,0);obl(G,s-w/2,s+w/2,h_-.16,h_+v,.16,OKR);deska(G,s-w/2-.16,s+w/2+.16,h_-.16,h_,.05,OKR);}};
+  // nízká severní část
+  {const L=[[3,6.2,.9,.9],[7.4,6.2,.9,.9],[11.8,5.9,.9,.9]],G=g0(0,15.1,BI,8.4,L.map(q=>ot(...q)));sam(G,L);spin(G,0,15.1);deska(G,0,15.1,8.15,8.4,.18,c(150,80,62));zed(f,[0,18.5],[0,0],-3.5,8.4,[ot(5,5.9,.9,.9),ot(10,6.2,.9,.9),ot(15,6.4,.9,.9)],BI,O_);
+   mat(T_);{const k=c(176,82,62);quad(f(-.4,-.5,8.3),f(15.1,-.5,8.3),f(15.1,18.6,10.3),f(-.4,18.6,10.3),k);}mat(0);zed(f,[15.1,18.5],[0,18.5],-3.5,10.2,[],BI,O_);tri(f(0,18.5,8.35),f(0,0,8.35),f(0,18.5,10.25),BI);}
+  // sýpka s cihlovým pásem pod okapem
+  {const L=[[2.6,6.9,.95,.9],[6,6.9,.95,.9],[9.6,6.9,.95,.9],[2.4,3.7,.95,1],[5.9,3.7,1.1,.7],[9.4,3.4,.95,1],[12.2,3.2,.9,.9]],G=g0(15.1,28.7,BI,9.9,[...L.map(q=>ot(...q)),...[2.6,6,9.6].map(s=>ot(s,8.95,.9,.42,{k:TM,m:0}))]);sam(G,L.slice(3));for(const q of L.slice(0,3))okno(G,...q,2,TM,0);deska(G,0,13.6,8.3,8.94,.04,c(168,92,68),C_);deska(G,0,13.6,9.38,9.9,.04,c(168,92,68),C_);for(const [a,b] of[[0,2.15],[3.05,5.55],[6.45,9.15],[10.05,13.6]])deska(G,a,b,8.9,9.42,.04,c(168,92,68),C_);deska(G,0,13.6,7.98,8.3,.12,OKR);for(const s of[2.4,5.9,9.4])deska(G,s-.2,s+.2,5.3,5.65,.01,TM);spin(G,15.1,28.7);svod(G,.2,9.6);
+   zed(f,[15.1,19],[15.1,0],-3.5,9.9,[],BI,O_);}
+  // dlouhá bílá část s malými okny v okrových rámech
+  {const L=[...[2.6,6.4,10.6,17.6].map(s=>[s,5.3,1,1]),...[4.4,8.2,12.6,18.8].map(s=>[s,2.8-s*.03,1.05,1.05])],G=g0(28.7,50.7,BI,8.4,[...L.map(q=>ot(...q)),...[2.4,5.2,8.4,13.6,17].flatMap(s=>[ot(s-.35,7.4,.5,.34,{k:TM,m:0}),ot(s+.35,7.4,.5,.34,{k:TM,m:0})])]);sam(G,L);spin(G,28.7,50.7);deska(G,0,22,8.1,8.4,.16,c(206,176,120));svod(G,.1,8.2);}
+  // žlutá část u nároží
+  {const G=g0(50.7,64.1,ZL,8.4,[ot(3,4.2,2.7,1.8),ot(1.2,2,.7,1.2),...[7.6,10.3,12.7].flatMap((s,i)=>[ot(s,6.7,.85,.75),ot(s,4,.95,2.05),...(i<2?[ot(s+.3,.95,1.8,1.25)]:[])])]);okno(G,3,4.2,2.7,1.8,4,TM);for(const s of[7.6,10.3,12.7])okno(G,s,4,.95,2.05,2,TM);for(const s of[7.9,10.6])okno(G,s,.95,1.8,1.25,3,TM,0);deska(G,0,13.4,7.75,8.4,.14,OKR);svod(G,.15,8.2);
+   const q=zed(f,[64.1,0],[66.8,2.7],-3.5,8.4,[],ZL,O_),Q=(s,h_,d=0)=>q(d)(s,h_);deska(Q,0,3.8,7.75,8.4,.14,OKR);deska(Q,1.3,2.3,.1,.8,.05,TM);}
+  // dvorní stěna, štít a střechy
+  zed(f,[51,12.7],[28.7,12.7],-3.5,8.3,[2,5.6,9.2,12.8,16.4,20].flatMap(s=>[ot(s,1.4,1.1,1.6),ot(s,5.2,1.1,1.6)]),BI,O_);zed(f,[28.7,19],[15.1,19],-3.5,9.8,[3,7,11].flatMap(s=>[ot(s,1.4,1.1,1.6),ot(s,5.6,1.1,1.6)]),BI,O_);zed(f,[28.7,12.7],[28.7,19],-3.5,9.8,[],BI,O_);
+  sedlo(f,46.9,6.35,18.4,6.35,8.3,4.8,c(206,126,84),T_,{ov:.5,zad:0,polo:[0,1],stit:0});sedlo(f,21.9,9.5,6.8,9.5,9.8,6,c(142,92,72),T_,{ov:.5,zad:.2,polo:[1,.0],stit:0});for(const [u,v] of[[33,8],[41,5],[20,12]])kvadr(f,.4,.35,u,v,10.5,14.8,c(168,112,88),C_);
+  // hvozd se dvěma střechami a plechovou hlavicí, varna s plochou střechou
+  {const R3=ram(-585,383.5,3.5),g=F(R3,-13,18,-9,9,z,A);const k=c(226,214,192);zed(g,[-12,-5],[9,-5],-3,14.4,[-9,-5.5,-2,1.5,5].flatMap(s=>[2,6,10].map(h_=>ot(s+12,h_,1,1.6,{}))),k,O_);zed(g,[9,6],[-12,6],-3,14.4,[4,9,14].flatMap(s=>[3,7,11].map(h_=>ot(s,h_,1,1.4))),k,O_);zed(g,[-12,6],[-12,-5],-3,14.4,[],k,O_);zed(g,[9,-5],[9,6],-3,14.4,[],k,O_);
+   valba(g,-6.6,.5,5.6,5.6,14.4,3.6,c(166,96,72),T_);valba(g,2.6,.5,6.4,5.6,14.4,5.2,c(158,88,66),T_);soustr(g,2,.8,[[1.1,18.6],[1.1,19.9],[1.75,20.1],[.3,21.3]],12,c(150,176,172));
+   const w=F(ram(-566.5,378,-1.5),-9.5,9.5,-14,14,z,1976),b=c(226,224,216);kvadr(w,9.5,7.2,0,-7.2,-3,12.5,b,O_);kvadr(w,9.3,6.4,.2,6.6,-3,15.2,b,O_);for(const [a,q,x_,y_,h_] of[[9.5,7.2,0,-7.2,12.5],[9.3,6.4,.2,6.6,15.2]]){prizma(w,[[x_-a,y_-q],[x_+a,y_-q],[x_+a,y_+q],[x_-a,y_+q]],h_,[[x_-a+.3,y_-q+.3],[x_+a-.3,y_-q+.3],[x_+a-.3,y_+q-.3],[x_-a+.3,y_+q-.3]],h_+.05,c(120,116,112));rimsa(w,[[x_-a,y_-q],[x_+a,y_-q],[x_+a,y_+q],[x_-a,y_+q]],h_-.1,.35,.06,PL);}
+   for(const [u,v] of[[-5,-9],[1,-6],[5,-10],[-3,-4]])soustr(w,u,v,[[.35,12.5],[.35,13.9],[.55,14],[.1,14.4]],8,PL);for(const h_ of[2.4,6,9.4])for(let i=0;i<5;i++)deska((s,q,d=0)=>w(s,-14.4-d,q),-8+i*3.4,-6+i*3.4,h_,h_+1.5,.03,SK,SKLO);for(let i=0;i<4;i++)soustr(w,11.6+i*3.1,-5.5+i*.2,[[1.35,-1],[1.35,8.6],[.9,9.2],[.1,9.5]],14,c(206,210,212));soustr(w,11.4,1,[[1.9,-1],[1.9,13.2],[1.2,14],[.1,14.4]],16,c(212,214,216));}}
+ // ================================================================ správní budova na severu: bílá, tmavá valbová střecha
+ {const R=ram(-613.6,411.4,-2),z=pata(ram(-613.6,401,0),2,50),f=F(R,0,55,-14,3,z,1938),b=c(224,230,238),ot=(s,h_,w,v,o={})=>({s,h:h_,w,v,hl:.16,m:SKLO,k:SK,...o}),W=(P,Q,d)=>{const g=zed(f,P,Q,-3,7.9,d,b,O_);return(s,h_,q=0)=>g(q)(s,h_);},rad=(n,a,r)=>[...Array(n)].flatMap((_,i)=>[ot(a+i*r,1.4,1.5,1.5),ot(a+i*r,5,1.5,1.5)]);
+  const G=W([0,-10.2],[55,-15],rad(12,8,3.7)),Z=W([0,2.8],[0,-10.2],[ot(2.4,1.4,1.7,1.6),ot(2.4,5,1.7,1.6),ot(6.6,5,1.4,1.5),ot(11,5,.9,1.5),ot(9,0,1.6,2.5,{k:c(168,42,40),m:0})]);W([55,3.6],[0,2.8],rad(14,3,3.8));W([55,-15],[55,3.6],[]);
+  for(const [q,l] of[[G,55.2],[Z,13]]){deska(q,0,l,-1,.6,.04,c(150,156,164));deska(q,0,l,3.95,4.1,.05,c(204,212,222));}ced(Z,3.6,8.4,4.25,4.85,.06,{t:'PIVOVAR',b:'#b3261e',p:'#eef2f6'});prizma(f,[[-3.4,-12.5],[.2,-12.5],[.2,-4],[-3.4,-4]],3.2,[[-3.4,-12.5],[.2,-12.5],[.2,-4],[-3.4,-4]],3.45,PL);for(const v of[-12.2,-4.4])tycka(f,[-3.2,v,-.5],[-3.2,v,3.2],.06,PL);
+  valba(f,27.5,-6,27.6,8.7,7.9,3.2,c(74,78,86),S_,{ov:.5});for(const u of[9,18])for(let i=0;i<2;i++){mat(SKLO);const q=(a,v)=>f(u+a+i*4,v,7.9+(v+14.7)*.368+.12);quad(q(-1.9,-13.4),q(1.9,-13.4),q(1.9,-9.6),q(-1.9,-9.6),c(44,56,84));mat(0);}}
+ // ================================================================ čp. 72, dům U Bílého lva: klenutá okna a portály, okrový pás s nápisem
+ {const R=ram(-555.1,309,-23.8),L=20.1,V=19,H=9.2,z=pata(R,1,19)-.15,f=F(R,0,L,0,V,z,1848),w=c(224,214,178),ol=c(176,156,92),sv=c(236,228,200),so=c(156,140,120),W3=[7.05,10.05,13.05],PO=[2.75,17.35],ot=(s,h_,W_,v,o={})=>({s,h:h_,w:W_,v,hl:.2,m:SKLO,k:SK,...o});
+  const ho=[...W3.map(s=>[s,1.1]),...PO.flatMap(s=>[[s-1.25,.8],[s,1.5],[s+1.25,.8]])];
+  const g=zed(f,[0,0],[L,0],-3,H,[...W3.map(s=>ot(s,1.45,1.2,2.2,{typ:1})),ot(PO[0],.35,2.3,3.4,{typ:1,m:P__,k:c(66,44,34)}),ot(PO[1],.95,1.5,2.75,{typ:1}),...ho.map(([s,W_])=>ot(s,5.5,W_,1.85))],w,O_),G=(s,h_,d=0)=>g(d)(s,h_);
+  // klenuté šambrány: vnější a vnitřní lišta
+  const obk=(s,r,z0,zp,t,d,k)=>{deska(G,s-r-t,s-r,z0,zp,d,k);deska(G,s+r,s+r+t,z0,zp,d,k);mat(0);for(let i=0;i<14;i++){const a=PI*i/14,b=PI*(i+1)/14,p=(q,e,y)=>G(s+Math.cos(q)*e,zp+Math.sin(q)*e,y);quad(p(a,r,d),p(a,r+t,d),p(b,r+t,d),p(b,r,d),k);quad(p(a,r+t,d),p(a,r+t,0),p(b,r+t,0),p(b,r+t,d),k);}};
+  for(const s of W3){obk(s,.95,1.3,3.05,.13,.05,sv);okno(G,s,1.45,1.2,1.6,2,TM,0);deska(G,s-.85,s+.85,1.28,1.42,.12,sv);}
+  for(const s of PO){obk(s,1.75,.6,2.75,.2,.07,ol);obk(s,1.45,.6,2.75,.12,.05,sv);}
+  for(const [s,W_] of ho){okno(G,s,5.5,W_,1.85,W_>.9?2:1,TM);obl(G,s-W_/2,s+W_/2,5.4,7.35,.1,sv);}
+  deska(G,0,L,4.62,5.2,.07,ol);deska(G,0,L,5.2,5.32,.16,ol);deska(G,0,L,4.5,4.62,.1,sv);deska(G,0,L,-2,.62,.05,so);ced(G,5.4,14.7,4.7,5.12,.085,{t:'DŮM U BÍLÉHO LVA',b:'#efe6bd',p:'#a8955a'});
+  for(const s of[8.55,11.55,.75,19.35])for(const [r,kk,d] of[[.5,sv,.05],[.4,w,.07]])soustr((x,y,h_)=>G(s+x*1.5,4+y*.75,d+h_*.001),0,0,[[r,0],[r,1]],18,kk);
+  for(let i=0;i<4;i++)kvadr(f,.85-.0*i,.16,PO[1],-.12-i*.3,-1,.8-i*.2,so,Z_);for(let s=.35;s<L;s+=.62)deska(G,s-.09,s+.09,8.45,8.72,.3,sv);deska(G,0,L,8.05,8.15,.06,sv);rimsa(f,[[0,0],[L,0],[L,V],[0,V]],8.72,.3,.42,sv);svod(G,L-.1,9);
+  for(const [a,b] of[[[L,0],[L,V]],[[L,V],[0,V]],[[0,V],[0,0]]])zed(f,a,b,-3,H,a[1]===V&&b[1]===V?[3,7,11,15].flatMap(s=>[1.4,5.4].map(h_=>ot(s,h_,1.1,1.6))):[],w,O_);
+  sedlo(f,L/2,V/2,L/2,V/2,H,5.4,c(172,92,66),T_,{ov:.35,zad:.1,ks:w,ms:O_});for(const [u,v] of[[5,8],[13,11]])kvadr(f,.4,.35,u,v,12.5,16,c(168,112,88),C_);}
+ // ================================================================ paneláky v Palackého (od 1975): u od východu k západu, v od ulice dozadu
+ const panel=(x,y,uh,n,w,p,zap)=>{const LS=18.15,L=LS*n,R=ram(x,y,uh),z=pata(R,1,L-1,-1.5),f=F(R,0,L,0,10.1,z,1975.6),H=12.9,S0=1.25,P=2.8,X=[1.7,4.3,7.1,9.7,11.6,14,16.5],bi=c(240,240,236),so=c(112,92,80);
+  const okna=(q)=>[...Array(n)].flatMap((_,j)=>X.flatMap((s,i)=>[0,1,2,3].filter(k=>!(i===3&&k===0)).map(k=>({s:j*LS+s,h:S0+.85+k*P,w:i===2?2.3:i===3?1:1.5,v:1.5,hl:.12,m:SKLO,k:SK}))));
+  const g=zed(f,[0,0],[L,0],-3,H,okna(),w,O_),G=(s,h_,d=0)=>g(d)(s,h_);
+  for(let j=0;j<n;j++)for(const [i,s] of X.entries()){const wd=i===2?2.3:i===3?1:1.5;for(let k=0;k<4;k++){const h0=S0+.85+k*P;if(i!==3||k)okno(G,j*LS+s,h0,wd,1.5,i===2?3:i===3?1:2,bi,0);if(i<6){const s1=j*LS+s+wd/2+.04,s2=j*LS+X[i+1]-(i===1?1.15:i===2?.5:.75)-.04;if(s2-s1>.2&&!(k===0&&(i===2||i===3)))deska(G,s1,s2,h0-.05,h0+1.55,.03,p);}}}
+  for(let k=1;k<4;k++)deska(G,0,L,S0+k*P-.02,S0+k*P+.03,.012,w.map(v=>v*.8));for(let j=1;j<n;j++)deska(G,j*LS-.03,j*LS+.03,0,H,.02,w.map(v=>v*.75));
+  // sokl se sklepními okny, vchod se schody, stříškou a bílou stěnou
+  deska(G,0,L,-2,S0-.05,.04,so);for(let j=0;j<n;j++){for(const s of[1.7,4.3,14,16.5])deska(G,j*LS+s-.75,j*LS+s+.75,.45,.95,.06,c(60,64,70),SKLO);const s=j*LS+9.4;deska(G,s-2.6,s+1,S0-.1,S0+2.75,.07,bi);deska(G,s-.55,s+.6,S0,S0+2.2,.11,c(60,66,72),SKLO);deska(G,s-.05,s+.02,S0,S0+2.2,.13,bi);
+   kvadr(f,1.1,.75,s,-1.55,S0+2.45,S0+2.6,c(150,146,140));kvadr(f,.9,.6,s,-.65,-1,S0-.02,c(170,166,158),Z_);for(let i=0;i<5;i++)kvadr(f,.9,.16,s,-1.4-i*.31,-1,S0-.24-i*.24,c(170,166,158),Z_);for(const q of[-1,1]){tycka(f,[s+q*.92,-.2,S0+.9],[s+q*.92,-1.3,S0+.9],.03,TM);tycka(f,[s+q*.92,-1.3,S0+.9],[s+q*.92,-2.8,.9],.03,TM);for(const v of[-1.3,-2.75])tycka(f,[s+q*.92,v,-.5],[s+q*.92,v,v<-2?.9:S0+.9],.03,TM);}
+   for(const q of[-2.3,2.1])kvadr(f,.45,.45,s+q,-4.4,-1,1.15,c(166,112,84),C_);}
+  // zadní strana, štíty, atika
+  const g2=zed(f,[L,10.1],[0,10.1],-3,H,[...Array(n)].flatMap((_,j)=>[2,5.2,8.4,11.6,14.8].flatMap(s=>[0,1,2,3].map(k=>({s:j*LS+s+.6,h:S0+.85+k*P,w:1.7,v:1.5,hl:.12,k:SK})))),w,O_);
+  for(const [a,b,e] of[[[0,10.1],[0,0],!zap],[[L,0],[L,10.1],zap]]){const q=zed(f,a,b,-3,H,e?[0,1,2,3].map(k=>({s:e===zap&&zap?4:6,h:S0+.7+k*P,w:.75,v:1.7,hl:.12,m:SKLO,k:SK})):[],zap&&e?c(232,206,120):w,O_),Q=(s,h_,d=0)=>q(d)(s,h_);deska(Q,0,10.1,-2,S0-.05,.04,so);if(e)for(let k=0;k<3;k++)deska(Q,(zap?4:6)-.37,(zap?4:6)+.37,S0+2.45+k*P,S0+.65+(k+1)*P,.02,p);}
+  const Pq=[[0,0],[L,0],[L,10.1],[0,10.1]];rimsa(f,Pq,H-.25,.3,.08,c(176,178,180));mat(S_);quad(f(0,0,H+.03),f(L,0,H+.03),f(L,10.1,H+.03),f(0,10.1,H+.03),c(116,118,114));mat(0);for(let j=0;j<n;j++){kvadr(f,1.1,.9,j*LS+9,6,H,H+1.2,c(188,186,180));for(const u of[3,14.5])soustr(f,j*LS+u,5,[[.2,H],[.2,H+.9],[.32,H+.95],[.05,H+1.2]],8,PL);}
+  // předzahrádky s keři
+  let r=x*7.3;const nah=()=>{r=Math.sin(r*12.9898+78.233)*43758.5453;return r-Math.floor(r);};for(let u=.9;u<L-.6;u+=.95){const d=((u%LS)-9.4);if(Math.abs(d)<2.8)continue;for(const v of[-1.6,-3.4]){const a=.42+nah()*.28,q=.4+nah()*.5,U=u+nah()*.4,e=hgt(...R.sv(U,v+nah()*.3))-z;soustr(f,U,v,[[a*.7,e-.2],[a,e+q*.45],[a*.7,e+q*.85],[0,e+q]],6,[c(74,104,52),c(96,116,58),c(122,92,74),c(88,120,64)][Math.floor(nah()*4)],0,nah());}}};
+ panel(-566.9,294.1,159.4,2,c(232,218,176),c(222,172,104),true);panel(-550.3,286.3,159,1,c(206,204,196),c(150,140,128));panel(-533.7,278.7,158.5,1,c(214,200,180),c(146,98,74));panel(-516.9,270.9,158.6,1,c(218,206,186),c(158,108,82));}
+
+return {VLASTNI_PIVOVAR,pivovar};})();
+const MOD_grillova=(()=>{"use strict";// Průjezd domem čp. 123 z Husova náměstí a začátek Grillovy ulice směrem k letnímu kinu (připomínka z prosince 2026).
+// Předlohou jsou Street View z června 2014 a července 2026 a letecký snímek ČÚZK, půdorysy z katastru; vnitřek průjezdu je odhad.
+const {T_,Z_,P__,O_,C_}=MOD_pamatky;
+const {dilna,SK}=MOD_dilna;
+const VLASTNI_GRILLOVA=[4379,4395,4438,4425];
+const PI=Math.PI;
+function grillova(h,{PRU}){
+ const {N,ram,st,deska,ced,tycka}=h,{mat,quad,plocha,zed,kvadr,sedlo,valba,soustr,hgt,cc}=N,DLA=C_,D=dilna(h),{c,oba,okno,svod,prst,maly}=D;
+ const OK=c(62,72,80),BI=c(236,234,226),CR=c(222,212,190),HN=c(104,48,38),SED=c(150,148,140),TK=c(46,42,42),ZE=c(34,72,56),TS=c(176,92,66),DR=c(142,150,148),DL=c(128,127,123),KOV=c(120,124,128);
+ const q=PRU.h123,z=q.z,R=ram(-333.6,194,-24.58),L=10.34,V=17.05,S=8.82,P0=S-1.25,P1=S+1.25;
+ const F=(R_,a,b,v0,v1,z_,o,d=9999)=>{const f=R_.F(a,b,v0,v1,o,d,.1);cc({base:z_});return f;};
+ // zdi kolem půdorysu s okny a rámy; vrací plochy stěn (s, výška, předstup)
+ const zdi=(f,P,H,k,ot=[],bez=[])=>P.map((a,i)=>{if(bez.includes(i))return null;const b=P[(i+1)%P.length],O=ot[i]||[],h_=Array.isArray(H)?H[i]:H;zed(f,a,b,-3.2,h_,O.map(o=>({hl:.18,m:SK,k:OK,pevne:1,...o})),k,O_);const G=st(f,[a,b],0);for(const o of O)if(o.r)okno(G,o.s,o.h,o.w,o.v,{n:o.n||2,p:o.pz===undefined?.68:o.pz,k:o.r,d:-.12});return G;});
+ // dlažba po terénu: pás mezi dvěma lomenými čarami [v,u0,u1]
+ const dlazba=(f,R_,z_,Q,k,m=DLA,zd=.045)=>{mat(m);for(let i=0;i<Q.length-1;i++){const [v0,a0,b0]=Q[i],[v1,a1,b1]=Q[i+1],n=Math.max(1,Math.ceil((v1-v0)/1.3)),w=Math.max(1,Math.ceil(Math.max(b0-a0,b1-a1)/1.6));const p=(t,r)=>{const v=v0+(v1-v0)*t,u=(a0+(a1-a0)*t)*(1-r)+(b0+(b1-b0)*t)*r;return f(u,v,hgt(...R_.sv(u,v))-z_+zd);};for(let j=0;j<n;j++)for(let l=0;l<w;l++)quad(p(j/n,l/w),p(j/n,(l+1)/w),p((j+1)/n,(l+1)/w),p((j+1)/n,l/w),k);}mat(0);};
+ const zem=(u,v)=>hgt(...R.sv(u,v))-z;
+ // ================================================================ čp. 123: dům s průjezdem
+ {const f=F(R,0,L,0,V+6,z,1877),y=v=>zem(S,v)+.05,yp=Math.min(y(0),y(.4)),ya=y(V),HZ=8.2,ob=(s,y_)=>({s,h:y_-.4,w:2.5,v:3.0,typ:1,pruchod:1,hl:.35,k:CR});
+  const G=zdi(f,[[0,.06],[L,.06],[L,V],[0,V]],HZ,CR,[[{s:S,h:-.5,w:2.5,v:3.2,typ:1,pruchod:1,hl:.35},...[2.2,4.6,8.7].map(s=>({s,h:4.75,w:1,v:1.6,r:BI})),{s:3.2,h:1,w:2.2,v:1.9,r:HN,n:3}],[],[{...ob(L-S,ya),v:3.3},{s:7.7,h:ya+4.4,w:1,v:1.4,r:BI}],[]]);
+  // střecha a štít nad průčelím
+  sedlo(f,L/2,V/2,L/2,V/2,HZ,5,TS,T_,{ov:.4,zad:.06,ks:c(214,150,124),ms:O_});mat(T_);quad(f(1.3,-.42,8.15),f(3.36,-.42,10.98),f(3.36,4.6,10.98),f(1.3,.2,8.15),TS);quad(f(3.36,-.42,10.98),f(5.42,-.42,8.15),f(5.42,.2,8.15),f(3.36,4.6,10.98),TS);mat(0);
+  kvadr(f,.4,.35,3,7.5,12.4,14.6,c(214,206,190),O_);kvadr(f,.35,.3,7.4,10.2,12,14.2,c(168,112,88),C_);
+  // průjezd: boky, valená klenba, dlažba z kostek, soklový pás
+  const KL=c(236,230,212),CS=CR.map(v=>Math.min(.98,v*1.12)),ST=Math.max(y(0),ya)+1.55,VK=1.25,I=(u,v,w)=>f(u,v,w);
+  for(const [a,b,sm] of[[[P0,.3],[P0,V],1],[[P1,V],[P1,.3],-1]]){zed(f,a,b,-2,ST,sm>0?[{s:5.2,h:y(5.5),w:1,v:2.05,hl:.2,m:0,k:c(134,138,140),pevne:1}]:[{s:9.4,h:y(7.6),w:.95,v:2.05,hl:.2,m:P__,k:c(96,66,48),pevne:1}],CS,O_);const g=st(f,[a,b],0),l=V-.3;
+   for(let i=0;i<8;i++){const a0=l*i/8,a1=l*(i+1)/8,v=sm>0?.3+a0:V-a0,w=sm>0?.3+a1:V-a1;if(sm>0&&i>=2&&i<3||sm<0&&i===4)continue;mat(O_);quad(g(a0,-1,.03),g(a1,-1,.03),g(a1,y(w)+.75,.03),g(a0,y(v)+.75,.03),SED);}
+   mat(0);
+   // vývěsky a plakáty letního kina
+   for(const [s,W_,k] of sm>0?[[2.2,1.1,c(168,44,40)],[8.4,1.3,c(70,84,96)],[11.2,.8,c(214,196,120)]]:[[4.2,1.2,c(70,84,96)],[13.6,1.1,c(168,44,40)]]){const v=sm>0?.3+s:V-s,b=y(v)+1.15;deska(g,s-W_/2,s+W_/2,b,b+.95,.06,k);deska(g,s-W_/2+.07,s+W_/2-.07,b+.07,b+.88,.07,BI);for(let i=0;i<3;i++)deska(g,s-W_/2+.13+i*(W_-.26)/3,s-W_/2+.08+(i+1)*(W_-.26)/3,b+.13,b+.8,.08,[c(58,88,132),c(196,150,70),c(120,54,64)][(i+(s|0))%3]);}
+   if(sm>0)ced(g,7.6,9.2,y(8.7)+2.14,y(8.7)+2.36,.05,{t:'LETNÍ KINO',b:'#f4efe0',p:'#54606c',tl:700});}
+  {const m=10,p=t=>[S-VK*Math.cos(PI*t),ST+VK*Math.sin(PI*t)*.96];mat(40);for(let i=0;i<m;i++){const a=p(i/m),b=p((i+1)/m);for(let j=0;j<4;j++){const v=.3+(V-.3)*j/4,w=.3+(V-.3)*(j+1)/4;quad(I(a[0],v,a[1]),I(a[0],w,a[1]),I(b[0],w,b[1]),I(b[0],v,b[1]),KL);}}
+   // čela klenby: zeď nad obloukem, aby se nedalo vidět mezi klenbu a střechu
+   for(const v of[.3,V])for(let i=0;i<m;i++){const a=p(i/m),b=p((i+1)/m);oba(I(a[0],v,a[1]),I(b[0],v,b[1]),I(b[0],v,ST+1.9),I(a[0],v,ST+1.9),CR);}mat(0);
+   for(const v of[3.2,9,14.4])prst((a,b,w)=>I(S+a,v+b,w),[[0,0,ST+VK*.96,.02],[0,0,ST+VK*.96-.18,.13],[0,0,ST+VK*.96-.3,.1],[0,0,ST+VK*.96-.32,0]],c(250,240,206),8);}
+  dlazba(f,R,z,[[-.9,P0,P1],[V+.4,P0,P1]],c(134,130,124));
+  // dřevěná vrata otevřená ke zdi a patník uprostřed na konci
+  for(const [u,e] of[[P0+.09,1],[P1-.09,-1]]){const b=y(16.3);kvadr(f,.05,.62,u,V-.72,b,b+2.1,HN,P__);for(let i=0;i<3;i++)kvadr(f,.075,.62,u,V-.72,b+.25+i*.75,b+.34+i*.75,TK);}
+  {const b=zem(S,V+1.2);for(let i=0;i<5;i++)soustr(f,S-.9,V+1.6,[[.05,b+i*.18],[.05,b+(i+1)*.18]],8,i%2?c(232,232,228):c(188,40,36));}
+  // pavlač nad obloukem ze dvora: šedá prkna, pás bílých oken, konzoly
+  {const v1=V+1.35,b0=ya+3.15,b1=ya+5.75,a=4.6,g=zdi(f,[[a,V],[L-.05,V],[L-.05,v1],[a,v1]],b1,DR,[[],[],[]],[0,1,2,3]);const Q=[[[L-.05,V],[L-.05,v1]],[[L-.05,v1],[a,v1]],[[a,v1],[a,V]]];for(const [p,r] of Q){const l=Math.hypot(r[0]-p[0],r[1]-p[1]),O=l>3?[0,1,2,3,4].map(i=>({s:.75+i*1.03,h:b0+1.35,w:.86,v:.95,hl:.06,m:SK,k:OK,pevne:1})):[];zed(f,p,r,b0,b1,O,DR,P__);const G_=st(f,[p,r],0);for(const o of O)okno(G_,o.s,o.h,o.w,o.v,{n:2,p:0,k:BI,d:-.02,t:.06});for(let s=.14;s<l;s+=.28)deska(G_,s,s+.03,b0,b0+1.25,.02,DR.map(v=>v*.72));deska(G_,0,l,b0+1.25,b0+1.33,.06,BI);deska(G_,-.03,l+.03,b0-.12,b0+.03,.05,TK);}
+   mat(P__);oba(f(a,V,b0),f(L-.05,V,b0),f(L-.05,v1,b0),f(a,v1,b0),HN);mat(T_);quad(f(a-.2,v1+.4,b1-.1),f(L+.1,v1+.4,b1-.1),f(L+.1,V-.6,b1+1.05),f(a-.2,V-.6,b1+1.05),TS);mat(0);oba(f(a-.2,v1+.4,b1-.16),f(L+.1,v1+.4,b1-.16),f(L+.1,V-.1,b1-.05),f(a-.2,V-.1,b1-.05),HN);
+   for(const u of[a+.3,P0-.35,P1+.18]){kvadr(f,.07,.62,u,V+.66,b0-.3,b0-.1,HN,P__);}
+   {const g=st(f,[[L,V],[0,V]],0),s=L-S;for(let i=0;i<12;i++){const t=PI*i/12,t1=PI*(i+1)/12,w=(r,a_)=>g(s+r*Math.cos(a_),ya+1.63+r*Math.sin(a_),.05);quad(w(1.25,t),w(1.45,t),w(1.45,t1),w(1.25,t1),BI);}for(const e of[-1,1])deska(g,Math.min(s+e*1.25,s+e*1.45),Math.max(s+e*1.25,s+e*1.45),ya-.3,ya+1.65,.05,BI);}}
+  // dvorní křídlo vlevo od oblouku
+  {const y1=zem(4.6,20),g=zdi(f,[[.5,V],[4.6,V],[4.2,23],[.5,23]],6.2,c(214,206,190),[[],[{s:2.1,h:y1+1,w:.95,v:1.35,r:BI},{s:4.4,h:y1+1,w:.95,v:1.35,r:BI},{s:3.2,h:y1+3.7,w:.8,v:1.1,r:BI}],[{s:1.9,h:y1+3.6,w:.8,v:1.1,r:BI}],[]],[0]);sedlo(f,2.5,19.2,3.9,2.05,6.2,2.2,TS,T_,{al:0,ov:.3,zad:.15,polo:[0,0],ks:c(214,206,190),ms:O_});kvadr(f,.35,.35,3.4,18.4,7,9.6,BI,O_);
+   tycka(f,[4.75,23.1,y1],[4.75,23.1,y1+2.6],.04,KOV);const s_=st(f,[[5.05,23.16],[4.45,23.16]],0);D.terc(s_,.3,y1+2.35,.32,.03,c(196,34,38),.32,14);D.terc(s_,.3,y1+2.35,.22,.04,BI,.22,14);}}
+ // ================================================================ čp. 114: úzký dlouhý dům, vpředu infocentrum
+ {const f=F(R,L,16.8,0,39.5,z,1850),k=c(230,226,216),y=v=>zem(9.6,v),P=[[L,.06],[16.15,.06],[16.3,17.3],[16.45,24.7],[16.5,30.8],[16.84,39.2],[11.5,39.5],[11.35,32.3],[L,30.8],[10.2,20.2],[L,17.1]];
+  const Hs=[8.2,8.2,6,6,6.2,6.2,6.2,6.2,5.9,5.9,8.2],o=(s,h_,w,v,x={})=>({s,h:h_,w,v,r:HN,...x});
+  zdi(f,P,Hs,k,[[o(1.6,4.75,1,1.6),o(4.2,4.75,1,1.6),o(3.1,.4,1.1,2.4,{m:P__,k:HN})],[],[],[],[],[o(1.4,2.6,1,1.4),o(3.9,2.6,1,1.4)],[o(1.6,y(38)+1,1.05,1.35),o(4.4,y(35)+1,1.05,1.35),o(1.6,y(38)+3.6,.95,1.25),o(4.4,y(35)+3.6,.95,1.25)],[],[o(1.5,y(29)+.05,1,2.1,{m:P__,k:HN,r:0}),o(4,y(27)+1,1,1.35),o(7,y(24)+1,1,1.35),o(2.6,y(28)+3.5,.9,1.2),o(5.4,y(25)+3.5,.9,1.2),o(8.4,y(22)+3.5,.9,1.2)],[o(1.5,y(18.6)+1,.8,1.2)],[]]);
+  sedlo(f,13.25,8.55,2.92,8.5,8.2,5,c(168,72,56),T_,{ov:.4,zad:.05,ks:k,ms:O_});
+  mat(T_);quad(f(9.9,17,5.85),f(9.95,31,5.85),f(16.6,31,7.4),f(16.5,17,7.4),c(142,140,134));mat(0);sedlo(f,14.05,35.2,4.4,2.75,6.2,2.7,c(186,96,68),T_,{al:0,ov:.35,zad:.2,ks:k,ms:O_});
+  const g=st(f,[[L,30.8],[10.2,20.2]],0);svod(g,.3,y(30),5.9,KOV);deska(g,0,10.6,-1.5,y(25)+.55,.04,SED);kvadr(f,.35,.35,12.6,33.4,8.2,10.2,c(168,112,88),C_);}
+ // ================================================================ čp. 276: bílý dům s krámkem v Grillově ulici
+ {const R2=ram(-309.1,226.6,59.93),W_=24.15,V2=8.2,z2=Math.max(...[1,8,16,23].map(u=>hgt(...R2.sv(u,1.2)))),zz=Math.min(...[1,8,16,23].map(u=>hgt(...R2.sv(u,1.2)))),R3=ram(...R2.sv(W_,0),59.93+180),f=F(R3,0,W_,0,V2,zz,1932),k=c(236,234,228),y=u=>hgt(...R3.sv(u,.9))-zz,H=6;
+  // u podél ulice od severu k jihu, zleva doprava při pohledu z uličky
+  const ot=[],okn=(u,w,v,dz,x={})=>ot.push({s:u,h:y(u)+dz,w,v,...x});
+  for(const u of[2.2,5.6,9])okn(u,1.2,1.55,.95,{r:HN});okn(7.4,1.05,2.1,.05,{m:P__,k:HN});
+  okn(12.6,2.5,2.35,.1,{r:TK,n:6,pz:.5,k:c(40,40,44)});okn(15.6,2.2,2.2,.3,{r:TK,n:3,pz:0});okn(17.6,1.05,2.25,.1,{m:P__,k:c(70,40,34)});okn(19.6,2,1.9,.6,{r:TK,n:3,pz:0});okn(22.6,1.05,2.1,.05,{m:P__,k:HN});
+  for(const u of[12.6,16.2,19.8,22.8])okn(u,1.05,1.5,3.75,{r:c(150,62,40)});for(const u of[2.4,5.8,9])okn(u,.6,.45,4.3,{r:HN,n:1,pz:0});
+  const g=zdi(f,[[0,0],[W_,0],[W_,V2],[0,V2]],H,k,[ot])[0];
+  sedlo(f,W_/2,V2/2,W_/2,V2/2,H,3,c(182,78,58),T_,{ov:.45,zad:.15,ks:k,ms:O_});
+  // betonová stříška nad krámkem, podezdívka, svody, lampa a vývěsní štít
+  {const b=y(17)+2.75;kvadr(f,3.9,.55,17.7,-.5,b,b+.16,c(206,204,196));kvadr(f,3.95,.58,17.7,-.5,b+.16,b+.2,KOV);}
+  mat(O_);for(let i=0;i<8;i++){const a=W_*i/8,b=W_*(i+1)/8;quad(g(a,-1.2,.04),g(b,-1.2,.04),g(b,y(b)+.6,.04),g(a,y(a)+.6,.04),SED);}mat(0);
+  for(const u of[.25,10.4,W_-.2])svod(g,u,y(u),H,KOV);ced(g,9.2,10.3,y(10)+2.5,y(10)+3,.5,{t:'OBCHOD',b:'#5a4a22',p:'#e4dcc0',tl:600});}
+ // ================================================================ přízemní dům mezi dvorem a zahradou
+ {const R4=ram(-318.2,242.5,-22.9),z4=Math.max(...[1,6,12].map(u=>hgt(...R4.sv(u,-.8))),hgt(...R4.sv(14,6))),f=F(R4,-9.5,13.2,0,17.5,z4,1884),k=c(222,216,200),H=3.5,ot=[{s:1.5,h:.05,w:1,v:2.1,m:P__,k:c(92,70,54)},{s:4.2,h:.95,w:1.2,v:1.3,r:BI},{s:6.8,h:.05,w:1,v:2.1,m:P__,k:c(92,70,54)},{s:10.2,h:.05,w:2.4,v:2.3,m:P__,k:c(108,112,108)}],y=v=>hgt(...R4.sv(14,v))-z4;
+  const g=zdi(f,[[0,0],[13.05,0],[13.2,17.4],[7.4,17.4],[4.6,15.6],[-7.4,15.6],[-9.4,0]],H,k,[ot,[{s:3,h:y(3)+1,w:1.1,v:1.3,r:HN},{s:6.4,h:y(6)+1,w:1.1,v:1.3,r:HN},{s:10.2,h:y(10)+.05,w:1,v:2.05,m:P__,k:HN},{s:14,h:y(14)+1,w:1.1,v:1.3,r:HN}],[],[],[{s:3,h:1,w:1.1,v:1.3,r:BI},{s:8,h:1,w:1.1,v:1.3,r:BI}]]);
+  valba(f,2.2,7.8,11.2,8.1,H,3.2,c(128,128,124),T_,{ov:.4});mat(0);kvadr(f,3,1.1,10.2,16.4,H,H+.12,c(120,122,120));kvadr(f,.4,.4,8.6,3.4,3.9,6.9,c(196,186,168),O_);svod(g[0],.2,0,H,KOV);deska(g[0],0,13,-1.4,.42,.04,SED);deska(g[1],0,17.4,-1.6,.42,.04,SED);
+  // pouliční lampa na nároží
+  const s=12.4;tycka((a,b,w)=>g[0](a,w,b),[s,.05,3.1],[s,.75,3.35],.035,KOV);prst((a,b,w)=>g[0](s+a,w,.78+b),[[0,0,3.36,.12],[0,0,3.22,.17],[0,0,3.18,.12],[0,0,3.16,0]],c(240,236,216),8);}
+ // ================================================================ garáže se zelenými vraty a zeď pod velkým stromem
+ {const R5=ram(-324.8,226,67.6),z5=Math.max(...[1,8,14].map(u=>hgt(...R5.sv(u,-.8)))),f=F(R5,0,15.4,0,7.6,z5,1936),k=c(206,196,176),g=zdi(f,[[0,0],[15.4,0],[15.4,7.6],[0,7.6]],2.9,k,[[{s:2.2,h:.02,w:2.6,v:2.25,m:0,k:ZE},{s:5.4,h:.02,w:2.6,v:2.25,m:0,k:ZE},{s:8,h:.02,w:.95,v:2.05,m:0,k:ZE},{s:10.4,h:1,w:1,v:1.1,r:BI},{s:13.2,h:.02,w:2.5,v:2.25,m:0,k:ZE}]]);
+  sedlo(f,7.7,3.8,7.7,3.8,2.9,2.5,c(196,108,72),T_,{ov:.5,zad:.15,ks:k,ms:O_});for(const [s,w] of[[2.2,2.6],[5.4,2.6],[13.2,2.5]]){for(let i=1;i<6;i++)deska(g[0],s-w/2+w*i/6-.015,s-w/2+w*i/6+.015,.1,2.2,-.15,ZE.map(v=>v*.6),0,-.2);deska(g[0],s-.02,s+.02,.05,2.25,-.13,TK,0,-.2);}
+  for(const u of[4,9.5])kvadr(f,.45,.35,u,1.7,4.05,4.13,c(70,82,92));tycka(f,[11.9,-.5,-.2],[11.9,-.5,2.6],.035,KOV);{const s=st(f,[[11.6,-.54],[12.2,-.54]],0);deska(s,0,.6,2.0,2.6,.03,c(34,84,160));ced(s,.12,.48,2.08,2.52,.04,{t:'P',b:'#fff',p:'#2254a0',tl:700});}
+  // zeď s kovovou brankou od křídla domu ke garážím
+  const Q=[[4.2,23],[2.4,26],[.6,29.2],[-1.6,32.6]],fz=F(R,-2,5,22,33,z,1900);for(let i=0;i<3;i++){const [a,b]=[Q[i],Q[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.max(zem(...a),zem(...b));if(i===1){const G=st(fz,[a,b],0);for(let s=.12;s<l;s+=.17)tycka((x,v,w)=>G(x,w,v),[s,0,m],[s,0,m+1.75],.012,TK);for(const w of[.15,1.6])deska(G,0,l,m+w,m+w+.05,.02,TK,0,-.02);continue;}zed(fz,a,b,-2,m+1.7,[],c(176,170,156),O_);zed(fz,b,a,-2,m+1.7,[],c(176,170,156),O_);const G=st(fz,[a,b],0);deska(G,-.05,l+.05,m+1.7,m+1.8,.1,c(150,146,138),0,-.1);}}
+ // ================================================================ dvorek a ulička: šedá zámková dlažba
+ {const f=F(R,-12,12,V,60,z,1995);dlazba(f,R,z,[[V+.35,4.7,L-.05],[23,4.3,10.2],[29.5,.9,10.2],[33,-1.7,11.3],[39.6,-4.4,11.5],[44.8,-6.6,8.6]],DL);}
+}
+
+return {VLASTNI_GRILLOVA,grillova};})();
+const MOD_kamenna=(()=>{"use strict";// Ulice Kamenná a Masná mezi Husovým náměstím a Vysokou (připomínky z prosince 2026). Předlohou jsou Street View z července 2026
+// a letecký snímek ČÚZK, půdorysy z katastru; okna v zadní části čp. 130 a vrata ve zdech jsou odhad.
+const {T_,Z_,P__,O_,C_}=MOD_pamatky;
+const {dilna,SK}=MOD_dilna;
+const VLASTNI_KAMENNA=[4559,4534];
+const PI=Math.PI;
+function kamenna(h){
+ const {N,ram,st,deska,ced,tycka}=h,{mat,quad,zed,kvadr,sedlo,valba,soustr,hgt,cc}=N,D=dilna(h),{c,oba,okno,svod,prst,terc}=D;
+ const OK=c(62,72,80),BI=c(238,236,230),HN=c(112,56,42),SED=c(200,197,194),LIL=c(212,209,214),LI2=c(180,177,184),ZEL=c(210,222,190),TS=c(172,84,60),TK=c(48,44,44),KOV=c(120,124,128),VR=c(84,52,44);
+ const pata=(R,a,b,v=-1)=>{let z=-1e9;for(let i=0;i<=8;i++)z=Math.max(z,hgt(...R.sv(a+(b-a)*i/8,v)));return z;};
+ const F=(R,a,b,v0,v1,z,o,d=9999)=>{const f=R.F(a,b,v0,v1,o,d,.1);cc({base:z});return f;};
+ const zdi=(f,P,H,k,ot=[],bez=[],h0=-3.2)=>P.map((a,i)=>{const b=P[(i+1)%P.length],O=ot[i]||[];if(bez.includes(i))return null;zed(f,a,b,h0,H,O.map(o=>({hl:.18,m:SK,k:OK,pevne:1,...o})),k,O_);const G=st(f,[a,b],0);for(const o of O)if(o.r)okno(G,o.s,o.h,o.w,o.v,{n:o.n||2,p:o.pz===undefined?.68:o.pz,k:o.r,d:-.1});return G;});
+ const w=(s,h_,W,v,r,x={})=>({s,h:h_,w:W,v,r,...x}),dv=(s,h_,W,v,k)=>({s,h:h_,w:W,v,m:P__,k});
+ const dlazba=(f,R,z,Q,k,zd=.05)=>{mat(C_);for(let i=0;i<Q.length-1;i++){const [u0,a0,b0]=Q[i],[u1,a1,b1]=Q[i+1],n=Math.max(1,Math.ceil((u1-u0)/1.4)),m=Math.max(1,Math.ceil(Math.max(b0-a0,b1-a1)/1.6));const p=(t,r)=>{const u=u0+(u1-u0)*t,v=(a0+(a1-a0)*t)*(1-r)+(b0+(b1-b0)*t)*r;return f(u,v,hgt(...R.sv(u,v))-z+zd);};for(let j=0;j<n;j++)for(let l=0;l<m;l++)quad(p(j/n,(l+1)/m),p(j/n,l/m),p((j+1)/n,l/m),p((j+1)/n,(l+1)/m),k);}mat(0);};
+ const lampa=(g,s,z)=>{for(const e of[-1,1]){tycka((a,b,q)=>g(a,q,b),[s,.04,z-.25],[s+e*.12,.62,z],.03,TK);prst((a,b,q)=>g(s+e*.12+a,q,.64+b),[[0,0,z+.02,.1],[0,0,z-.08,.24],[0,0,z-.16,.2],[0,0,z-.3,0]],c(236,232,214),8);}};
+ const znacka=(f,u,v,b,kam)=>{tycka(f,[u,v,b],[u,v,b+2.9],.035,KOV);const g=st(f,kam>0?[[u-.45,v-.05],[u+.45,v-.05]]:[[u-.05,v+.45],[u-.05,v-.45]],0);deska(g,0,.9,b+2.3,b+2.9,.03,c(36,84,164));deska(g,.1,.8,b+2.38,b+2.44,.035,BI);deska(g,.5,.74,b+2.44,b+2.66,.035,BI);for(const s of[.18,.36])deska(g,s,s+.08,b+2.44,b+2.72,.035,BI);deska(g,.26,.64,b+1.85,b+2.23,.03,c(36,84,164));deska(g,.42,.48,b+1.9,b+2.18,.035,BI);};
+ // ================================================================ čp. 130: třípatrový dům s podloubím do Kamenné
+ const R=ram(-255.9,160.2,56.79);
+ {const z=pata(R,0,12,-2.6),zb=pata(R,14,28,-2.6)-z,f=F(R,-1,28.6,-1.8,7.2,z,1923),H=11,H2=10.6,Y=3.1,A=[.3,-1.75],B=[14.2,-1.72],C=[28.5,-1.6];
+  const Ga=zdi(f,[A,B,[14.2,6.4],[-.9,5.4],[0,0]],H,SED,[[2,5,8.2,11.6].flatMap(s=>[w(s,4.55,1.15,1.55,HN),w(s,7.9,1.15,1.55,HN)]),[],[2,5.4,9,12.5].flatMap(s=>[w(s,4.6,1.1,1.5,HN),w(s,7.9,1.1,1.5,HN),w(s,1.3,1.1,1.5,HN)])],[1],Y)[0];
+  const Gb=zdi(f,[B,C,[28.5,7.1],[14.2,6.4]],H2+zb*.3,SED,[[...[1.7,4.6,10.6,13].flatMap(s=>[w(s,4.5+zb*.5,1,1.45,HN),w(s,7.8+zb*.3,1,1.45,HN)]),w(7.5,7.8+zb*.3,.7,1.1,HN),dv(7.4,4.35+zb*.5,.95,2.1,HN)],[w(2.6,8+zb*.3,1.05,1.5,HN),w(6,8+zb*.3,1.05,1.5,HN),w(2.6,4.8+zb,1.05,1.5,HN)],[2.4,5.6,8.8,12].flatMap(s=>[w(s,4.6,1.1,1.5,HN),w(s,7.9,1.1,1.5,HN)])],[3],Y)[0];
+  // přízemí: za podloubím je zeď hloub, dál lícuje s patry
+  const P=[[0,0],[10.4,0],[10.4,-1.68],B,C,[28.5,7.1],[14.2,6.4],[-.9,5.4]],G0=zdi(f,P,Y+.02,LIL,[[w(1.9,.75,1.7,1.9,HN,{n:2,pz:0}),dv(4.2,.05,1,2.2,HN),w(6.4,.9,1.4,1.6,HN),dv(9,.05,1,2.2,c(150,154,160))],[],[w(2,1.1,.6,1.1,BI)],[w(1.6,zb+1.3,.55,.9,BI,{n:1,pz:0}),w(4.4,zb+1.05,1.35,1.35,BI,{n:3}),dv(7.6,zb+.05,1.1,2.15,c(70,74,90)),w(10.4,zb+1.2,.9,1.2,BI),w(12.9,zb+1.4,.6,.6,BI,{n:1,pz:0})],[],[]]);
+  {const g=st(f,[[-.9,5.4],[0,0]],0);deska(g,4.45,5.5,-1.2,3.3,.36,LIL,0,.28);}
+  mat(O_);oba(f(0,0,Y),f(10.4,0,Y),f(10.4,-1.75,Y),f(.3,-1.75,Y),BI);mat(0);
+  for(const u of[.48,2.95,5.45,7.95])kvadr(f,.2,.2,u,-1.52,-1,Y,LIL,O_),kvadr(f,.23,.23,u,-1.52,-1,.3,LI2,O_);
+  deska(Ga,-.02,14,Y,Y+.42,.03,LI2);deska(Gb,0,14.3,Y,Y+.42,.03,LI2);deska(G0[3],0,14.3,-2,zb+.75,.04,LI2);deska(G0[2],0,3.8,-2,zb*.4+.6,.04,LI2);
+  for(const [g,L_,e] of[[Ga,13.9,H],[Gb,14.3,H2+zb*.3]]){deska(g,-.1,L_,e-.24,e,.3,BI);deska(g,0,L_,e-.42,e-.24,.12,BI);}
+  // malý balkon nad vjezdem
+  {const b=4.3+zb*.5;kvadr(f,.95,.5,21.6,-2.2,b-.14,b,BI);for(const q of[[20.7,-2.66,22.5,-2.66],[20.7,-2.66,20.7,-1.75],[22.5,-2.66,22.5,-1.75]]){const l=Math.hypot(q[2]-q[0],q[3]-q[1]),n=Math.round(l/.14);for(let i=0;i<=n;i++){const u=q[0]+(q[2]-q[0])*i/n,v=q[1]+(q[3]-q[1])*i/n;tycka(f,[u,v,b],[u,v,b+1],.012,TK);}tycka(f,[q[0],q[1],b+1],[q[2],q[3],b+1],.025,TK);}}
+  valba(f,6.9,1.95,7.5,4.1,H,3.7,TS,T_,{ov:.5});sedlo(f,21.4,2.65,7.1,4.35,H2+zb*.3,3.5,TS,T_,{ov:.5,zad:.1,ks:SED,ms:O_});
+  for(const [u,v,t] of[[5,4.4,15.2],[17.4,1.4,15.2],[27.7,1.2,15.4]])kvadr(f,.34,.3,u,v,11.6,t,c(190,184,176),O_);
+  svod(Ga,.25,Y,H-.3,KOV);svod(Gb,.1,zb,H2,KOV);svod(Gb,14.1,zb,H2,KOV);lampa(Ga,12.4,5.4);lampa(Gb,11.8,4.6+zb*.5);
+  // betonový truhlík před podloubím
+  {const [x,y]=R.sv(-1.1,-2.4),b=hgt(x,y)-z;kvadr(f,.42,.3,-1.1,-2.4,b-.1,b+.5,c(176,172,166),O_);prst((a,q,s)=>f(-1.1+a,-2.4+q,b+s),[[0,0,.5,.3],[0,0,.72,.34],[0,0,.9,0]],c(84,122,66),7);}}
+ // ================================================================ nízký domek za čp. 130 s taškovou valbou
+ {const z=pata(R,29,48,-.9),z0=Math.min(...[29,34,40,48].map(u=>hgt(...R.sv(u,-.9))))-z,f=F(R,28.5,48.3,0,7.2,z,1920),k=c(206,190,150),y=u=>hgt(...R.sv(u,-.8))-z,H=2.9,O=[w(1.7,y(30)+1,.75,1.05,BI),dv(3.9,y(32.4)+.05,.95,2.05,VR),w(6.6,y(35)+1.05,.8,.95,TK),w(9,y(37.5)+1.05,.8,.95,TK),w(12.4,y(41)+1,1.1,1,TK,{n:4,pz:.5}),w(15.6,y(44)+1,1.1,1,TK,{n:4,pz:.5}),w(18,y(46.6)+1,.8,1,BI)],g=zdi(f,[[28.5,.1],[48.3,.17],[48.2,7.18],[28.5,7.1]],H,k,[O,[w(3.4,y(48)+1,1,1.2,BI)]])[0];
+  valba(f,38.5,3.6,10,3.6,H,3.3,TS,T_,{ov:.45});mat(0);const sr=3.3/3.6;for(const u of[33.2,41.8]){const q=(a,b,e)=>f(u+a,1.7+b,H+(1.7+b)*sr+e);quad(q(-.42,-.4,.1),q(.42,-.4,.1),q(.42,.4,.1),q(-.42,.4,.1),TK);mat(SK);quad(q(-.35,-.33,.12),q(.35,-.33,.12),q(.35,.33,.12),q(-.35,.33,.12),c(150,172,190));mat(0);}
+  kvadr(f,.4,.35,36.6,3.4,5.2,7.7,c(196,182,150),O_);svod(g,.2,z0,H,KOV);svod(g,19.6,y(48),H,KOV);deska(g,0,19.8,z0-1,y(38)+.3,.03,c(168,158,136));}
+ // ================================================================ protější strana Kamenné: zelená zeď s vraty, garáž a hnědá brána
+ {const Q=[[-240.6,172.1],[-235.4,179.1],[-230.7,185.5],[-226.8,191.4]],zd=(i,o)=>{const a=Q[i+1],b=Q[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),S=ram(...a,Math.atan2(b[1]-a[1],b[0]-a[0])*180/PI),z=Math.min(...[0,.5,1].map(t=>hgt(...S.sv(l*t,-.6))));return {S,l,z,f:F(S,0,l,0,8,z,o),y:s=>hgt(...S.sv(s,-.5))-z};};
+  {const {l,f,y}=zd(0,1960),T=y(0)+2.35,g=zdi(f,[[0,0],[l,0],[l,.3],[0,.3]],T,ZEL,[[{s:l-2.3,h:y(l-2.3)+.03,w:2.9,v:2.15,m:0,k:VR,hl:.1},w(l-5.2,y(l-5)+1.45,.7,.5,BI,{n:1,pz:0}),w(l-6.6,y(l-6.4)+1.45,.7,.5,BI,{n:1,pz:0})]])[0],b=y(l-2.3)+.03;deska(g,-.05,l+.05,T,T+.12,.12,c(196,188,170),0,-.4);
+   deska(g,l-2.33,l-2.27,b,b+2.15,-.05,TK,0,-.1);for(let r=0;r<2;r++)for(let i=0;i<8;i++){const s=l-3.6+i*.37;kolecko(g,s,b+1.62+r*.3);}
+   function kolecko(g,s,q){terc(g,s,q,.13,-.06,c(214,206,186),.13,8,-.1);}}
+  {const {l,f,y}=zd(1,1996),H=y(l/2)+2.75,g=zdi(f,[[0,0],[l,0],[l,6.4],[0,6.4]],H,c(226,224,216),[[{s:2.4,h:y(2.4)+.03,w:2.7,v:2.2,m:P__,k:c(150,146,140),hl:.12},w(5.6,y(5.6)+1.1,1,1,BI)]])[0];kvadr(f,l/2+.2,3.4,l/2,3.2,H,H+.14,c(112,114,118));deska(g,-.2,l+.2,H-.02,H+.14,.24,KOV);}
+  {const {l,f,y}=zd(2,1970),T=y(0)+2.2,g=zdi(f,[[0,0],[l,0],[l,.28],[0,.28]],T,c(228,226,218),[[{s:2.7,h:y(2.7)+.03,w:4.3,v:1.95,m:P__,k:VR,hl:.08}]])[0];deska(g,-.05,l+.05,T,T+.1,.1,c(150,146,138),0,-.36);for(let i=0;i<8;i++)deska(g,.62+i*.53,.65+i*.53,y(2.7)+.06,y(2.7)+1.95,-.05,TK,0,-.08);}}
+ // ================================================================ dlažba od domu k domu, uprostřed dva tmavší pásy pro vodu
+ {const z=hgt(...R.sv(10,-4)),f=F(R,-3,52,-7.5,1,z,1996),k=c(122,122,120),kt=c(92,93,94);dlazba(f,R,z,[[-3,-7.2,1],[.2,-6.4,-.05],[10.4,-6.3,-.05],[10.5,-6.3,-1.8],[18.3,-6.25,-1.7],[27,-6.75,-1.65],[28.5,-6.8,.05],[35,-7.2,.1],[42,-7.2,.1],[52,-6.9,.1]],k);for(const v of[-4.5,-3.9])dlazba(f,R,z,[[-3,v,v+.28],[18,v,v+.28],[52,v-.2,v+.08]],kt,.065);
+  znacka(f,1.6,-5.95,hgt(...R.sv(1.6,-5.95))-z,-1);}
+ {const M=ram(-232.3,147.4,56.55),z=hgt(...M.sv(15,-4)),f=F(M,-1,46,-8.6,0,z,1996),k=c(124,124,121),kt=c(94,95,96);dlazba(f,M,z,[[-1,-8,-.05],[3,-8.2,-.05],[24,-8,-.05],[33,-7.6,-.05],[46,-7.4,-.1]],k);for(const v of[-4.6,-4])dlazba(f,M,z,[[-1,v,v+.28],[46,v,v+.28]],kt,.065);
+  // značka u nároží a kulatá přikázaná směrovka u nízké zdi
+  znacka(f,.9,-1,hgt(...M.sv(.9,-1))-z,-1);{const u=17,b=hgt(...M.sv(u,-.7))-z;tycka(f,[u,-.7,b],[u,-.7,b+2.4],.035,KOV);const g=st(f,[[u+.35,-.35],[u+.35,-1.05]].reverse(),0);terc(g,.35,b+2.3,.32,.03,c(36,84,164),.32,16);deska(g,.16,.54,b+2.27,b+2.33,.04,BI);}}
+ // ================================================================ čp. 261: kavárna Café Music v Masné (podoba podle Street View z července 2026)
+ {const R=ram(-214.05,174.64,57.26),z=hgt(...R.sv(4,-.3)),f=R.F(-1,9.5,-2,1,2012,9999,.1);cc({base:z});const g=st(f,[[0,0],[8.32,0]],0),G=s=>hgt(...R.sv(s,-.2))-z,DR=c(150,72,42),DT=c(112,50,30),CE=c(44,42,42);
+  const y=G(2.8);deska(g,2.22,3.42,y-.3,y+2.08,.12,DR,P__);deska(g,2.4,3.24,y+1.05,y+2.02,.13,c(58,68,76),SK);for(const [a,b,p,q] of[[2.79,2.85,1.05,2.02],[2.4,3.24,1.5,1.56]])deska(g,a,b,y+p,y+q,.15,DR);deska(g,2.4,3.24,y+.2,y+.9,.14,DT,P__);deska(g,3.24,3.3,y+1,y+1.25,.17,c(196,170,90));
+  deska(g,.5,4.7,y+2.13,y+2.62,.12,CE);ced(g,.6,4.6,y+2.15,y+2.6,.135,{t:'CAFÉ MUSIC',p:'#2c2a2a',b:'#d8d4cc',o:.8});
+  // vývěsní štítek na konzole a růže u nároží
+  tycka(f,[5.55,0,G(5.5)+3.3],[5.55,-.75,G(5.5)+3.3],.02,CE);kvadr(f,.02,.2,5.55,-.5,G(5.5)+2.6,G(5.5)+3.2,CE);
+  const zr=G(7.7);for(let i=0;i<13;i++){const a=i*2.4,x=7.75+.42*Math.sin(a)*(1-.03*i),q=zr+.15+i*.2,r=.26-.006*i;prst(f,[[x,-.14,q-r,.05],[x,-.14,q,r,r*.6],[x,-.14,q+r,0]],c(72+6*(i%3),104,56),6);if(i>2)for(const e of[-1,1])prst(f,[[x+e*.14,-.3,q-.06+.05*e,.02],[x+e*.14,-.3,q+.05*e,.075],[x+e*.14,-.3,q+.07+.05*e,0]],c(196,40,58),5);}}
+}
+
+return {VLASTNI_KAMENNA,kamenna};})();
+const MOD_coop=(()=>{"use strict";// Samoobsluha čp. 2078 v ulici Dukelských hrdinů (Coop), výdejní boxy před ní a vysoká zeď dvora vedle (připomínka z prosince 2026).
+// Předlohou je Street View z října 2019, letecký snímek ČÚZK a půdorys z katastru. AlzaBox stojí podle České pošty vlevo od hlavního vchodu; místo Z-BOXu a roky boxů jsou odhad.
+// Zeď dvora na snímku z roku 1953 ještě není, na snímku z roku 2001 už ano, proto vzniká spolu s obchodem.
+const {T_,Z_,P__,O_,C_,S_,M_}=MOD_pamatky;
+const {dilna,SK}=MOD_dilna;
+const VLASTNI_COOP=[1697];
+const PI=Math.PI,OD=1978,COOP=2003,BOXY=2022;
+function coop(h){
+ const {N,ram,st,deska,ced,tycka}=h,{mat,quad,plocha,zed,kvadr,prizma,hgt,cc}=N,D=dilna(h),{c,oba,okno,prst,terc,maly}=D;
+ const MA=c(204,226,206),FA=c(226,234,224),RU=c(186,142,128),ZE=c(92,172,84),OR=c(226,98,44),BI=c(238,238,234),SE=c(186,190,190),OK=c(62,72,80),KA=c(140,132,122),BT=c(176,174,168),RT=c(112,116,110),HN=c(118,74,52),BE=c(226,204,150),BES=c(204,182,132),KER=[c(96,118,66),c(104,126,72),c(92,112,62)];
+ const zb=.6,R=ram(-764.4,378.2,-19.68),g0=(u,v)=>hgt(...R.sv(u,v))-zb;
+ const F=(o,d=9999,a=-3,b=36,v0=-9,v1=28)=>{const f=R.F(a,b,v0,v1,o,d,.1);cc({base:zb});return f;};
+ // ---------------------------------------------------------------- obchod
+ {const f=F(OD),H=3.7,zd=(a,b,O=[],k=MA,m=O_,z=H)=>{zed(f,a,b,-2.6,z,O.map(o=>({hl:.16,m:SK,k:OK,pevne:1,...o})),k,m);const g=st(f,[a,b],0);for(const o of O)if(o.r)okno(g,o.s,o.h,o.w,o.v,{n:o.n||2,p:o.pz||0,k:o.r,d:-.1});return g;};
+  const g=zd([0,0],[25.6,0],[...[[2.8,1.3],[6.6,1.3],[11.1,1.4]].map(([s,w])=>({s,h:1.15,w,v:1.25,r:BI,n:2})),{s:9,h:.02,w:1.05,v:2.15,r:ZE,n:2}]);
+  deska(g,0,25.6,-.5,.28,.04,KA,Z_);
+  // prosklený roh s hlavním vchodem
+  const sk=(a,b,n,D_)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),q=st(f,[a,b],0);mat(SK);quad(q(0,0,-.05),q(l,0,-.05),q(l,3.1,-.05),q(0,3.1,-.05),OK);mat(0);for(let i=0;i<=n;i++)deska(q,Math.max(0,l*i/n-.05),Math.min(l,l*i/n+.05),0,3.2,.04,ZE,0,-.1);for(const z of[.02,2.3,3.12])deska(q,0,l,z,z+.09,.04,ZE,0,-.1);deska(q,0,l,-1.4,.02,.02,BT,Z_);deska(q,0,l,3.2,H,.02,MA,O_);return q;};
+  const q=sk([25.6,0],[30.6,0],5);deska(q,.08,4.92,2.42,3.1,-.02,BI);
+  for(const s of[1.5,2.5,3.5])deska(q,s-.03,s+.03,.95,1.25,.09,SE,M_);
+  const w=sk([30.6,0],[30.6,5.6],2);deska(w,.12,5.48,.08,.62,.03,MA,O_);deska(w,.12,5.48,.68,1.95,.03,OR);deska(w,.12,5.48,2.0,3.08,.03,BI);
+  // kamenný pilíř, boční a zadní stěny
+  zed(f,[30.6,5.6],[31,5.6],-2.6,H,[],KA,Z_);zed(f,[31,5.6],[31,7.4],-2.6,H,[],KA,Z_);zed(f,[31,7.4],[30.6,7.4],-2.6,H,[],KA,Z_);
+  const gb=zd([30.6,7.4],[30.6,18.9],[1.6,4.2,6.8,9.4].map(s=>({s,h:2.1,w:1.9,v:.95,r:BI,n:2})));deska(gb,0,11.5,-.4,.75,.03,FA,O_);
+  zd([30.6,18.9],[30.7,25.6],[],MA,O_,3);zd([30.7,25.6],[24.5,25.7],[{s:3,h:.9,w:2.4,v:1.95,m:M_,k:c(150,156,156)}],MA,O_,3);zd([24.5,25.7],[24.3,18.9],[{s:3.4,h:1.9,w:1.4,v:.9,r:BI}],MA,O_,3);
+  zd([24.3,18.9],[0,18.9],[3,7,11,15,19].map(s=>({s,h:1.9,w:1.8,v:.95,r:BI})));zd([0,18.9],[0,0],[4,9,14].map(s=>({s,h:1.3,w:1.4,v:1.2,r:BI})));
+  // předsunutá střecha s růžovým pruhem a světlým lemem
+  const P=[[-.7,-1.45],[31.9,-1.45],[31.9,19.4],[24.2,19.4],[-.7,19.4]],Q=[[-.76,-1.51],[31.96,-1.51],[31.96,19.46],[24.2,19.46],[-.76,19.46]];
+  prizma(f,Q,H-.02,Q,H+.2,RU,0);prizma(f,P,H+.2,P,H+.68,FA,0);mat(S_);plocha(P,[],(x,y)=>f(x,y,H+.69),RT);mat(0);
+  oba(f(-.76,-1.5,H-.02),f(31.96,-1.5,H-.02),f(31.96,.1,H-.02),f(-.76,.1,H-.02),BI);oba(f(30.5,0,H-.02),f(31.96,0,H-.02),f(31.96,19.4,H-.02),f(30.5,19.4,H-.02),BI);oba(f(-.76,0,H-.02),f(.05,0,H-.02),f(.05,19.4,H-.02),f(-.76,19.4,H-.02),BI);
+  const P2=[[24.2,18.9],[31,18.9],[31.1,26],[24.2,26]];prizma(f,P2,2.95,P2,3.3,FA,0);mat(S_);plocha(P2,[],(x,y)=>f(x,y,3.31),RT);mat(0);
+  for(const [x,y] of[[22.5,9],[23.7,9.6],[24.9,10]])kvadr(f,.35,.35,x,y,H+.68,H+1.25,SE);
+  ced(g,13.4,24.6,2.28,3.5,.05,{t:'POTRAVINY',b:'#e8702c',o:.98});
+  // přístupová plocha pod převisem
+  {mat(C_);const p=(u,v)=>f(u,v,Math.max(g0(u,v)+.05,v>-2.2?-.06:-9));for(let u=-.6;u<33.5;u+=1.55)for(const [a,b] of[[-2.3,-1.15],[-1.15,.05]])quad(p(u,a),p(u+1.55,a),p(u+1.55,b),p(u,b),c(150,148,142));mat(0);}
+  // kamenné boky schodů se zeleným zábradlím a nízká zídka trávníku u chodníku
+  const bok=(u,v0,v1,zab=ZE)=>{const n=4,z=v=>g0(u,v)+.5,b=.2;mat(Z_);for(let i=0;i<n;i++){const a=v0+(v1-v0)*i/n,e=v0+(v1-v0)*(i+1)/n;quad(f(u-b,e,z(e)),f(u+b,e,z(e)),f(u+b,a,z(a)),f(u-b,a,z(a)),BT);quad(f(u+b,e,-3),f(u+b,a,-3),f(u+b,a,z(a)),f(u+b,e,z(e)),KA);quad(f(u-b,a,-3),f(u-b,e,-3),f(u-b,e,z(e)),f(u-b,a,z(a)),KA);}quad(f(u-b,v1,-3),f(u+b,v1,-3),f(u+b,v1,z(v1)),f(u-b,v1,z(v1)),KA);quad(f(u+b,v0,-3),f(u-b,v0,-3),f(u-b,v0,z(v0)),f(u+b,v0,z(v0)),KA);mat(0);
+   for(const v of[v0-.2,(v0+v1)/2,v1+.2])tycka(f,[u,v,z(v)],[u,v,z(v)+.75],.022,zab);tycka(f,[u,v0-.2,z(v0)+.75],[u,v1+.2,z(v1)+.75],.028,zab);tycka(f,[u,v0-.2,z(v0)+.4],[u,v1+.2,z(v1)+.4],.018,zab);};
+  bok(30.75,-1.7,-7);bok(33.5,-1.7,-7);bok(12.4,-1.7,-7);bok(17.6,-1.7,-7);
+  for(const [a,b] of[[-.2,12.2],[17.8,30.55]]){const n=Math.round((b-a)/2);for(let i=0;i<n;i++){const u0=a+(b-a)*i/n,u1=a+(b-a)*(i+1)/n,z=g0((u0+u1)/2,-7.1)+.42;kvadr(f,(u1-u0)/2,.17,(u0+u1)/2,-7.05,-3,z,i%2?KA:c(150,142,130),Z_);kvadr(f,(u1-u0)/2,.21,(u0+u1)/2,-7.05,z,z+.07,BT);}}
+  // keře na trávníku
+  [[3,-4.6,.9],[4.9,-5,.7],[8.6,-4.9,.75],[20.3,-4.8,.8],[23,-5,.75],[26.9,-4.9,.6]].forEach(([x,y,r],i)=>{const z=g0(x,y);prst(f,[[x,y,z-.1,r*.8],[x,y,z+r*.45,r],[x,y,z+r*.95,r*.78],[x,y,z+r*1.25,r*.3],[x,y,z+r*1.3,0]],KER[i%3],maly?6:9);});}
+ // solární panely na střeše
+ {const f=F(2020);for(const [u,v0,n] of[[10.5,3,4],[13.4,2.6,5],[16.8,2.8,5],[19.5,3.2,5],[11.6,10.5,6],[14.8,10.8,6],[18.2,11.8,4]])for(let i=0;i<n;i++){const v=v0+i*1.15,a=f(u-.85,v,4.5),b=f(u+.85,v,4.5),d=f(u+.85,v+1,4.95),e=f(u-.85,v+1,4.95);mat(SK);quad(a,b,d,e,c(34,48,84));mat(0);quad(e,d,b,a,c(120,122,124));}}
+ // tabule obchodu na střeše a nad dveřmi
+ for(const [o,d,t] of[[OD,COOP,'JEDNOTA'],[COOP,9999,'coop']]){const f=F(o,d),g=st(f,[[0,-1.2],[30.6,-1.2]],0),q=st(f,[[25.6,0],[30.6,0]],0);kvadr(f,2,.12,26.7,-1.05,4.4,5.98,OR);for(const s of[25.2,28.2])tycka(f,[s,-.9,4.3],[s,-.9,5],.05,SE);ced(g,24.72,28.68,4.42,5.96,.0,{t,p:'#e2562c',b:'#ffffff',o:.78,tl:700});ced(q,1.9,3.1,2.56,2.94,.02,{t,p:'#eeeeea',b:'#e2562c',o:.9,tl:700});}
+ // ---------------------------------------------------------------- výdejní boxy vlevo od vchodu
+ {const f=F(BOXY),z0=-.02,box=(a,b,H,k,O)=>{const v=-.95,g=st(f,[[a,v],[b,v]],0),L=b-a;kvadr(f,L/2,.42,(a+b)/2,v+.42,-1,H,k);return {g,L};};
+  // AlzaBox: bílé schránky, tmavě modrý nápis, stříška a zelený ufonek
+  {const {g,L}=box(20,24.9,2.12,BI),MO=c(38,56,104),S=c(176,182,186);kvadr(f,L/2+.12,.72,22.45,-.8,2.2,2.3,c(214,216,216));for(const u of[20.05,24.85])tycka(f,[u,-1.45,-.3],[u,-1.45,2.2],.035,SE);
+   for(let i=0;i<=8;i++)deska(g,Math.max(0,L*i/8-.012),Math.min(L,L*i/8+.012),z0,1.46,.012,S);for(const z of[.2,.41,.62,.83,1.04,1.25,1.46])for(const [a,b] of[[0,L*.5],[L*.625,L]])deska(g,a,b,z-.01,z+.01,.012,S);
+   deska(g,L*.505,L*.62,z0+.1,1.6,.015,MO);deska(g,L*.525,L*.6,1.12,1.45,.03,c(26,30,38),SK);ced(g,.1,3.0,1.48,2.1,.02,{t:'alzaBox',p:'#eef0f0',b:'#26386a',o:.96,tl:800});
+   const ZL=c(122,190,54),x=L*.86;terc(g,x,1.62,.2,.03,ZL,.27);deska(g,x-.13,x+.13,1.0,1.4,.03,ZL);for(const e of[-1,1]){terc(g,x+e*.075,1.68,.05,.045,c(24,28,24),.075,8);D.stuha(g,t=>[x+e*(.1+.12*t),1.85+.16*t],2,.03,.03,ZL);D.stuha(g,t=>[x+e*(.12+.16*t),1.32-.12*t],2,.06,.03,ZL);D.stuha(g,t=>[x+e*.07,1.02-.2*t],2,.07,.03,ZL);}}
+  // Z-BOX: červené schránky ve světlém rámu
+  {const {g,L}=box(16,19.3,2.05,c(226,226,222)),CE=c(200,32,44),n=6,s0=.12,s1=L-.12,zR=[.12,.3,.44,.58,.72,.86,1.0,1.14,1.34];
+   for(let i=0;i<n;i++)for(let j=0;j<zR.length-1;j++){if(i===2&&j>4&&j<7)continue;const a=s0+(s1-s0)*i/n,b=s0+(s1-s0)*(i+1)/n;deska(g,a+.014,b-.014,zR[j]+.01,zR[j+1]-.01,.015,CE);}
+   deska(g,s0+(s1-s0)*2/n+.05,s0+(s1-s0)*3/n-.05,.9,1.12,.02,c(28,30,34),SK);ced(g,s0,s1,1.37,1.94,.02,{t:'Zásilkovna  Z-BOX',p:'#c8202c',b:'#ffffff',o:.9,tl:700});}}
+ // ---------------------------------------------------------------- vysoká zeď dvora u čp. 76 s vraty a živým plotem
+ {const S=[-724.4,363.5],J=[-716.2,361.2],V=[-711.9,359.85],E=[-683.7,350.7],K=[-711.6,402.4],lin=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  const usek=(a,b,top,{vr=0,pi=1}={})=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),W=ram(a[0],a[1],Math.atan2(b[1]-a[1],b[0]-a[0])*180/PI),f=W.F(-.5,L+.5,-1,1.5,OD,9999,.1);cc({base:zb});
+   zed(f,[0,0],[L,0],-3,top,vr?[{s:L/2,h:hgt(...W.sv(L/2,0))-zb-.2,w:2.9,v:3.5,hl:.22,m:P__,k:HN,pevne:1}]:[],BE,O_);zed(f,[L,.45],[0,.45],-3,top,[],BES,O_);zed(f,[L,0],[L,.45],-3,top,[],BES,O_);zed(f,[0,.45],[0,0],-3,top,[],BES,O_);
+   kvadr(f,L/2+.06,.32,L/2,.22,top,top+.12,c(150,92,74));if(pi)kvadr(f,.28,.12,.28,-.1,-3,top-.02,BE,O_);
+   if(vr){const g=st(f,[[0,0],[L,0]],0),z=hgt(...W.sv(L/2,0))-zb;for(let i=0;i<9;i++)deska(g,L/2-1.4+i*.31,L/2-1.38+i*.31,z,z+3.25,-.18,c(92,56,40));deska(g,L/2-.02,L/2+.02,z,z+3.25,-.16,c(60,38,28));}
+   return {f,L,W};};
+  const TOP=5.7;usek(S,J,TOP);usek(J,V,TOP,{vr:1});for(let i=0;i<4;i++)usek(lin(V,E,i/4),lin(V,E,(i+1)/4),TOP);
+  for(let i=0;i<5;i++)usek(lin(K,S,i/5),lin(K,S,(i+1)/5),[7.1,6.9,6.7,6.4,TOP][i]);
+  for(const [a,b,o] of[[S,J,.1],[lin(V,E,.06),lin(V,E,.6),0]]){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),W=ram(a[0],a[1],Math.atan2(b[1]-a[1],b[0]-a[0])*180/PI),f=W.F(-.5,L+.5,-4,1,OD+4,9999,.1);cc({base:zb});const n=Math.round(L/.55);for(let i=0;i<n;i++){const u=L*(i+.5)/n,z=hgt(...W.sv(u,-1.9))-zb,j=Math.abs(Math.sin(i*7.3+o*9));const q=L/n/2+.05,d=.46+.1*j,H=z+.95+.07*j;quad(f(u-q,-1.9-d,z-.3),f(u+q,-1.9-d,z-.3),f(u+q,-1.9-d*.8,H),f(u-q,-1.9-d*.8,H),KER[i%3]);quad(f(u-q,-1.9-d*.8,H),f(u+q,-1.9-d*.8,H),f(u+q,-1.9+d*.8,H+.05),f(u-q,-1.9+d*.8,H+.05),KER[(i+1)%3]);quad(f(u+q,-1.9+d,z-.3),f(u-q,-1.9+d,z-.3),f(u-q,-1.9+d*.8,H+.05),f(u+q,-1.9+d*.8,H+.05),KER[2]);if(i===0||i===n-1)kvadr(f,q*.96,d*.85,u,-1.9,z-.3,H-.02,KER[2]);}}}
+}
+
+return {VLASTNI_COOP,coop};})();
+const MOD_smetanova=(()=>{"use strict";// Smetanova ulice pod Hrádkem: dlážděná ulička u domů čp. 160 a 121, svah se zbytkem městské hradby a chodník se zídkou a zábradlím (připomínka z prosince 2026).
+// Předlohou je Street View z května 2026 (také v příloze připomínky) a letecký snímek ČÚZK; výšky podle modelu terénu, tvar koruny hradby je odhad.
+const {Z_,P__,O_,C_,S_,M_}=MOD_pamatky;
+const {dilna,SK}=MOD_dilna;
+const VLASTNI_SMETANOVA=[4600];
+// čáry po ose y: [y, hodnota]; ZID osa zídky u chodníku, KRAJ východní okraj uličky, UL výška uličky, DOM líc domů
+const ZID=[[91.4,62.8],[94.7,64.85],[98.8,67.6],[102.1,69.8],[104.3,71.2],[106.8,72.1],[109.8,73.65],[112.5,74.2],[115.3,74.2],[117.5,73.65],[121,72.5]],KRAJ=[[91.4,62.2],[94.7,64],[98.8,66.5],[102.1,68.6],[104.3,69.9],[106.8,70.7],[109.8,70.7],[112.5,70.2],[115.3,69.4],[117.6,68.3],[121,66.8]];
+const UL=[[90,10.75],[95,11.2],[98,11.33],[101,11.6],[104,12],[107,12.25],[110,12.35],[113,12.5],[116,12.8],[118.2,13.05],[121,14.2]],DOM=[[91,58.9],[96.3,61.6],[107.2,66.55],[116.6,65.9],[119,65.8]];
+const lom=(A,y)=>{if(y<=A[0][0])return A[0][1];for(let i=1;i<A.length;i++)if(y<=A[i][0]){const [a,p]=A[i-1],[b,q]=A[i];return p+(q-p)*(y-a)/(b-a);}return A[A.length-1][1];},ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+// terén: ulička leží v rovině u domů a svah k chodníku je strmý; síť země se tu kvůli tomu zahušťuje na metr
+const SIT_SMETANOVA={x:Array.from({length:19},(_,i)=>59+i),y:Array.from({length:33},(_,i)=>90+i)};
+let CIL=false;   // plochy si berou přesný tvar, síť země leží kousek pod nimi, ať neprosvítá
+function zemSmetanova(x,y,h){if(x<57||x>75||y<90||y>120.6)return h;const zw=lom(ZID,y)-.25,xe=lom(KRAJ,y);if(x>=zw)return h;const L=lom(UL,y),k=ss(90,93,y)*(1-ss(118.4,120.6,y));let t=L;if(x>xe){const s=(x-xe)/(zw-xe),v=y>110&&y<118.4?Math.min(.95,Math.max(0,h-L))*ss(.25,.75,x-xe):0;t=L+v+(h-L-v)*s;}return h+(Math.min(h,t-(CIL?0:x>xe-.3?.42:.12))-h)*k;};
+const zahusti=(A,B)=>{const o=A.slice();for(const b of B)if(!o.some(a=>Math.abs(a-b)<.35))o.push(b);return o.sort((p,q)=>p-q);};
+const PI=Math.PI;
+function smetanova(h){
+ const {N,ram,st,deska,ced,tycka}=h,{mat,quad,zed,kvadr,hgt,cc}=N,D=dilna(h),{c,oba,okno,prst,maly}=D,OD=1950,W0=ram(0,0,0);
+ const F=(o,d=9999)=>{const f=W0.F(56,82,88,126,o,d,.1);cc({base:0});return f;},f=F(OD),nah=(i,k=0)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v);};
+ const DL=c(136,130,120),DL2=c(122,116,106),CH=c(138,137,133),KU=c(116,84,60),TR=[c(96,116,62),c(106,124,68),c(88,108,58)],BT=c(158,154,146),CE=c(40,42,44),KAM=[c(176,154,118),c(160,140,108),c(148,130,104),c(186,166,130)],KER=[c(66,86,52),c(76,96,58),c(58,78,48)];
+ const vys=(x,y)=>{CIL=true;const z=hgt(x,y);CIL=false;return z;};
+ const Y=[];for(let y=92;y<=118;y++)Y.push(y);
+ const pas=(A,B,n,zd,k)=>{for(let i=0;i<Y.length-1;i++){const a=Y[i],b=Y[i+1],p=(y,t)=>{const x=A(y)+(B(y)-A(y))*t;return f(x,y,vys(x,y)+zd);};for(let j=0;j<n;j++)quad(p(a,j/n),p(a,(j+1)/n),p(b,(j+1)/n),p(b,j/n),k(i,j));}};
+ const xz=y=>lom(ZID,y),xk=y=>lom(KRAJ,y),xd=y=>lom(DOM,y);
+ // ulička z kostek, svah s kůrou a trávou, chodník ze zámkové dlažby
+ mat(C_);pas(xd,xk,4,.06,(i,j)=>j===3?DL2:DL);pas(y=>xz(y)+.15,y=>xz(y)+(y<104?2.95:2.95+(y-104)*.1),3,.045,()=>CH);mat(0);
+ pas(xk,y=>xz(y)-.14,4,.07,(i,j)=>Y[i]<104||j===3?KU:TR[(i*2+j)%3]);
+ // zídka podél chodníku a černé zábradlí
+ {const P=ZID.filter(p=>p[0]<118).map(([y,x])=>[x,y]),Q=[];for(let i=0;i<P.length-1;i++){const [a,b]=[P[i],P[i+1]],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/1.3));for(let k=0;k<n;k++)Q.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);}Q.push(P[P.length-1]);
+  const z=Q.map(([x,y])=>hgt(x+.45,y)+.26),nn=Q.map((q,i)=>{const a=Q[Math.max(0,i-1)],b=Q[Math.min(Q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [(b[1]-a[1])/l*.17,-(b[0]-a[0])/l*.17];}),p=(i,s,h_)=>f(Q[i][0]+nn[i][0]*s,Q[i][1]+nn[i][1]*s,h_);
+  mat(Z_);for(let i=0;i<Q.length-1;i++){quad(p(i,1,z[i]-1),p(i+1,1,z[i+1]-1),p(i+1,1,z[i+1]),p(i,1,z[i]),BT);quad(p(i+1,-1,z[i+1]-2.4),p(i,-1,z[i]-2.4),p(i,-1,z[i]),p(i+1,-1,z[i+1]),BT);quad(p(i,1,z[i]),p(i+1,1,z[i+1]),p(i+1,-1,z[i+1]),p(i,-1,z[i]),BT);}
+  const e=Q.length-1;quad(p(0,-1,z[0]-2),p(0,1,z[0]-2),p(0,1,z[0]),p(0,-1,z[0]),BT);quad(p(e,1,z[e]-2),p(e,-1,z[e]-2),p(e,-1,z[e]),p(e,1,z[e]),BT);mat(0);
+  for(let i=0;i<Q.length;i+=2)tycka(f,[...Q[i],z[i]-.1],[...Q[i],z[i]+.98],.032,CE);
+  for(let i=0;i<Q.length-1;i++)for(const [q,r] of[[.98,.036],[.48,.022]])tycka(f,[...Q[i],z[i]+q],[...Q[i+1],z[i+1]+q],r,CE);}
+ // zbytek hradby z lomového kamene s ulámanou korunou
+ {const P=[[71.15,109.4],[70.75,112.4],[69.95,115.2],[68.8,117.4],[66.6,118.7]];let n=0;for(let i=0;i<P.length-1;i++){const [a,b]=[P[i],P[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.round(l/.62),R=ram(a[0],a[1],Math.atan2(b[1]-a[1],b[0]-a[0])*180/PI),g=R.F(-.5,l+.5,-1,1,1877,9999,.1);cc({base:0});
+   for(let j=0;j<m;j++,n++){const u=l*(j+.5)/m,[x,y]=R.sv(u,0),z=lom(UL,Math.min(y,118))+.86+.62*nah(n,1)+(n===5||n===6?.55:0),w=l/m/2+.015,t=.27+.07*nah(n,2);kvadr(g,w,t,u,.03*(nah(n,3)-.5),z-2.6,z-.3,KAM[n%4],Z_);kvadr(g,w*(.55+.4*nah(n,4)),t*.85,u+.12*(nah(n,5)-.5),0,z-.32,z,KAM[(n+2)%4],Z_);
+    if(n%2)kvadr(g,.14+.08*nah(n,6),.12,u,.46+.2*nah(n,7),z-1.9,lom(UL,Math.min(y,118))+.16+.1*nah(n,8),KAM[(n+1)%4],Z_);}}}
+ // jalovce na svahu; vyšší keř nahoře je mezi stromy (stromy_jysk.js)
+ F(OD+30);
+ [[72.7,108.7,.75],[72.2,110.5,.9],[73.1,111.9,.85],[72,113.1,1],[73.1,114.5,.8],[71.6,115.4,.85],[72.8,116.7,.9],[71.2,117.3,.7]].forEach(([x,y,r],i)=>{for(let q=0;q<(maly?2:4);q++){const a=q*1.7+i,e=q?r*.55:0,m=q?r*(.5+.16*nah(i,q)):r*.8,X=x+Math.cos(a)*e,Q=y+Math.sin(a)*e,z=vys(X,Q)-.1;prst(f,[[X,Q,z-.2,m*.95],[X,Q,z+m*.3,m*1.1],[X,Q,z+m*.68,m*.75],[X,Q,z+m*.9,0]],KER[(i+q)%3],maly?6:8);}});
+ // kontejnery na tříděný odpad před laťkovým plotem
+ {const g=F(2006),R=ram(72.05,123.2,-64.7),q=R.F(-1,8,-2,2,2006,9999,.1);cc({base:0});[[c(62,68,70),c(48,52,54)],[c(196,52,44),c(160,40,36)],[c(52,112,64),c(40,88,50)],[c(44,92,156),c(34,72,124)],[c(222,178,48),c(186,146,38)]].forEach(([k,v],i)=>{const u=.55+i*1.12,z=hgt(...R.sv(u,.2));kvadr(q,.48,.45,u,.2,z,z+1.12,k);kvadr(q,.51,.49,u,.2,z+1.12,z+1.27,v);});
+  for(let i=0;i<16;i++){const u=i*.38,z=hgt(...R.sv(u,-.62));kvadr(q,.07,.02,u,-.62,z-.2,z+1.45,c(122,92,64),P__);}}
+ // ---------------------------------------------------------------- čp. 160: hnědý dům s okrovými šambránami
+ {const R=ram(61.53,96.3,65.6),L=11.96,z=hgt(...R.sv(6,-1)),g=R.F(-1,13,-2,9,1925,9999,.1);cc({base:z});const HN=c(186,166,144),SE=c(188,182,172),OKR=c(200,152,92),RA=c(132,72,42),SKL=c(70,78,86),STR=c(108,92,84),P=[[0,0],[L,0],[9.1,6.25],[1.25,7.2]],y=s=>hgt(...R.sv(s,-.5))-z,H=v=>5.75+v*.22;
+  const O=[[1.95,.8,1.9,1.5,3],[10,.95,1.5,1.45,2],[1.95,3.65,1.7,1.35,3],[6.2,3.65,1.4,1.35,2],[10,3.65,1.5,1.35,2]];
+  P.forEach((a,i)=>{const b=P[(i+1)%4],l=Math.hypot(b[0]-a[0],b[1]-a[1]),ot=i===0?[...O.map(([s,h_,w,v])=>({s,h:h_,w,v})),{s:6.2,h:y(6.2)+.04,w:.98,v:2.1,m:P__,k:c(112,60,36)}]:i===2?[2,5.5].flatMap(s=>[.9,3.6].map(q=>({s,h:q,w:1.1,v:1.35}))):[];zed(g,a,b,-3,H(0),ot.map(o=>({hl:.17,m:SK,k:SKL,pevne:1,...o})),HN,O_,{vrch:[[0,H(a[1])],[l,H(b[1])]]});});
+  const G=st(g,[P[0],P[1]],0);for(const [s,h_,w,v,n] of O){okno(G,s,h_,w,v,{n,p:0,k:RA,d:-.1});const a=s-w/2,b=s+w/2;for(const q of[[a-.13,a,h_-.05,h_+v+.13],[b,b+.13,h_-.05,h_+v+.13],[a,b,h_+v,h_+v+.13]])deska(G,...q,.03,OKR,O_);deska(G,a-.1,b+.1,h_-.09,h_-.02,.09,RA);}
+  {const a=5.71,b=6.69,q=y(6.2);for(const w of[[a-.12,a,q,q+2.27],[b,b+.12,q,q+2.27],[a,b,q+2.14,q+2.27]])deska(G,...w,.03,OKR,O_);kvadr(g,.6,.18,6.2,-.18,q-.4,q+.05,SE,Z_);deska(G,b-.16,b-.1,q+1,q+1.12,-.05,c(196,186,160),0,-.12);}
+  // spodní pás z holé omítky, skříňka, sklepní dvířka, číslo a okapy
+  for(const [a,b] of[[0,5.55],[6.85,L]]){const n=5;for(let i=0;i<n;i++){const s=a+(b-a)*i/n,e=a+(b-a)*(i+1)/n;deska(G,s,e,-2.6,y((s+e)/2)+.62+.12*nah(i,a),.025,SE,O_);}}
+  deska(G,4.3,4.75,y(4.5)+.6,y(4.5)+1.3,.09,c(214,214,208));deska(G,4.95,5.45,y(5.2)+.12,y(5.2)+.72,.05,c(112,60,40),P__);deska(G,1.7,2.35,y(2)+.02,y(2)+.42,.05,c(120,64,42),P__);
+  deska(G,6.32,6.62,y(6.2)+2.42,y(6.2)+2.6,.04,c(44,74,138));deska(G,6,6.28,y(6.2)+2.42,y(6.2)+2.6,.04,c(176,44,40));
+  const A=[[-.35,-.45],[L+.3,-.45],[9.4,6.6],[1,7.6]],r=(p,d)=>g(p[0],p[1],H(p[1])+d);mat(S_);quad(r(A[0],.16),r(A[1],.16),r(A[2],.16),r(A[3],.16),STR);mat(0);quad(r(A[3],0),r(A[2],0),r(A[1],0),r(A[0],0),c(92,64,50));for(let i=0;i<4;i++){const a=A[i],b=A[(i+1)%4];quad(r(a,0),r(b,0),r(b,.17),r(a,.17),c(84,54,42));}
+  tycka(g,[-.3,-.52,H(0)-.06],[L+.3,-.52,H(0)-.06],.065,c(104,58,40));for(const s of[.12,L-.12])tycka(g,[s,-.1,y(s)-.1],[s,-.1,H(0)-.1],.05,c(104,58,40));kvadr(g,.35,.3,7,4.2,6,8,c(158,92,70),C_);}
+}
+
+return {VLASTNI_SMETANOVA,SIT_SMETANOVA,zemSmetanova,zahusti,smetanova};})();
+const MOD_pohyb=(()=>{"use strict";// Pohyb postavy hráče: kostra ze 17 kostí se počítá každý snímek. Chodidlo ve stoji zůstává na místě ve světě,
+// noha se k němu dopočítá přes koleno (dvě kosti), váha těla se přenáší, trup se naklání do zatáček a do svahu.
+// kosti: 0 pánev, 1 hrudník, 2 hlava, 3/4 levá paže a předloktí, 5/6 pravá, 7–10 levé stehno, holeň, chodidlo, prsty, 11–14 pravá noha, 15/16 ruce
+const RAD=Math.PI/180,PI2=Math.PI*2,mez=(x,a,b)=>Math.min(Math.max(x,a),b),hl=(a,b,x)=>{const t=mez((x-a)/(b-a),0,1);return t*t*(3-2*t);},mix=(a,b,t)=>a+(b-a)*t,uhel=a=>((a%360)+540)%360-180,ex=(k,dt)=>1-Math.exp(-k*dt);
+// délka kroku podle rychlosti: chůze 0,6 až 0,8 m, běh 1,9 m, sprint 2,4 m (kadence 2,4 kroku za sekundu při chůzi, 3,2 při běhu)
+const krokD=u=>u<2.4?.36+.217*u:.881+(u-2.4)*(.335-.0165*(u-2.4));
+const KR=(w,K)=>{for(let i=1;i<K.length;i++)if(w<=K[i][0]){const a=K[i-1],b=K[i];return mix(a[1],b[1],hl(a[0],b[0],w));}return K[K.length-1][1];};
+// ohnutí kolene stojné nohy během opory (naměřené křivky lidské chůze a běhu, stupně): podle něj se dopočítá výška pánve
+const KOLw=[[0,5],[.20,17],[.56,6],[.80,9],[1,36]],KOLr=[[0,19],[.42,42],[1,16]];
+const RAM=[.185,1.395],LOK=[.234,1.115],ZAP=[.244,.875],KYC=[.090,.905],KOL=[.092,.50],KOT=[.092,.085],L1=.405,L2=.415;
+// gesta ve stoji: ruka v bok, ruce za zády, ruka na popruhu nebo klopě [rameno, loket, upažení, stočení, zápěstí, dlaň]
+const GE=[[-.42,1.62,.66,1.02,.10,.2],[-.62,.92,.10,1.25,.1,-.6],[.62,2.12,.06,.62,.1,.9]];
+function pohyb(THREE){const B=Array.from({length:17},()=>new THREE.Matrix4()),M=new THREE.Matrix4(),R=new THREE.Matrix4(),E=new THREE.Euler(),v=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),H=v(),A=v(),Kn=v(),u_=v(),f_=v(),X=v(),Y=v(),Z=v(),t_=v(),UD=[];
+ // otočení kolem kloubu, který leží v klidové póze v bodě j
+ const kost=(o,rod,x,y,z,rx,ry,rz,por='YXZ')=>{E.set(rx,ry,rz,por);R.makeRotationFromEuler(E);R.setPosition(x-(R.elements[0]*x+R.elements[4]*y+R.elements[8]*z),y-(R.elements[1]*x+R.elements[5]*y+R.elements[9]*z),z-(R.elements[2]*x+R.elements[6]*y+R.elements[10]*z));return o.multiplyMatrices(rod,R);};
+ const N=[{s:-1,of:0,i:7},{s:1,of:.5,i:11}].map(n=>({...n,st:1,x:0,y:0,z:0,az:0,x0:0,y0:0,z0:0,a0:0,w:1,T:.25,pt:0,tb:0,sl:0,f:0,s0:.6,pp:0,br:0}));
+ let nov=1,vzl=0,vF=0,hF=0,lx=0,ly=0,lz=0,mv=false,cas=0,h=0,dl=0,sp=0,sv=0,vz0=0,na0=true,af=0,al=0,sk=0,dx_=0,dy_=1,lu=0,va=0,zed=0,bok=[0,0],mav=0,mavT=0,hy=0,hp=0,idle=0,roz=0,rozC=0,dech=0,podle=0,cekN=0,pr=0,Jm=0;
+ // klidný stoj: váha na jedné noze, drobná gesta a pohled, který se otáčí plynule; látky mají setrvačnost
+ let drz=false,zen=0,gest_=0,vaha=0,vahaC=0,vahaT=1.2,vahaV=0,gest=0,gestV=0,gestT=9,hyv=0,hpv=0,pozor=0,cY=0,cP=0,tel=null,uto=0;const VL={x:0,f:0,o:0,vx:0,vf:0,vo:0};
+ let mic=1,micT=.35;const B0=B.map(()=>new THREE.Matrix4()),michej=(t=.35)=>{B.forEach((m,i)=>B0[i].copy(m));mic=0;micT=t;},smichej=dt=>{if(mic>=1)return;mic=Math.min(1,mic+dt/micT);const e=hl(0,1,mic);for(let i=0;i<17;i++){const a=B0[i].elements,b=B[i].elements;for(let k=0;k<16;k++)b[k]=a[k]+(b[k]-a[k])*e;}};
+ const zakladni=(P,sc)=>{const a=P.te*RAD;for(const n of N){n.x=P.x+Math.cos(a)*n.s*.095*sc;n.y=P.y-Math.sin(a)*n.s*.095*sc;n.z=P.z;n.az=P.te+n.s*7;n.st=1;n.w=1;n.pt=n.tb=n.sl=0;}};
+ function krok(dt,P,{KO,sc=1,cil=null,bezec=1}){dt=Math.max(dt,1e-3);cas+=dt;UD.length=0;
+  if(nov||Math.hypot(P.x-lx,P.y-ly)>2.6){zakladni(P,sc);lx=P.x;ly=P.y;lz=P.z;h=0;dl=0;sp=sv=0;nov=0;mv=false;hy=hp=0;af=al=0;}
+  const a=P.te*RAD,Fx=Math.sin(a),Fy=Math.cos(a),Rx=Math.cos(a),Ry=-Math.sin(a),mx=P.x-lx,my=P.y-ly,dd=Math.hypot(mx,my),u=P.zed?0:P.sp;
+  // směr a zrychlení
+  if(dd>.002){const q=ex(18,dt),x=dx_+(mx/dd-dx_)*q,y=dy_+(my/dd-dy_)*q,l=Math.hypot(x,y)||1,nx=x/l,ny=y/l,w=(nx*dy_-ny*dx_)/dt;va+=(w*u-va)*ex(7,dt);dx_=nx;dy_=ny;}else va*=1-ex(7,dt);
+  const cf=dx_*Fx+dy_*Fy,A_=hl(.15,1.3,u),r=hl(2.5,4.4,u),spr=hl(6.4,9,u);{const x=mez((u-lu)/dt,-16,16)*cf;af+=(x-af)*ex(9,dt);lu=u;}{const x=dd>.004&&P.na?mez((P.z-lz)/dd,-.7,.7):0;sk+=(x-sk)*ex(5,dt);}
+  const krD=krokD(u)*(cf<-.2?.72:1)*sc,str=2*krD,s=mix(mix(.62,.565,hl(.4,1.8,u)),mez(.87*sc/str,.17,.40),r),ved=mez(s*str*.44,.05,mix(.33,.35,r))*sc,lat=mix(.082-.022*zen,.040-.008*zen,r)*sc*(1+.5*(1-Math.abs(cf)));
+  // rozejití a zastavení: první vykročí noha, která je víc vzadu
+  if(P.na){if(!mv&&u>.24){mv=true;const d=N.map(n=>(n.x-P.x)*dx_+(n.y-P.y)*dy_),i=d[1]<d[0]-.02?1:0;P.faze=(Math.ceil(P.faze/2)+1)*2+2*s+(i?1:0)+.001;}else if(mv&&u<.14){mv=false;for(const n of N)if(!n.st){n.T=.24;n.m=0;n.w=Math.min(n.w,.7);}}}
+  const pL=((P.faze/2)%1+1)%1;pr=pL;
+  if(P.na&&!na0){sv-=mez(-vz0*.20,0,1.9);for(const n of N){n.st=0;n.m=0;n.w=.86;n.T=.10;n.x0=n.x;n.y0=n.y;n.z0=n.z;n.a0=n.az;}UD.push({t:'skok',x:P.x,y:P.y,z:P.z,u:-vz0});}
+  na0=P.na;vz0=P.vz;sv+=(-150*sp-17*sv)*dt;sp+=sv*dt;sp=mez(sp,-.30,.05);
+  const TD=cf>0?mix(21,6,r)*cf:26*cf,TO=cf>0?-mix(50,60,r)*cf:-13*cf;
+  for(const n of N){let cp=0,ct=0,zv=0;
+   if(!P.na){// ve vzduchu: jedno koleno nahoru, při pádu se nohy natáhnou k zemi
+    const g=hl(1.5,-4,P.vz),fw=(n.s<0?mix(.20,.10,g):mix(-.26,-.10,g))*(1-.4*(1-A_)),up=(n.s<0?mix(.36,.10,g):mix(.20,.06,g));n.st=0;n.x+=mx;n.y+=my;n.z+=P.z-lz;const q=ex(13,dt);n.x+=(P.x+Fx*fw+Rx*n.s*.10-n.x)*q;n.y+=(P.y+Fy*fw+Ry*n.s*.10-n.y)*q;n.z+=(P.z+up-n.z)*q;n.az+=uhel(P.te+n.s*6-n.az)*q;cp=n.s<0?mix(-12,8,g):mix(-52,-14,g);n.zv=0;}
+   else if(mv){const p=((P.faze/2+n.of)%1+1)%1,kolo=p<n.pp-.3;if(kolo)n.br=0;n.pp=p;
+    // noha ve vzduchu svůj krok vždy dokončí; kdo zůstal příliš pozadu, vykročí hned; při brzdění noha došlápne dřív
+    let op=n.st||!n.m?p<s||n.br===1:kolo;if(n.st&&op&&Math.hypot(n.x-P.x,n.y-P.y)>mix(.60,.70,r)*sc&&N[n.s<0?1:0].st)op=false;if(!n.st&&n.m&&!kolo&&af<-5&&n.w>=.999){op=true;n.br=1;}
+    if(op){if(!n.st){n.st=1;n.z=KO.podlaha(n.x,n.y,P.z+.05,.5);UD.push({t:'krok',x:n.x,y:n.y,z:n.z,az:n.az,s:n.s,u});}const t=p/s;cp=t<.2?TD*(1-hl(.02,.2,t)):TO*hl(mix(.46,.36,r),1,t);}
+    else{if(n.st||!n.m){if(n.st){n.x0=n.x;n.y0=n.y;n.z0=n.z;n.a0=n.az;}n.st=0;n.m=1;n.br=0;n.w=0;n.s0=Math.min(.85,p);}
+     const w=mez(Math.max((p-n.s0)/(1-n.s0),n.w+(af<-5?dt/.30:0)),0,1),zb=(1-w)*(1-n.s0)*str*(af<-5?0:1)+ved+(af<-5?u*.07:0),tx=P.x+dx_*zb+Rx*n.s*lat,ty=P.y+dy_*zb+Ry*n.s*lat;let zt=KO.podlaha(tx,ty,P.z+.1,.5);if(Math.abs(zt-P.z)>.62)zt=P.z;n.zt=zt;const e=w*w*(3-2*w),ez=zt>n.z0?1-(1-w)**2.6:w**2.2;
+     n.w=w;n.x=mix(n.x0,tx,e);n.y=mix(n.y0,ty,e);n.z=mix(n.z0,zt,ez)+(mix(.030+.030*A_,.235+.13*spr,r)+(Math.abs(zt-n.z0)>.09?.05:0))*Math.sin(Math.PI*w**mix(.85,.68,r));n.az=n.a0+uhel(P.te+n.s*mix(7,2,r)-n.a0)*hl(.05,.8,w);
+     cp=KR(w,[[0,TO],[mix(.14,.30,r),TO*mix(1.18,1.62+.2*spr,r)],[mix(.62,.80,r),mix(4,-8,r)*Math.max(cf,0)],[1,TD]]);}}
+   else{const vf=(n.vf||0)*sc+n.s*.014,hx=P.x+Rx*n.s*.100*sc+Fx*vf,hy_=P.y+Ry*n.s*.100*sc+Fy*vf,ha=P.te+n.s*(7+(n.va||0));
+    if(!n.st){n.w=Math.min(1,n.w+dt/n.T);const e=hl(0,1,n.w),zt=KO.podlaha(hx,hy_,P.z+.1,.5);if(!n.m0){n.m0=1;}n.x+=(hx-n.x)*mez(e*.9+dt*6,0,1);n.y+=(hy_-n.y)*mez(e*.9+dt*6,0,1);n.az+=uhel(ha-n.az)*mez(e+dt*6,0,1);n.z=mix(n.z,zt,e)+.030*Math.sin(Math.PI*n.w)*(1-e*.4);cp=-16*Math.sin(Math.PI*n.w);if(n.w>=1){n.st=1;n.m0=0;n.x=hx;n.y=hy_;n.z=zt;n.az=ha;UD.push({t:'krok',x:n.x,y:n.y,z:n.z,az:n.az,s:n.s,u:0});cekN=.05;}}
+    else{const o=N[n.s<0?1:0],er=Math.hypot(n.x-hx,n.y-hy_),ea=Math.abs(uhel(n.az-ha));if(cekN<=0&&o.st&&(er>.10||ea>32)&&er+ea*.004>=Math.hypot(o.x-(P.x+Rx*o.s*.095*sc),o.y-(P.y+Ry*o.s*.095*sc))+Math.abs(uhel(o.az-P.te-o.s*7))*.004-.001){n.st=0;n.m=0;n.w=0;n.T=er>.35?.20:.27;}}}
+   // chodidlo podle sklonu země
+   if(n.st&&(n.f-=dt)<0){n.f=.12;const q=n.az*RAD,c=.12*sc,d=KO.podlaha(n.x+Math.sin(q)*c,n.y+Math.cos(q)*c,n.z,.2)-KO.podlaha(n.x-Math.sin(q)*c*.6,n.y-Math.cos(q)*c*.6,n.z,.2);n.sc=Math.abs(d)<.11?Math.atan2(d,c*1.6)/RAD:0;}
+   n.sl+=((n.st?n.sc||0:0)-n.sl)*ex(12,dt);n.pt+=(cp-n.pt)*ex(mv?42:18,dt);ct=n.pt<0?Math.min(52,-n.pt)*(n.st?1:Math.max(0,1-n.w*3.2)):0;n.tb+=(ct-n.tb)*ex(30,dt);}
+  cekN-=dt;
+  // ---------- pánev: výška, houpání, přenášení váhy
+  const J=P.J;Jm+=(J-Jm)*ex(12,dt);const c2=PI2*pL,zem=1-J;idle=mv||!P.na?0:idle+dt;
+  const ht=-.007;
+  const klid=idle>.9&&!P.zed&&!P.poza&&zem>.9;if(klid){if((vahaT-=dt)<0){vahaT=5.5+6*Math.random();vahaC=vahaC===0?(Math.random()<.5?-1:1):Math.random()<.18?0:-vahaC;if(vahaC&&Math.random()<.55){const o=N[vahaC>0?0:1];if(o.st&&N[vahaC>0?1:0].st){o.vf=.02+.06*Math.random();o.va=4+12*Math.random();o.st=0;o.m=0;o.w=0;o.T=.42;}}}}else{vahaC=0;vahaT=1.2+Math.random();if(mv)for(const n of N)n.vf=n.va=0;}
+  {const w=klid?2.6:7;vahaV+=((vahaC-vaha)*w*w-2*w*vahaV)*dt;vaha=mez(vaha+vahaV*dt,-1.1,1.1);}
+  if(klid&&idle>5){if((gestT-=dt)<0){if(gest){gest=0;gestT=9+10*Math.random();}else{gest=drz?(Math.random()<.5?1:3):1+Math.floor(Math.random()*3);gestT=gest===3?2.6:5+4*Math.random();}}}else{gest=0;gestT=4+5*Math.random();}
+  const kv=Math.cos(c2-Math.PI*s),bs=(-(.024+.008*zen)*kv*A_*(1-.55*r)+(1-A_)*(.005*Math.sin(cas*.42)+.030*vaha))*zem,sch=mez(sk,-.5,.6);
+  const nak=((.030*A_+.135*r+.075*spr)*mez(cf*1.2,-.55,1)+mez(af*.0125,-.17,.17)+sch*.22*Math.abs(cf))*(1-.4*J)+.10*J+.30*mez(-sp,0,.3)*3,nb=mez(va*.021,-.26,.26);al+=(nb-al)*ex(8,dt);
+  const pyw=(mix(.085,.15,r)*Math.cos(c2)*A_*mez(cf*1.4,-1,1)+.045*vaha*(1-A_))*zem,prl=(mix(.042+.026*zen,.055+.008*zen,r)*kv*A_-.058*vaha*(1-A_))*zem+al*.55;
+  // ---------- zeď před sebou nebo vedle, pozdrav
+  zed+=((P.zed?1:0)-zed)*ex(P.zed?9:7,dt);for(const i of[0,1])bok[i]+=((P.bok===(i?1:-1)&&!P.zed?1:0)-bok[i])*ex(6,dt);if(mavT>0)mavT-=dt;mav+=((mavT>0&&u<4.6&&P.na?1:0)-mav)*ex(8,dt);
+  const hB=(h+sp)*sc,dhs=[];const S=M.makeRotationY(-a).scale(t_.set(sc,sc,sc)),nk=nak-.10*zed;S.setPosition(Rx*bs*sc+Fx*(.5*nk*.10-.05*zed),hB,-(Ry*bs*sc+Fy*(.5*nk*.10-.05*zed)));
+  kost(B[0],S,0,.905,0,-nk*.42,-pyw,-prl);
+  // výška pánve: opřená noha má v každé chvíli koleno ohnuté jako u živého člověka, v letu běhu tělo opíše oblouk
+  const cile=[];let hs=0,hw=0;for(const n of N){const q=n.az*RAD,fx=Math.sin(q),fy=Math.cos(q),pt=(n.pt+n.sl)*RAD,pp=n.pt*RAD,pf=(n.pt>0?-.050:.110)*sc,ph=n.pt>0?0:.010*sc,vf=-pf,vu=.085*sc-ph,c=Math.cos(pp),d=Math.sin(pp),af_=pf+vf*c-vu*d,au=ph+vf*d+vu*c;A.set(n.x+fx*af_-P.x,n.z+au-P.yz,-(n.y+fy*af_-P.y));cile.push([A.clone(),q,pt]);H.set(n.s*KYC[0],KYC[1],0).applyMatrix4(B[0]);const dh2=(A.x-H.x)**2+(A.z-H.z)**2;if(mv&&n.st&&P.na){const t=mez((((P.faze/2+n.of)%1+1)%1)/s,0,1),k=mix(5,mix(KR(t,KOLw),KR(t,KOLr),r),A_)*RAD,l2=(L1*L1+L2*L2+2*L1*L2*Math.cos(k))*sc*sc,w=r>.5?1:hl(-.12,.12,t)*(1-hl(.66,.92,t))+.004;hs+=w*(A.y+Math.sqrt(Math.max(.09,l2-dh2))-(H.y-hB));hw+=w;}
+   // noha těsně před došlapem už přebírá váhu, ať pánev neposkočí
+   else if(mv&&P.na&&r<.5&&n.w>.62&&n.zt!==undefined){const w=.5*hl(.62,1.0,n.w),v=ved*.9;hs+=w*(n.zt-P.yz+.097*sc+Math.sqrt(Math.max(.09,(L1+L2)**2*sc*sc*.997-v*v))-(H.y-hB));hw+=w;}
+   dhs.push([n,A.x-H.x,A.z-H.z,A.y]);}
+  {let c=ht;if(mv&&P.na){if(hw>0){c=mez(hs/hw/sc,-.17,.012);vzl=0;}else{const tf=Math.max(.03,(.5-s)*str/Math.max(u,1));if(!vzl){vzl=1;const l=Math.sqrt(Math.max(.1,(L1*L1+L2*L2+2*L1*L2*Math.cos(KOLr[0][1]*RAD))-(ved/sc)**2))+.095-.905;hF=h;vF=mez((l-h)/tf+4.9*tf,-.6,1.3);}vF-=9.8*dt;hF+=vF*dt;c=mez(hF,-.17,.06);}c=mix(ht,c,mez(A_*1.15,0,1));}else vzl=0;{const d=(c-h)*ex(vzl?60:mv?mix(26,36,r):16,dt),m=dt*1.1;h+=mez(d,-m,m);}}
+  B[0].elements[13]+=(h+sp)*sc-hB;let potr=0;for(const [n,dx,dz,Ay] of dhs){H.set(n.s*KYC[0],KYC[1],0).applyMatrix4(B[0]);const L=(L1+L2)*sc*.997,dh=Math.hypot(dx,dz),mv_=Math.sqrt(Math.max(.02,L*L-dh*dh)),p=(H.y-Ay-mv_)*(n.st?1:hl(.80,1,n.w)*.8);if(p>potr)potr=p;}
+  potr=Math.min(potr,Math.max(.03,.20+h+sp));dl+=mez((potr-dl)*ex(potr>dl?38:mix(20,16,r),dt),-dt*.9,dt*1.6);B[0].elements[13]-=dl;
+  // ---------- hrudník, hlava
+  dech+=((r>.5?1:.0)-dech)*ex(r>.5?.25:.12,dt);const du=Math.sin(cas*mix(1.55,4.4,dech)),dy=(.006+.020*dech)*du*(1-.6*A_);
+  const cyw=-mix(.125,.23,r)*Math.cos(c2-.12)*A_*zem+(P.kr||0)*RAD*.9,crl=-prl*1.05+al*.65;kost(B[1],B[0],0,1.02,0,-(nk*.62+dy),-cyw,-crl);
+  // kam se dívá: kamera, zajímavé místo nebo člověk poblíž; když stojí, občas se rozhlédne
+  // cíl pohledu se drží, dokud nezmizí za rameno, a přechod mezi cíli je plynulý
+  let ty=(P.hl||0)*RAD*.9,tp=mez((P.el||0)*.25*RAD,-.2,.35),vidi=false;if(cil){const x=cil.x-P.x,y=cil.y-P.y,l=Math.hypot(x,y),g=uhel(Math.atan2(x,y)/RAD-P.te);if(Math.abs(g)<(pozor>.3?104:78)&&l>.5){vidi=true;cY=mez(g,-66,66)*RAD;cP=mez(Math.atan2((cil.z??0)-(P.yz+1.62*sc),Math.max(l,1)),-.45,.55);}}
+  pozor=mez(pozor+(vidi?dt/.55:-dt/.8),0,1);if(!vidi&&idle>3.5){if((rozC-=dt)<0){rozC=2.6+4.2*Math.random();roz=(Math.random()*2-1)*.80;}ty=ty*.3+roz;}{const w=hl(0,1,pozor);ty=mix(ty,cY,w);tp=mix(tp,cP,w);}
+  {const w=mv?7.5:5.2,q=Math.min(dt,.05);hyv=mez(hyv+((ty-hy)*w*w-2*w*hyv)*q,-3.2,3.2);hpv=mez(hpv+((tp-hp)*w*w-2*w*hpv)*q,-2.2,2.2);hy+=hyv*q;hp+=hpv*q;}const cel=cyw+pyw;kost(B[2],B[1],0,1.500,.004,nk*.95+dy+hp-.02*r-.05*zed*0,-(hy-cel*.9),crl*.7+prl*.4);
+  // ---------- paže
+  if(gest)gest_=gest;gestV=mez(gestV+(gest?dt/.9:-dt/(klid?.8:.3)),0,1);const gv_=gestV;gestV=hl(0,1,gestV);
+  const am=mix(.06+.27*A_,mix(.66,.98,spr),r)*mix(.55,1,mez(cf,0,1));for(const n of N){const sd=n.s,f=sd<0?-Math.cos(c2-.10):Math.cos(c2-.10),i=sd<0?3:5,I=sd<0?0:1;let sh=am*f*A_+mix(mix(.03,-.075,A_),-.16,r)+.02*Math.sin(cas*.9+sd),el=mix(.20+.08*A_+.20*A_*hl(-.4,1,f),1.50+.26*f,r),ab=mix(.075+.02*A_,.17,r)+.012*du*dech,tw=mix(.12,.52,r),ru=mix(.05,.12,r),pro=.25;
+   const jr=(x,w)=>{sh=mix(sh,x[0],w);el=mix(el,x[1],w);ab=mix(ab,x[2],w);tw=mix(tw,x[3],w);ru=mix(ru,x[4],w);pro=mix(pro,x[5]??.25,w);};
+   jr([sd<0?-.35:.55,.85,.62,.2,.1],Jm);if(sp<-.02)jr([.35,.9,.42,.2,.1],mez(-sp*5,0,.8));if(gestV>.005){if(gest_===1&&(drz?sd<0:sd*(vaha||1)>0))jr(GE[0],gestV);else if(gest_===2)jr(GE[1],gestV);else if(gest_===3&&sd<0)jr(GE[2],gestV);}jr([.80,1.46,.16,-.05,.80,1.5],zed);jr([.30,.95,.62,-.35,.55,1.3],bok[I]*(1-.6*r));if((drz?sd<0:sd>0)&&mav>.01)jr([.45,1.95,1.02+.05*Math.sin(cas*9),-.45+.30*Math.sin(cas*9),.1,1.4],mav);if(drz&&sd>0){sh=mix(sh,sh*.35+.04,1-r*.5);tw*=.5;ru*=.4;}
+   kost(B[i],B[1],sd*RAM[0],RAM[1],0,sh,0,sd*ab,'ZXY');kost(B[i+1],B[i],sd*LOK[0],LOK[1],0,el,sd*tw,0,'YXZ');kost(B[sd<0?15:16],B[i+1],sd*ZAP[0],ZAP[1],-.014,ru,sd*pro,0,'XYZ');}
+  gestV=gv_;
+  // látky: sukně, šosy a pláště se opožďují za tělem, vlají za během a dotáčejí se po otočce
+  {const vr=u*(dx_*Rx+dy_*Ry),vf=u*cf,ot=tel===null?0:mez(uhel(P.te-tel)*RAD/dt,-9,9);tel=P.te;uto+=(ot-uto)*ex(14,dt);const tx=mez(-vr*.030,-.12,.12)+.020*A_*Math.sin(c2)*(1-r*.4),tf=mez(-vf*.024-af*.007,-.18,.12)-.012*Math.abs(kv)*A_,to=mez(-uto*.085,-.62,.62)-pyw*.5,q=Math.min(dt,.033),k=95,t=11;VL.vx+=((tx-VL.x)*k-t*VL.vx)*q;VL.vf+=((tf-VL.f)*k-t*VL.vf)*q;VL.vo+=((to-VL.o)*k*.6-t*.62*VL.vo)*q;VL.x+=VL.vx*q;VL.f+=VL.vf*q;VL.o+=VL.vo*q;}
+  // ---------- nohy: koleno se dopočítá tak, aby chodidlo zůstalo, kde stojí
+  nohyK(cile,P.te,sc);lx=P.x;ly=P.y;lz=P.z;smichej(dt);}
+ const nohyK=(cile,te,sc,kol)=>N.forEach((n,k)=>{const [T,q,pt,ch]=cile[k],i=n.i;H.set(n.s*KYC[0],KYC[1],0).applyMatrix4(B[0]);u_.subVectors(T,H);let d=u_.length();const l1=L1*sc,l2=L2*sc,mx_=(l1+l2)*.9985;if(d>mx_){T.copy(H).addScaledVector(u_,mx_/d);u_.multiplyScalar(mx_/d);d=mx_;}if(d<.16){d=.16;}u_.normalize();
+   const smk=uhel(n.az-te)*.5+te+n.s*4,kq=smk*RAD;f_.set(Math.sin(kq),.0,-Math.cos(kq));if(kol)f_.set(...kol[k]);f_.addScaledVector(u_,-f_.dot(u_)).normalize();const ca=mez((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1),sa=Math.sqrt(1-ca*ca);Kn.copy(H).addScaledVector(u_,l1*ca).addScaledVector(f_,l1*sa);X.crossVectors(f_,t_.copy(u_).negate()).normalize();
+   const cast=(o,j,k2,rx,ry,rz)=>{Y.subVectors(j,k2).normalize();Z.crossVectors(X,Y).normalize();const e=o.elements;e[0]=X.x*sc;e[1]=X.y*sc;e[2]=X.z*sc;e[4]=Y.x*sc;e[5]=Y.y*sc;e[6]=Y.z*sc;e[8]=Z.x*sc;e[9]=Z.y*sc;e[10]=Z.z*sc;e[3]=e[7]=e[11]=0;e[15]=1;e[12]=j.x-(e[0]*rx+e[4]*ry+e[8]*rz);e[13]=j.y-(e[1]*rx+e[5]*ry+e[9]*rz);e[14]=j.z-(e[2]*rx+e[6]*ry+e[10]*rz);};
+   cast(B[i],H,Kn,n.s*KYC[0],KYC[1],0);cast(B[i+1],Kn,T,n.s*KOL[0],KOL[1],-.004);
+   E.set(pt,-q,0,'YXZ');const F=B[i+2].makeRotationFromEuler(E);if(ch){Z.set(...ch[0]).negate().normalize();Y.set(...ch[1]).negate();Y.addScaledVector(Z,-Y.dot(Z)).normalize();X.crossVectors(Y,Z);F.makeBasis(X,Y,Z);}F.scale(t_.set(sc,sc,sc));const e=F.elements,ax=n.s*KOT[0],ay=KOT[1];e[12]=T.x-(e[0]*ax+e[4]*ay);e[13]=T.y-(e[1]*ax+e[5]*ay);e[14]=T.z-(e[2]*ax+e[6]*ay);kost(B[i+3],F,n.s*.094,.016,-.108,n.tb*RAD,0,0);});
+ // póza v osách postavy: r vpravo, u nahoru, f dopředu; nohy = kam patří chodidla [r,u,f,natočení,sklon]
+ function trup(P,q,sc=1){const te=(q.te??P.te)+(q.ot||0),a=te*RAD,ca=Math.cos(a),sa=Math.sin(a),na=(r,u,f)=>[ca*r+sa*f,u,sa*r-ca*f],S=M.makeRotationY(-a).scale(t_.set(sc,sc,sc));const [px,py,pz]=na(q.r||0,q.u||0,q.f||0);S.setPosition(px,py*sc,pz);
+  const d=Math.sin(cas*1.4)*.008;kost(B[0],S,0,.905,0,-(q.pan??0),-(q.pyw||0),-(q.rol||0));kost(B[1],B[0],0,1.02,0,-(q.nak||0)-d,-(q.tyw||0),-(q.trl||0));kost(B[2],B[1],0,1.5,.004,-(q.hn||0),-(q.hy||0),q.hr||0);return [te,na];}
+ // kde bude dlaň k-té ruky při úhlech u (vůči postavě), podle posledního trupu
+ const r1=new THREE.Matrix4(),r2=new THREE.Matrix4(),r3=new THREE.Matrix4(),ruka=(k,[sh,el,ab,tw,ru=.1,pro=.3],o)=>{const sd=N[k].s;kost(r1,B[1],sd*RAM[0],RAM[1],0,sh,0,sd*ab,'ZXY');kost(r2,r1,sd*LOK[0],LOK[1],0,el,sd*tw,0,'YXZ');kost(r3,r2,sd*ZAP[0],ZAP[1],-.014,ru,sd*pro,0,'XYZ');return o.set(sd*ZAP[0],ZAP[1]-.085,-.014).applyMatrix4(r3);};
+ function poza(dt,P,q,sc=1){cas+=dt;nov=1;UD.length=0;const [te,na]=trup(P,q,sc);
+  for(const n of N){const sd=n.s,i=sd<0?3:5,[sh,el,ab,tw,ru=.05,pro=.25]=q.ruce[sd<0?0:1];kost(B[i],B[1],sd*RAM[0],RAM[1],0,sh,0,sd*ab,'ZXY');kost(B[i+1],B[i],sd*LOK[0],LOK[1],0,el,sd*tw,0,'YXZ');kost(B[sd<0?15:16],B[i+1],sd*ZAP[0],ZAP[1],-.014,ru,sd*pro,0,'XYZ');}
+  const cile=N.map((n,k)=>{const [r,u,f,az=0,pt=0]=q.nohy[k],[x,y,z]=na(r,u,f),c=q.chod&&q.chod[k];n.az=te+az;n.tb=q.prsty?.[k]||0;return [v(x*(q.chod?sc:1),y*sc+.085*sc,z*(q.chod?sc:1)),(te+az)*RAD,pt*RAD,c?[na(c[0],c[1],c[2]),na(c[3],c[4],c[5])]:null];});nohyK(cile,te,sc,q.kol?q.kol.map(k=>na(...k)):null);lx=P.x;ly=P.y;lz=P.z;smichej(dt);}
+ return {B,VL,GE,krok,poza,trup,ruka,drzi(v){drz=v;},zena(v){zen=v?1:0;},gesto(i,t=4){gest=i;gestT=t;idle=Math.max(idle,6);},michej,UD,N,znovu(){nov=1;},mavni(t=1.7){mavT=t;},get stav(){return {mv,h,dl,sp,p:pr,zed,mav};}};}
+
+return {krokD,pohyb};})();
 const MOD_dalka=(()=>{"use strict";// Skok daleký na stadionu u Sokolovny: rozběh po rozběžišti, odraz u prkna a doskok do písku. Délku určuje, jak přesně u prkna přijde odraz.
+const {krokD}=MOD_pohyb;
 const RAD=Math.PI/180,mez=(v,a,b)=>v<a?a:v>b?b:v,hl=(a,b,x)=>{const t=mez((x-a)/(b-a),0,1);return t*t*(3-2*t);},mix=(a,b,t)=>a+(b-a)*t;
 // osa rozběžiště v souřadnicích oválu (hriste.js): u podél rozběhu, v napříč
 const O=[-59.2,-152.5,-35.7],C=Math.cos(O[2]*RAD),Z=Math.sin(O[2]*RAD),V0=-26.85,HRANA=-9.14,START=-36,PISEK=[-8.25,-.55],AZ=Math.atan2(C,Z)/RAD,VMAX=8.7;
@@ -4074,7 +4564,9 @@ const POZY=[
  {u:-.50,f:-.10,nak:.62,hn:-.15,nohy:[[-.16,0,.16,-10,0],[.16,0,.18,10,0]],ruce:[[1.25,.25,.10],[1.25,.25,.10]]},
  {u:0,f:0,nak:0,hn:0,nohy:[[-.12,0,.02,-8,0],[.12,0,0,8,0]],ruce:[[.05,.22,.05],[.05,.22,.05]]}];
 const smes=(a,b,t)=>({u:mix(a.u,b.u,t),f:mix(a.f,b.f,t),nak:mix(a.nak,b.nak,t),hn:mix(a.hn,b.hn,t),hy:0,nohy:a.nohy.map((n,i)=>n.map((q,j)=>mix(q,b.nohy[i][j],t))),ruce:a.ruce.map((n,i)=>[...n.map((q,j)=>mix(q,b.ruce[i][j],t)),0,.1,.4])});
+const zrcadlo=q=>({...q,nohy:[1,0].map(i=>[-q.nohy[i][0],q.nohy[i][1],q.nohy[i][2],-q.nohy[i][3],q.nohy[i][4]]),ruce:[q.ruce[1],q.ruce[0]]});
 function dalka(S,{CH,HR_,KOL,ZVU,$,DOTYK,titul,rok,navod=()=>{}}){const {THREE,scene}=S,P=CH.P;let D=null,ukaz=null,pas=null,rys=null,pokusu=0,rekord=0;try{rekord=+localStorage.getItem('rvc-dalka')||0;}catch{}
+ const bez=dr=>{const a=Math.floor(P.faze);P.faze+=dr/krokD(Math.max(.4,P.sp));if(Math.floor(P.faze)!==a&&ZVU&&ZVU.krok)ZVU.krok('asfalt',true);};
  const zem=(x,y)=>KOL.podlaha(x,y,S.hgt(x,y)+.5,.6);
  // písek, který vyletí při doskoku, stopa a praporek s nejlepším skokem
  const NP=140,pp=new Float32Array(NP*3),pv=[],pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));const PM=new THREE.Points(pg,new THREE.PointsMaterial({color:0xd9bf8c,size:.055,transparent:true,opacity:.95,depthWrite:false}));PM.visible=false;PM.frustumCulled=false;scene.add(PM);let pt=9;
@@ -4088,18 +4580,19 @@ function dalka(S,{CH,HR_,KOL,ZVU,$,DOTYK,titul,rok,navod=()=>{}}){const {THREE,s
  const dej=(u,z)=>{const [x,y]=svet(u,V0);P.x=x;P.y=y;P.z=P.yz=z;P.sm=P.te=AZ;};
  function start(){hud();if(D)HR_.PH.michej(.3);pokusu++;D={f:'stoj',t:0,u:START,v:0,m:0};const [x,y]=svet(START,V0);HR_.PH.michej(.45);CH.rezim('dalka',{vstan:pryc,akce:odraz,vlastni:krokSkoku,poza:null});D.z=zem(x,y);dej(START,D.z);P.az=P.az0=AZ+24;P.el0=-7;P.d0=mez(P.d0,4.2,5.2);prapor();rys.classList.remove('stuj');
   titul(rekord>1?'Nejlepší skok '+m2(rekord):'První pokus','Skok daleký');const n=$('pesNavod');n.innerHTML=DOTYK?'Rozběh jde sám. Ťukni na „Odraz“, až ryska dojede k bílému prknu. Za prknem je přešlap.':'Rozběh jde sám. <b>F</b> nebo <b>mezerník</b> je odraz. Zmáčkni ho, až ryska dojede k bílému prknu. Za prknem je přešlap.';n.hidden=pokusu>2;if(!n.hidden)navod();}
- function odraz(){if(!D||D.f!=='beh'||D.u<-24)return;const e=HRANA-D.u,q=delkaSkoku(e,Math.random());Object.assign(D,{f:'let',t:0,e,...q,u0:D.u,u1:D.u+q.let,T:.62+.045*q.let});rys.classList.add('stuj');$('pesNavod').hidden=true;HR_.PH.michej(.12);P.poza=pozaLetu;sum(140,1.2,.16,1.1);}
- function pozaLetu(){const p=D.f==='let'?mez(D.t/D.T,0,1):1,q=D.f==='dopad'?D.t:0;if(q>0){const a=hl(0,.16,q),b=hl(1.0,1.75,q);return b>0?smes(POZY[3],POZY[4],b):smes(POZY[2],POZY[3],a);}return p<.42?smes(POZY[0],POZY[1],hl(.08,.42,p)):smes(POZY[1],POZY[2],hl(.46,.88,p));}
+ function odraz(){if(!D||D.f!=='beh'||D.u<-24)return;const e=HRANA-D.u,q=delkaSkoku(e,Math.random());const pL=((P.faze/2)%1+1)%1;Object.assign(D,{f:'let',t:0,e,...q,u0:D.u,u1:D.u+q.let,T:.50+.045*q.let,prava:pL>=.5});rys.classList.add('stuj');$('pesNavod').hidden=true;HR_.PH.michej(.12);P.poza=pozaLetu;sum(140,1.2,.16,1.1);}
+ function pozaLetu(){const q=pozaL();return D&&D.prava?zrcadlo(q):q;}
+ function pozaL(){const p=D.f==='let'?mez(D.t/D.T,0,1):1,q=D.f==='dopad'?D.t:0;if(q>0){const a=hl(0,.16,q),b=hl(1.0,1.75,q);return b>0?smes(POZY[3],POZY[4],b):smes(POZY[2],POZY[3],a);}return p<.42?smes(POZY[0],POZY[1],hl(.08,.42,p)):smes(POZY[1],POZY[2],hl(.46,.88,p));}
  function pryc(){if(!D)return;D=null;if(ukaz)ukaz.hidden=true;if(P.rezim==='dalka'){HR_.PH.michej(.3);CH.rezim(null);}}
  function vysledek(){const cm=Math.round(Math.abs(D.e)*100),kde=cm<=8?'Přesně na prkno!':cm<100?'Odraz '+cm+' cm před hranou prkna':'Odraz moc brzy, '+m2(D.e)+' před hranou';if(D.preslap){titul('O '+Math.max(1,cm)+' cm za hranou, pokus neplatí','Přešlap');return;}
   if(HRANA+D.delka<PISEK[0]+.1){titul(kde,'Mimo písek');return;}const r=D.delka>rekord+.004;if(r){rekord=D.delka;try{localStorage.setItem('rvc-dalka',String(rekord));}catch{}prapor();}titul(r&&pokusu>1?'Nový osobní rekord! '+kde:kde,m2(D.delka),r&&pokusu>1);}
  // vlastní pohyb: rozběh, krátké zpomalení času u prkna, let a doskok
  function krokSkoku(dt){if(!D)return;P.az0+=0;D.t+=0;
   if(D.f==='stoj'){D.t+=dt;P.vx=P.vy=P.sp=0;if(D.t>1.15){D.f='beh';D.t=0;}}
-  else if(D.f==='beh'){const bl=HRANA-D.u,k=mix(1,.46,hl(8.5,4.5,bl)*(bl>-.4?1:0)),h=dt*k;D.v+=(VMAX-D.v)*(1-Math.exp(-h*1.15));D.u+=D.v*h;const [x,y]=svet(D.u,V0);dej(D.u,zem(x,y));P.sp=D.v*mix(1,.62,1-k);P.vx=C*P.sp;P.vy=Z*P.sp;
+  else if(D.f==='beh'){const bl=HRANA-D.u,k=mix(1,.6,hl(8.5,4.5,bl)*(bl>-.4?1:0)),h=dt*k;D.v+=(VMAX-D.v)*(1-Math.exp(-h*1.15));D.u+=D.v*h;const [x,y]=svet(D.u,V0);dej(D.u,zem(x,y));P.sp=D.v*k;P.vx=C*P.sp;P.vy=Z*P.sp;bez(D.v*h);
    if(D.u>HRANA+.42){D.f='probeh';D.t=0;D.e=-.42;titul('Odraz musí přijít před hranou prkna','Přešlap');$('pesNavod').hidden=true;rys.classList.add('stuj');}}
-  else if(D.f==='probeh'){D.t+=dt;D.v*=Math.exp(-dt*2.6);D.u=Math.min(PISEK[1]-.4,D.u+D.v*dt);const [x,y]=svet(D.u,V0);dej(D.u,zem(x,y));P.sp=D.v;P.vx=C*D.v;P.vy=Z*D.v;if(D.t>1.6)pryc();}
-  else if(D.f==='let'){D.t+=dt*.66;P.vx=P.vy=P.sp=0;const p=mez(D.t/D.T,0,1),u=mix(D.u0,D.u1,p),[x,y]=svet(u,V0),[x1,y1]=svet(D.u1,V0),[x0,y0]=svet(D.u0,V0);dej(u,mix(zem(x0,y0),zem(x1,y1),p)+4*.62*p*(1-p));if(p>=1){D.f='dopad';D.t=0;D.u=D.u1;const pis=D.u1>PISEK[0]&&D.u1<PISEK[1]+.3;if(pis){vystrik(D.u1,1);const [sx,sy]=svet(D.u1,V0);ST.position.set(sx,zem(sx,sy)+.012,-sy);ST.scale.set(.42,1,.24);ST.rotation.y=O[2]*RAD;ST.visible=true;}sum(pis?900:220,.6,pis?.5:.2,pis?1.3:1);vysledek();}}
+  else if(D.f==='probeh'){D.t+=dt;D.v*=Math.exp(-dt*2.6);{const u=Math.min(PISEK[1]-.4,D.u+D.v*dt);D.dr=u-D.u;D.u=u;}const [x,y]=svet(D.u,V0);dej(D.u,zem(x,y));P.sp=D.v;P.vx=C*D.v;P.vy=Z*D.v;bez(D.dr);if(D.t>1.6)pryc();}
+  else if(D.f==='let'){D.t+=dt*.9;P.vx=P.vy=P.sp=0;const p=mez(D.t/D.T,0,1),u=mix(D.u0,D.u1,p),[x,y]=svet(u,V0),[x1,y1]=svet(D.u1,V0),[x0,y0]=svet(D.u0,V0);dej(u,mix(zem(x0,y0),zem(x1,y1),p)+4*.56*p*(1-p));if(p>=1){D.f='dopad';D.t=0;D.u=D.u1;const pis=D.u1>PISEK[0]&&D.u1<PISEK[1]+.3;if(pis){vystrik(D.u1,1);const [sx,sy]=svet(D.u1,V0);ST.position.set(sx,zem(sx,sy)+.012,-sy);ST.scale.set(.42,1,.24);ST.rotation.y=O[2]*RAD;ST.visible=true;}sum(pis?900:220,.6,pis?.5:.2,pis?1.3:1);vysledek();}}
   else if(D.f==='dopad'){D.t+=dt;P.vx=P.vy=P.sp=0;const [x,y]=svet(D.u,V0);dej(D.u,zem(x,y));if(D.t>2.1)pryc();}
   if(D&&CH.KL.s&&D.f!=='let')pryc();}
  return {get stav(){return D;},get rekord(){return rekord;},delkaSkoku,svet,START,V0,AZ,
@@ -5840,13 +6333,13 @@ function domyFoto(h){const {N,ram,O,st,deska,ced,tycka,stit,VOL}=h,{lin,mat,quad
  const komin=(f,u,v,z0,z1,a=.38,b=.3,k=c(150,92,72))=>{kvadr(f,a,b,u,v,z0,z1,k,C_);kvadr(f,a+.07,b+.07,u,v,z1,z1+.12,c(150,144,136));};
  const antena=(f,u,v,z)=>{tycka(f,[u,v,z],[u,v,z+3.2],.025,OC);for(const q of[2.3,2.7,3.1])tycka(f,[u-.45,v,z+q],[u+.45,v,z+q],.015,OC);};
  // ================================================================ čp. 159, nároží Husova náměstí a Masné: zelený dům s drogerií
- {const L=20.32,H=8.6,D=dum(-250.18,157.14,-28.61,L,33),A=[[0,0],[L,0],[23,32.6],[15.5,32.9],[12.7,16.1],[1.3,17.7]],WS=[2.35,4.4,7.85,13.85,16.3],BR=c(74,44,38),k=c(192,212,174),bi=c(232,236,232),so=c(66,104,74);
+ {const L=20.32,H=8.6,D=dum(-250.18,157.14,-28.61,L,33),A=[[0,0],[L,0],[21.65,16.2],[13.2,16.25],[12.7,16.1],[1.3,17.7]],WS=[2.35,4.4,7.85,13.85,16.3],BR=c(74,44,38),k=c(208,221,188),bi=c(232,236,232),so=c(66,104,74);
   const cast=(od,do_,dnes)=>{const f=D.F(od,do_),g=st(f,A,0),k_=dnes?k:c(214,202,172),VY=[[1.75,5.03],[7.5,10.4],[13.1,17.0]];
-   telo(f,A,-3,H,(i,l)=>i===0?[...rady(l,WS,[5.45],1.05,1.75),ot(10.1,4.72,1.05,2.48),...VY.map(([a,b])=>ot((a+b)/2,dnes?.12:.7,b-a,dnes?3.4:2.4,{m:SKLO,k:c(64,70,72),hl:.3}))]:i===1?[ot(16.5,.1,.95,2.4,{m:P__,k:TM})]:i===5?rady(l,[2.6,6,9.4,12.8,15.6],[1.3,5.45],1.05,1.7):i===4?rady(l,[2.2,5.4,8.8],[1.2,5.45],1.05,1.6):i===3?rady(l,[3,7,11,14.5],[1.2,5.45],1.0,1.5):[],k_,O_);
+   telo(f,A,-3,H,(i,l)=>i===0?[...rady(l,WS,[5.45],1.05,1.75),ot(10.1,4.72,1.05,2.48),...VY.map(([a,b])=>ot((a+b)/2,dnes?.12:.7,b-a,dnes?3.4:2.4,{m:SKLO,k:c(64,70,72),hl:.3}))]:i===1?[...rady(l,[7.2,9.2],[5.45],1.05,1.7),ot(12.6,1.6,.8,1.5)]:i===5?rady(l,[3,6.4],[5.45],1.05,1.7):i===4?rady(l,[2.2,5.4,8.8],[1.2,5.45],1.05,1.6):[],k_,O_);
    for(const s of WS)okno(g,s,5.45,1.05,1.75,{ra:BR,tr:bi,t:.24});okno(g,10.1,4.72,1.05,2.48,{ra:BR,tr:bi,t:.24,pr:.72,par:0});deska(g,9.66,10.54,4.78,5.6,-.08,c(96,60,52),P__,-.17);
-   for(const [i,L_,Z] of[[5,[2.6,6,9.4,12.8,15.6],[1.3,5.45]],[4,[2.2,5.4,8.8],[1.2,5.45]]])for(const s of L_)for(const z of Z)okno(st(f,A,i),s,z,1.05,z<2?1.7:i===4?1.6:1.7,{ra:BR,tr:bi,t:.16});
+   okno(st(f,A,1),12.6,1.6,.8,1.5,{ra:BR,tr:bi,t:.12});for(const [i,L_,Z] of[[5,[3,6.4],[5.45]],[1,[7.2,9.2],[5.45]],[4,[2.2,5.4,8.8],[1.2,5.45]]])for(const s of L_)for(const z of Z)okno(st(f,A,i),s,z,1.05,z<2?1.7:i===4?1.6:1.7,{ra:BR,tr:bi,t:.16});
    // bílý pás mezi patry, sokl a římsa
-   for(const i of[0,1,5]){const q=st(f,A,i);if(dnes)deska(q,0,q.l,-.8,.5,.05,so,0);if(i===1){deska(q,0,1.2,3.92,4.62,.07,bi);continue;}deska(q,0,q.l,3.92,4.62,.06,bi);deska(q,0,q.l,4.60,4.72,.14,c(176,152,140));deska(q,0,q.l,3.86,3.94,.12,bi);}
+   for(const i of[0,1,5]){const q=st(f,A,i);if(dnes)deska(q,0,q.l,-.8,.5,.05,so,0);deska(q,0,q.l,3.92,4.62,.06,bi);deska(q,0,q.l,4.60,4.72,.14,c(176,152,140));deska(q,0,q.l,3.86,3.94,.12,bi);}
    rimsa(f,A,H-.30,.26,.30,bi);
    if(dnes){for(const [j,[a,b]] of VY.entries()){const m=(a+b)/2;deska(g,a-.08,a+.03,.05,3.62,.03,c(92,40,34));deska(g,b-.03,b+.08,.05,3.62,.03,c(92,40,34));for(const [p,q] of[[a+.02,m-.03],[m+.03,b-.02]])deska(g,p,q,2.86,3.52,.04,c(238,238,240),0,-.1);deska(g,m-.035,m+.035,.1,3.52,.03,c(60,34,30),0,-.12);deska(g,a,b,2.78,2.86,.05,c(60,34,30),0,-.1);
      soustr((x,y,z)=>g(a+.02+(m-a)*.48+x*1.35,3.19+y,.05+z*.02),0,0,[[.22,0],[.22,1]],14,c(238,140,52));ced(g,m+.12,b-.1,2.94,3.44,.06,{t:j===1?'KOSMETIKA':'DROGERIE',b:'#e08a2c',p:'#f2f2f4'});
@@ -5858,7 +6351,9 @@ function domyFoto(h){const {N,ram,O,st,deska,ced,tycka,stit,VOL}=h,{lin,mat,quad
    // střecha: valba do náměstí a křídlo podél Masné
    const sc=c(150,112,98),b=8.35;valba(f,L/2,b-.05,L/2,b,H,4.35,sc,T_,{ov:.5,hr:2.9});if(dnes)for(const [u,v,w] of[[5.2,2.6,.7],[10.4,3.4,.7],[14.9,3.2,.7],[8.1,1.5,.6],[12.6,1.4,.6]])stresni(f,u,v,H,4.35/b,w,.7);
    for(const [u,v] of[[7.9,8.7],[13.4,8.8]])komin(f,u,v,H+3,H+5.6);
-   const W=ram(...D.sv(L,0),-28.61+85.27),fw=W.F(0,32.7,0,7.7,od,do_);cc({base:D.z});sedlo(fw,20.6,3.85,12.1,3.85,H,2.55,sc,T_,{al:1,ov:.4,zad:.05,ks:k_,ms:O_});if(dnes)for(const u of[13,18,23,28])stresni(fw,u,1.9,H,2.55/3.85,.6,.7);tycka(f,[L+.12,-.12,.1],[L+.12,-.12,H-.3],.055,c(120,82,66));tycka(f,[.1,-.14,.1],[.1,-.14,H-.3],.055,c(120,82,66));antena(D.F(Math.max(od,1958),do_),9.3,8.6,H+4);};
+   // nízké křídlo podél Masné: hladká zelená zeď, jediné okénko, z ulice tašky, ze dvora plech
+   const W=ram(...D.sv(21.65,16.2),-28.61+85.27),fw=W.F(0,16.5,0,7.6,od,do_),y=u=>hgt(...W.sv(u,-.8))-D.z,e=Math.max(y(0),y(16))+3.1;cc({base:D.z});for(const [a,b,o] of[[[0,0],[16.45,0],[ot(13.4,e-1.25,.55,.85)]],[[16.45,0],[16.45,7.5],[]],[[16.45,7.5],[0,8.2],[]]]){zed(fw,a,b,-3,e,o,k_,O_);if(o.length){const q=st(fw,[a,b],0);okno(q,13.4,e-1.25,.55,.85,{ra:BR,tr:bi,t:0});for(const s of[10.6,11.7])deska(q,s,s+.16,e-1.7,e-1.54,.03,BR);if(dnes)deska(q,0,16.45,-2,y(8)+.35,.03,c(168,186,150),0);tycka((u,v,z)=>q(u,z,v),[16.2,.1,y(16)],[16.2,.1,e],.05,c(120,82,66));}}
+   sedlo(fw,8.3,3.8,8.2,3.8,e,2.6,c(178,134,112),T_,{al:1,ov:.4,zad:.05,ks:k_,ms:O_});mat(0);if(dnes)quad(fw(.1,3.9,e+2.63),fw(16.4,3.9,e+2.63),fw(16.4,8.15,e-.18),fw(.1,8.15,e-.18),c(170,176,180));if(dnes)for(const u of[3,6.4,9.8,13.2])stresni(fw,u,1.8,e,2.6/3.8,.6,.7);komin(fw,1.6,3.3,e+1.6,e+4.6,.4,.32);tycka(f,[L+.12,-.12,.1],[L+.12,-.12,H-.3],.055,c(120,82,66));tycka(f,[.1,-.14,.1],[.1,-.14,H-.3],.055,c(120,82,66));antena(D.F(Math.max(od,1958),do_),9.3,8.6,H+4);};
   cast(1860.8,DNES,0);cast(DNES,9999,1);}
  // ================================================================ čp. 4, nároží Žižkova náměstí a Nádražní
  {const L=18.65,H=12.4,D=dum(-164.46,68.94,156.16,L,32),A=[[0,0],[L,0],[18.6,17],[17.4,32.4],[5.1,31.5],[6,17.1],[6.3,12.6],[-2.2,12.7]],XS=[2.65,7.0,11.3,15.6],k=c(200,180,156),kp=c(206,188,164),kr=c(216,202,182),ra=c(84,54,42),me=c(158,96,72),B1=[1.9,5.0,8.1,12.1,15.0],B2=[1.6,4.6,7.6,10.6,13.6];
@@ -6597,6 +7092,7 @@ const {domov}=MOD_domov;
 const {centrum,VLASTNI_CENTRUM}=MOD_centrum;
 const {kavarna}=MOD_kavarna;
 const {alej,VLASTNI_ALEJ}=MOD_alej;
+const {pivovar,VLASTNI_PIVOVAR}=MOD_pivovar; const {grillova,VLASTNI_GRILLOVA}=MOD_grillova; const {kamenna,VLASTNI_KAMENNA}=MOD_kamenna; const {coop,VLASTNI_COOP}=MOD_coop; const {smetanova,VLASTNI_SMETANOVA}=MOD_smetanova;
 const {jidelna,VLASTNI_JIDELNA}=MOD_jidelna;
 const {muzeum,VLASTNI_MUZEUM}=MOD_muzeum;
 const {druzba,VLASTNI_DRUZBA}=MOD_druzba;
@@ -6605,7 +7101,7 @@ const {gymnazium,VLASTNI_GYM}=MOD_gymnazium;
 const {sekyra}=MOD_sekyra;
 const {kasarna}=MOD_kasarna;
 const {nadrazi,VLASTNI_NADRAZI}=MOD_nadrazi;
-const VLASTNI=new Set([...VLASTNI_JYSK,...VLASTNI2,...VLASTNI_HOSP,...VLASTNI_FOTKY,...VLASTNI_VYS,...VLASTNI_STREDNI,...VLASTNI_MUZEUM,...VLASTNI_DRUZBA,...VLASTNI_GYM,...VLASTNI_CENTRUM,...VLASTNI_NADRAZI,...VLASTNI_ALEJ,...VLASTNI_JIDELNA,1464,4568,4587,4499,4380,4391,4627,4420,4497,2188,2179,4357,4352,62,382,523,37,4479,3308,3307,4243,4623,4530,1726,2984,3832,1891,1908,2090,2077,4645,4524,225,2206,2874,3512,3524,3525,3516,3588,3513,2870,3530,2876,3587,2857,3748,3120,2875,2871,2872,2877,3526,3930,3517,3392,2873,2878,3752,3589,3137,3515,3861,2709,2711,3527]);
+const VLASTNI=new Set([...VLASTNI_JYSK,...VLASTNI2,...VLASTNI_HOSP,...VLASTNI_FOTKY,...VLASTNI_VYS,...VLASTNI_STREDNI,...VLASTNI_MUZEUM,...VLASTNI_DRUZBA,...VLASTNI_GYM,...VLASTNI_CENTRUM,...VLASTNI_NADRAZI,...VLASTNI_ALEJ,...VLASTNI_JIDELNA,...VLASTNI_PIVOVAR,...VLASTNI_GRILLOVA,...VLASTNI_COOP,...VLASTNI_SMETANOVA,...VLASTNI_KAMENNA,1464,4568,4587,4499,4380,4391,4627,4420,4497,2188,2179,4357,4352,62,382,523,37,4479,3308,3307,4243,4623,4530,1726,2984,3832,1891,1908,2090,2077,4645,4524,225,2206,2874,3512,3524,3525,3516,3588,3513,2870,3530,2876,3587,2857,3748,3120,2875,2871,2872,2877,3526,3930,3517,3392,2873,2878,3752,3589,3137,3515,3861,2709,2711,3527]);
 const PI_={'Ú':['101','101','101','101','111','010','001'],'Ř':['110','101','110','101','101','010','101'],A:['010','101','111','101','101'],B:['110','101','110','101','110'],C:['111','100','100','100','111'],D:['110','101','101','101','110'],E:['111','100','110','100','111'],F:['111','100','110','100','100'],H:['101','101','111','101','101'],I:['1','1','1','1','1'],K:['101','101','110','101','101'],L:['100','100','100','100','111'],M:['10001','11011','10101','10001','10001'],N:['1001','1101','1011','1001','1001'],G:['111','100','101','101','111'],Z:['111','001','010','100','111'],J:['001','001','001','101','111'],O:['111','101','101','101','111'],P:['111','101','111','100','100'],Q:['111','101','101','111','001'],R:['110','101','110','101','101'],S:['111','100','111','001','111'],T:['111','010','010','010','010'],U:['101','101','101','101','111'],V:['101','101','101','101','010'],X:['101','101','010','101','101'],Y:['101','101','010','010','010'],' ':['00'],'.':['0','0','0','0','1'],
  'Æ':['01111','10100','11111','10100','10111'],'Á':['010','101','111','101','101','010','001'],'Ě':['111','100','110','100','111','010','101'],'Í':['1','1','1','1','1','0','1'],'Ů':['101','101','101','101','111','010','010'],'Ý':['101','101','010','010','010','010','001'],'Š':['111','100','111','001','111','010','101'],'Č':['111','100','100','100','111','010','101'],'É':['111','100','110','100','111','010','001']};
 function stavby(K){
@@ -6829,7 +7325,7 @@ function stavby(K){
   for(const [i,s] of[[0,2.9],[0,17.2],[3,11.9]]){const g=st(f,A,i);tycka((u,v,h)=>g(u,h,v),[s,.16,0],[s,.16,6.2],.06,lin([130,72,58]));}}
  domy({K,N,ram,O,okna,krab,st,deska,napis,ced,tab,zabradli,spod,tycka,roura,bi,tm,sk,se,oc,hex});
  hospody({K,N,ram,O,krab,st,deska,ced,tab,zabradli,tycka,bi,tm,oc});
- jidelna({N,ram,st,deska,tycka});lexa({K,N,ram,deska,ced,tab,tycka});gymnazium({K,N,ram,deska,napis,ced,tycka});nemocnice({N,ram,st,deska,napis,ced,tab,zabradli,tycka});rakona({N,ram,st,deska,napis,ced,zabradli,tycka});obchody({N,ram,st,deska,napis,ced,tycka});knihovna({N,ram,st,deska,ced,tycka});sekyra({N,ram,st,deska,ced,tycka});skoly({N,ram,st,deska,napis,ced,zabradli,tycka});stadion({N,ram,st,deska,napis,ced,zabradli,tycka});domov({N,ram,st,deska,napis,zabradli,tycka});centrum({N,ram,st,deska,napis,ced,tab,zabradli,tycka});kasarna({N,ram,st,deska,napis,ced,tab,zabradli,tycka});nadrazi({N,ram,st,deska,ced,tab,zabradli,tycka});muzeum({N,ram,st,deska,ced,tycka});druzba({N,ram,st,deska,napis,ced,tycka});kavarna({K,N,ram,st,deska,ced,tycka});alej({N,ram,st,deska,tycka});podleFotek({N,ram,O,st,deska,ced,tycka,napis});domy1841({N,ram,O,st,deska});posta({N,ram,st,deska,napis,ced,tycka},{D:K.DET.posta,z:K.PRU.h21.z,z2:K.PRU.h22.z});const odR=b=>{let r=0;K.D.S.forEach((s,i)=>{if(K.UDM.M[i][1]===b&&s.b>2100&&s.k!==3)r=Math.max(r,s.a);});return r;};radnice({N,ram,st,deska,napis,ced,tycka},{PRU:K.PRU,od:odR});slavia({N,ram,st,deska,napis,ced,tycka},{PRU:K.PRU});korzo({N,ram,st,deska,napis,ced,tycka},{PRU:K.PRU,od:odR});orel({N,ram,st,deska,napis,ced,tycka},{PRU:K.PRU,od:odR});policie({N,ram,st,deska,napis,ced,tycka},{PRU:K.PRU});jysk({N,ram,st,deska,napis,ced,tycka,F:b=>K.D.F[K.UDM.F.indexOf(b)].p});mistaOkoli({K,N,ram,st,deska,ced,zabradli,tycka});vysokaDomy({N,ram,O,st,deska,tycka});travnicka({N,ram,O,st,deska,tycka});stredni({N,ram,O,st,deska,ced,tycka});
+ jidelna({N,ram,st,deska,tycka});pivovar({N,ram,st,deska,ced,tycka});grillova({N,ram,st,deska,ced,tycka},{PRU:K.PRU});kamenna({N,ram,st,deska,ced,tycka});coop({N,ram,st,deska,ced,tycka});smetanova({N,ram,st,deska,ced,tycka});lexa({K,N,ram,deska,ced,tab,tycka});gymnazium({K,N,ram,deska,napis,ced,tycka});nemocnice({N,ram,st,deska,napis,ced,tab,zabradli,tycka});rakona({N,ram,st,deska,napis,ced,zabradli,tycka});obchody({N,ram,st,deska,napis,ced,tycka});knihovna({N,ram,st,deska,ced,tycka});sekyra({N,ram,st,deska,ced,tycka});skoly({N,ram,st,deska,napis,ced,zabradli,tycka});stadion({N,ram,st,deska,napis,ced,zabradli,tycka});domov({N,ram,st,deska,napis,zabradli,tycka});centrum({N,ram,st,deska,napis,ced,tab,zabradli,tycka});kasarna({N,ram,st,deska,napis,ced,tab,zabradli,tycka});nadrazi({N,ram,st,deska,ced,tab,zabradli,tycka});muzeum({N,ram,st,deska,ced,tycka});druzba({N,ram,st,deska,napis,ced,tycka});kavarna({K,N,ram,st,deska,ced,tycka});alej({N,ram,st,deska,tycka});podleFotek({N,ram,O,st,deska,ced,tycka,napis});domy1841({N,ram,O,st,deska});posta({N,ram,st,deska,napis,ced,tycka},{D:K.DET.posta,z:K.PRU.h21.z,z2:K.PRU.h22.z});const odR=b=>{let r=0;K.D.S.forEach((s,i)=>{if(K.UDM.M[i][1]===b&&s.b>2100&&s.k!==3)r=Math.max(r,s.a);});return r;};radnice({N,ram,st,deska,napis,ced,tycka},{PRU:K.PRU,od:odR});slavia({N,ram,st,deska,napis,ced,tycka},{PRU:K.PRU});korzo({N,ram,st,deska,napis,ced,tycka},{PRU:K.PRU,od:odR});orel({N,ram,st,deska,napis,ced,tycka},{PRU:K.PRU,od:odR});policie({N,ram,st,deska,napis,ced,tycka},{PRU:K.PRU});jysk({N,ram,st,deska,napis,ced,tycka,F:b=>K.D.F[K.UDM.F.indexOf(b)].p});mistaOkoli({K,N,ram,st,deska,ced,zabradli,tycka});vysokaDomy({N,ram,O,st,deska,tycka});travnicka({N,ram,O,st,deska,tycka});stredni({N,ram,O,st,deska,ced,tycka});
 }
 
 return {VLASTNI,stavby};})();
@@ -6837,6 +7333,14 @@ const MOD_pruceli_ulic=(()=>{"use strict";// Dnešní podoba domů v ulicích u 
 // w omítka, p přízemí, kr rámy kolem oken, okr okenní rámy, ks sokl, rim římsa, np počet pater nad přízemím, nw oken v patře, ok [šířka, výška], typ tvar okna, sup nadokenní římsa, rust bosáž, pil lizény, vik vikýře
 // par zleva doprava: v výkladec, d dveře, g vrata, o okno, - zeď; [druh, šířka, {k barva, t nápis, b písmo, p podklad, pl plakát, typ, mar markýza, str stříška, port portál}]
 const UPR={
+ // Palackého, severní strana od pivovaru k Husovu náměstí (Street View, červenec 2026)
+ 4574:{w:[232,228,220],p:[228,224,216],kr:[206,186,150],okr:[72,46,36],ks:[206,202,194],rim:[222,214,200],np:1,nw:6,ok:[1.0,1.25],par:[['-',.6],['o',1.7],['o',1.7],['-',.8],['d',1.3,{k:[62,40,32],port:[206,186,150]}],['-',1],['v',1.5,{k:[92,54,38]}],['d',1.2,{k:[120,70,44],sk:1,t:'ZAHRADNÍ TECHNIKA',b:'#ffffff',p:'#e06a24'}],['-',.8]]},
+ 4575:{w:[178,180,184],p:[150,86,64],kr:[104,58,48],okr:[96,52,44],ks:[118,66,52],rim:[198,200,204],np:1,nw:2,ok:[1.3,1.15],nap:'KNIHTISKÁRNA',par:[['v',1.5,{k:[66,40,30]}],['d',1.1,{k:[66,40,30],sk:1,t:'BAR',b:'#3a2416',p:'#d9b16a'}],['g',2.4,{k:[112,62,38]}]]},
+ 4416:{w:[138,126,108],p:[196,160,126],kr:[214,208,198],okr:[236,234,228],ks:[176,138,108],rim:[150,138,120],np:1,nw:2,ok:[1.35,1.15],par:[['g',2.7,{k:[50,46,44]}],['v',2.9,{k:[236,234,230],t:'PRÁDLO A MÓDA',b:'#c2447a',p:'#f6f2f2'}]]},
+ 4491:{w:[128,118,104],p:[140,130,116],kr:[128,118,104],okr:[176,88,48],ks:[38,44,86],rim:[142,132,118],np:1,nw:2,ok:[2.7,1.2],par:[['d',1.1,{k:[232,232,230],sk:1}],['v',2.6,{k:[232,232,230],t:'OBCHOD',b:'#4a4f58',p:'#c9cfd6'}],['v',2.6,{k:[232,232,230]}],['d',1.1,{k:[176,88,48]}]]},
+ 4417:{w:[228,212,190],p:[224,206,184],kr:[242,236,226],okr:[92,60,46],ks:[176,160,142],rim:[240,232,218],np:1,nw:3,ok:[.95,1.5],sup:1,par:[['v',2.5,{k:[52,42,38],mar:[[40,62,50],[52,76,62]]}],['d',1.2,{k:[52,42,38],sk:1}],['v',2.5,{k:[52,42,38],mar:[[40,62,50],[52,76,62]]}]]},
+ 4418:{w:[138,128,116],p:[152,84,60],kr:[150,140,128],okr:[238,236,230],ks:[120,66,50],rim:[150,140,128],np:1,nw:2,ok:[1.7,1.1],par:[['d',1.1,{k:[84,52,40]}],['v',1.8,{k:[84,52,40],t:'DOMÁCÍ POTŘEBY',b:'#ffffff',p:'#2b7fc0'}],['g',2.5,{k:[118,46,38]}]]},
+ 4434:{w:[204,104,96],p:[206,108,100],kr:[238,232,224],okr:[240,238,232],ks:[150,72,66],rim:[238,226,214],np:1,nw:2,ok:[2.2,1.5],pas:[236,224,212],par:[['g',2.7,{k:[84,54,42]}],['v',2.6,{k:[112,70,48],t:'PAPÍRNICTVÍ',b:'#ffffff',p:'#234a9a'}]]},
  // Nádražní, od náměstí k nádraží; vlevo a vpravo z pohledu od ulice
  0:{w:[190,164,134],p:[226,214,188],kr:[238,234,224],okr:[74,46,32],ks:[128,118,106],rim:[226,214,190],np:2,nw:8,ok:[1.7,1.75],rust:1,par:[['v',2.6,{k:[96,36,30],t:'MÓDA',b:'#f4ead2',p:'#7c1f1c'}],['v',2.6,{k:[96,36,30],t:'OBUV',b:'#f4ead2',p:'#7c1f1c'}],['d',1.7,{k:[72,46,34],sk:1,str:[196,112,62]}],['v',2.6,{k:[96,36,30],t:'DROGERIE',b:'#f4ead2',p:'#7c1f1c'}],['o',2],['d',1.3,{k:[84,54,38],port:[206,196,176]}],['v',3,{k:[226,230,234],t:'LÉKÁRNA',b:'#ffffff',p:'#2f6da8',pl:[70,130,190]}],['v',3,{k:[226,230,234],pl:[70,130,190]}]]},
  4467:{w:[214,138,84],p:[212,134,82],kr:[244,240,230],okr:[92,56,38],ks:[198,176,140],rim:[240,232,214],np:1,nw:6,ok:[1.25,1.65],ram:.24,par:[['g',2.6,{k:[92,58,40],kr:[238,232,218]}],['v',2.3,{typ:1,k:[242,240,234],t:'OPTIKA',b:'#1d3f7a',p:'#f4f2ec'}],['v',2.3,{typ:1,k:[242,240,234],pl:[120,170,200]}],['d',1.5,{k:[98,60,40],port:[196,184,160],str:[62,58,60]}],['v',2.3,{typ:1,k:[242,240,234],t:'BRÝLE A ČOČKY',b:'#1d3f7a',p:'#f4f2ec'}],['v',2.3,{typ:1,k:[242,240,234]}]]},
@@ -6900,6 +7404,7 @@ function pruceliUlice(N,{f0,g,L,e,zm,Sp,deska,cedule}){const {lin,mat,quad,zed,k
  if(Sp.rust){const X=G.map(q=>[q.s-q.w/2-.26,q.s+q.w/2+.26]).sort((a,b)=>a[0]-b[0]);let q0=0;for(const [a,b] of[...X,[L,L]]){if(a-q0>.25)for(let y=Math.max(zm(0),zm(L))+.56;y<hp-.35;y+=.38)deska(g,q0,a,y,y+.33,.045,pp);q0=b;}}
  {let q0=0;const pas=(p,q)=>{if(q-p<.08)return;mat(O16);quad(g(p,-3.5,.07),g(q,-3.5,.07),g(q,zm(q)+.46,.07),g(p,zm(p)+.46,.07),ks);mat(0);quad(g(p,zm(p)+.46,.07),g(q,zm(q)+.46,.07),g(q,zm(q)+.46,0),g(p,zm(p)+.46,0),ks);};for(const [p,q] of DR.filter(d=>G.some(o=>o.dole===0&&Math.abs(o.s-(d[0]+d[1])/2)<.01))){pas(q0,p);q0=q;}pas(q0,L);}
  deska(g,0,L,hp-.10,hp+(Sp.pas?.26:.06),Sp.pas?.20:.12,Sp.pas?c(Sp.pas):rim);deska(g,-.02,L+.02,e-.30,e-.04,.20,rim);deska(g,0,L,e-.46,e-.30,.10,rim);deska(g,L-.20,L-.09,-1,e-.1,.16,hx([120,122,122]),0,.05);
+ if(Sp.nap)cedule([g(L*.12,hp+.12,.03),g(L*.94,hp+.12,.03),g(L*.94,hp+.5,.03),g(L*.12,hp+.5,.03)],{t:Sp.nap,b:'#4a2a22',p:'#b0b2b6',f:'u',tl:700});
  if(Sp.ban){const [x,k,t]=Sp.ban,y0=hp+.7,y1=e-.9;kvadr((u,v,h)=>g(x+u,h,.52+v),.03,.40,0,0,y0,y1,c(k));if(t)for(const q of[-1,1]){const r=(v,h)=>g(x+q*.034,h,.52+v),n=t.length,dy=(y1-y0-.3)/n;[...t].forEach((z,i)=>{const y=y1-.15-dy*(i+1);const Q=[r(-.24*q,y+.05),r(.24*q,y+.05),r(.24*q,y+dy-.05),r(-.24*q,y+dy-.05)];cedule([Q[1],Q[0],Q[3],Q[2]],{t:z,b:'#f2f0ea',f:'b',tl:800});});}}
 }
 
@@ -6996,7 +7501,7 @@ function vykladce(K){
  const zbozi=(g,s0,s1,h0,h1,n,q)=>{const w=s1-s0,C=[[166,60,44],[210,176,96],[70,100,74],[196,190,172],[60,74,108],[140,90,54],[208,120,70]].map(c=>hx(...c));kvadr((u,v,h)=>g(s0+w/2+u,h,v),w/2,.12,0,-.15,h0,h0+.05,hx(150,120,84));const hp=h0+(h1-h0)*.46;kvadr((u,v,h)=>g(s0+w/2+u,h,v),w/2,.07,0,-.21,hp,hp+.025,hx(120,94,66));
   for(const [y,d] of[[h0+.05,-.13],[hp+.025,-.21]]){const m=Math.max(2,Math.floor(w/.24));for(let i=0;i<m;i++){const r=zr(n*31+i,y+1),r2=zr(n*17+i,y+4);if(r<.14)continue;const x=s0+w*(i+.5)/m,k=C[Math.floor(r2*7)],vy=(q?.12:.10)+.20*r;if(r2<.35)soustr((u,v,h)=>g(x+u,y+h,d+v),0,0,[[.05,0],[.05,vy*.62],[.018,vy*.8],[.018,vy]],6,k);else kvadr((u,v,h)=>g(x+u,h,d+v),.055+.05*r,.05,0,0,y,y+vy*.85,k);}}};
  let poc=0;const V=[...Object.values(PRU).filter(q=>q.t0!==undefined&&maParter(q)),...OBCH],tO=K.tOf;
- for(const q of V){const n=q.bud||q.k.length*7+Math.round(q.L*10),L=q.L,hb=q.ul?q.hb:maParter(q),V0=q.ul?.30:.42;
+ for(const q of V){const n=q.bud||q.k.length*7+Math.round(q.L*10),L=q.vj?q.vj.s-q.vj.a-.3:q.L,hb=q.ul?q.hb:maParter(q),V0=q.ul?.30:.42;
   for(const E of[1,2]){const r=k=>zr(n,k+E*13),f0=E===1?P_(q.mx,q.my,0,.1,.1,OD1,DO1):P_(q.mx,q.my,0,.1,.1,OD2,DO2);if(q.t0>=tO(E===1?DO1:DO2)-.5)continue;cc({base:q.z,t0:Math.max(q.t0,tO(E===1?OD1:OD2))});
    const AX=q.l[0]-q.mx,AY=q.l[1]-q.my,g=(s,h,d=0)=>f0(AX+q.tx*s+q.nx*(V0+d),AY+q.ty*s+q.ny*(V0+d),h),zem=s=>hgt(q.l[0]+q.tx*s+q.nx*1.2,q.l[1]+q.ty*s+q.ny*1.2)-q.z;
    // pošta: kamenný rustikovaný parter s oblouky; tmavý dům spořitelny: hladký obklad a velká okna
@@ -7492,14 +7997,15 @@ function budovy(K){
  zm('samson',{l:[-245.32,341.93,-251.71,347.69],Hc:6.3});zm('chalupa',{l:[-186.03,242.76,-179.97,250.63],Hc:3.9});zm('chalupab',{l:[-179.97,250.63,-191.62,259.81],Hc:3.9,bud:4495});zm('h81b',{l:[-456.61,249.8,-451.44,257.41]});
  delete VY.kn;delete VY.h55;   // čp. 55 má průčelí vymodelované v domy_foto.js
  // --- průčelí: fotka na předsazené desce, siluety štítů, římsa
+ VY.h123.vj={s:8.82,a:1.25,k:1.5,v:2.72};   // klenutý vjezd do Grillovy ulice je v průčelí opravdový otvor
  const FB={};for(const k in VY){const q=VY[k];if(!q.l)continue;const [x0,y0,x1,y1]=q.l,L=hyp(x1-x0,y1-y0),tx=(x1-x0)/L,ty=(y1-y0)/L;Object.assign(q,{k,L,tx,ty,nx:ty,ny:-tx,mx:(x0+x1)/2,my:(y0+y1)/2,Hm:q.Hc||q.H});q.z=hgt(q.mx+q.nx*1.3,q.my+q.ny*1.3);(FB[q.bud]=FB[q.bud]||[]).push(q);}
  for(const b in FB){const z=FB[b].reduce((a,q)=>a+q.z,0)/FB[b].length;for(const q of FB[b])q.z=z;}
  const T0={};
  // fotka dnešního průčelí platí od roku 1900, u doložených starších domů od jejich vzniku
  const STARE=new Set([4568,4380,4458,4573,4617,4619,4393,4495,4609]);
  function fas(q,{rim=1,vys=.3}={}){const f0=P_(q.mx,q.my,0,.1,.1,1,9999);{const t=T0[q.bud]===undefined?-1e4:T0[q.bud];cc({base:q.z,t0:q.bud===BUD.chalupa?tOf(1992):STARE.has(q.bud)?t:Math.max(t,tOf(1900))});q.t0=Math.max(t,tOf(1900));}const A=[q.l[0]-q.mx,q.l[1]-q.my],at=dn=>(s,h)=>f0(A[0]+q.tx*s+q.nx*dn,A[1]+q.ty*s+q.ny*dn,h),sx=q.L/q.W,sy=q.Hm/q.H,F=foto[q.k],c=lin(q.c),r=lin(q.r),a_=at(vys),z=at(-.4);
-  for(const [i,p] of q.s.entries()){const o=p.map(v=>[v[0]*sx,v[1]*sy]),a=q.hl?at(q.hl[i]):a_;mat(31);const hp=i===0&&maParter(q);if(hp&&o.every(v=>v[1]<.05||v[1]>hp+.2)){const uv=(s,h)=>F.uv(s/sx,h/sy);plocha(o.map(v=>[v[0],v[1]<.05?hp:v[1]]),[],a,[1,1,1],uv);const x0=Math.min(...o.map(v=>v[0])),x1=Math.max(...o.map(v=>v[0]));cc({t0:Math.max(q.t0,tOf(1991.5))});plocha([[x0,0],[x1,0],[x1,hp],[x0,hp]],[],a,[1,1,1],uv);cc({t0:q.t0});}else plocha(o,[],a,[1,1,1],(s,h)=>F.uv(s/sx,h/sy));mat(0);for(let j=0;j<o.length;j++){const u=o[j],w=o[(j+1)%o.length];quad(a(...u),z(...u),z(...w),a(...w),(i&&!q.hl)||u[1]>q.Hm-.1?r:c);}if(o.length>4)plocha(o.map(v=>[-v[0],v[1]]),[],(s,h)=>z(-s,h),c);}
-  mat(0);const kp=c.map(v=>v*.55);for(const [j,d] of (q.hl||[vys]).entries()){const a=at(d),x0=q.hl?q.s[j][0][0]*sx:0,x1=q.hl?q.s[j][1][0]*sx:q.L;quad(a(x0,-3.5),a(x1,-3.5),a(x1,.02),a(x0,.02),kp);if(q.hl)for(const x of[x0,x1])quad(at(x===x0?-.4:d)(x,-3.5),at(x===x0?d:-.4)(x,-3.5),at(x===x0?d:-.4)(x,.02),at(x===x0?-.4:d)(x,.02),kp);}
+  for(const [i,p] of q.s.entries()){const o=p.map(v=>[v[0]*sx,v[1]*sy]),a=q.hl?at(q.hl[i]):a_;mat(31);const hp=i===0&&maParter(q);if(hp&&o.every(v=>v[1]<.05||v[1]>hp+.2)){const uv=(s,h)=>F.uv(s/sx,h/sy);plocha(o.map(v=>[v[0],v[1]<.05?hp:v[1]]),[],a,[1,1,1],uv);const x0=Math.min(...o.map(v=>v[0])),x1=Math.max(...o.map(v=>v[0]));const J=q.vj,xj=J?J.s-J.a-.3:x1;if(J){const n=14,O=[[J.s-J.a,0],...Array.from({length:n+1},(_,i)=>{const t=Math.PI*(1-i/n);return [J.s+J.a*Math.cos(t),J.k+(J.v-J.k)*Math.sin(t)];}),[J.s+J.a,0]];plocha([[xj,0],...O,[x1,0],[x1,hp],[xj,hp]],[],a,[1,1,1],uv);mat(0);for(let i=0;i<O.length-1;i++)quad(a(...O[i+1]),z(...O[i+1]),z(...O[i]),a(...O[i]),c.map(v=>v*1.25));mat(31);}cc({t0:Math.max(q.t0,tOf(1991.5))});plocha([[x0,0],[xj,0],[xj,hp],[x0,hp]],[],a,[1,1,1],uv);cc({t0:q.t0});}else plocha(o,[],a,[1,1,1],(s,h)=>F.uv(s/sx,h/sy));mat(0);for(let j=q.vj?1:0;j<o.length;j++){const u=o[j],w=o[(j+1)%o.length];quad(a(...u),z(...u),z(...w),a(...w),(i&&!q.hl)||u[1]>q.Hm-.1?r:c);}if(o.length>4)plocha(o.map(v=>[-v[0],q.vj&&v[1]<3?3.6:v[1]]),[],(s,h)=>z(-s,h),c);}
+  mat(0);const kp=c.map(v=>v*.55);for(const [j,d] of (q.hl||[vys]).entries()){const a=at(d),x0=q.hl?q.s[j][0][0]*sx:0,x1=q.hl?q.s[j][1][0]*sx:q.L;for(const [u,w] of q.vj?[[x0,q.vj.s-q.vj.a],[q.vj.s+q.vj.a,x1]]:[[x0,x1]])quad(a(u,-3.5),a(w,-3.5),a(w,.02),a(u,.02),kp);if(q.hl)for(const x of[x0,x1])quad(at(x===x0?-.4:d)(x,-3.5),at(x===x0?d:-.4)(x,-3.5),at(x===x0?d:-.4)(x,.02),at(x===x0?-.4:d)(x,.02),kp);}
   for(const [j,p] of (q.hl?q.s:[q.s[0]]).entries())if(rim&&p.length===4){const H=q.Hm,g=(s,d,h)=>at(d)(s,h),v0=q.hl?q.hl[j]:vys,x0=q.hl?p[0][0]*sx:0,x1=q.hl?p[1][0]*sx:q.L;for(const [d0,h0,d1,h1] of[[v0,H-.34,v0+.18,H-.22],[v0+.18,H-.22,v0+.42,H-.08],[v0+.42,H-.08,v0+.46,H+.06]])quad(g(x0-.05,d0,h0),g(x1+.05,d0,h0),g(x1+.05,d1,h1),g(x0-.05,d1,h1),r);quad(g(x0-.05,v0+.46,H+.06),g(x1+.05,v0+.46,H+.06),g(x1+.05,-.4,H+.12),g(x0-.05,-.4,H+.12),B.PLECH);}mat(0);return {at,f:f0};}
  const dosah=(s,q)=>{const [x,y,c,sn,l,w]=s.r;let m=1e9;for(let i=0;i<=6;i++){const X=q.l[0]+(q.l[2]-q.l[0])*(i+.5)/7-x,Y=q.l[1]+(q.l[3]-q.l[1])*(i+.5)/7-y,u=X*c+Y*sn,v=-X*sn+Y*c;m=Math.min(m,hyp(Math.max(0,Math.abs(u)-l/2),Math.max(0,Math.abs(v)-w/2)));}return m;};
  // --- skutečné zdi s okny kolem celého půdorysu
@@ -7586,10 +8092,6 @@ function budovy(K){
    telo(f,R(4.7,8.15),.6,2.7,(i,l)=>i===3?[{s:4,h:.6,w:1.1,v:2,m:P__,k:B.DREV,ram:.15,kr:B.DREV}]:i===0?[{s:2,h:1,w:.95,v:1.35,ram:.16,kr:B.BILA},{s:l/2,h:1,w:.95,v:1.35,ram:.16,kr:B.BILA},{s:l-2,h:1,w:.95,v:1.35,ram:.16,kr:B.BILA}]:rady(l,[{h:1,w:.85,v:1.2,ram:.14,kr:B.BILA}],4),k,O_);sedlo(f,0,0,8.15,4.7,2.7,7,B.SINT.map(v=>v*1.7),S_,{al:0,polo:[.5,.5],ov:.8,ks:k,ms:O_});kvadr(f,.35,.05,1,-8.2,5,6.1,B.OKNO);kvadr(f,.4,.4,1.2,3,7,10.6,lin([196,150,120]),C_);for(const v of[-6.2,6.2])makovice(f,0,v,9.6,.15,1.4);kvadr(f,4.4,2.2,6.6,5.4,-3,2.6,k,O_);sedlo(f,6.6,5.4,4.4,2.2,2.6,2.6,B.TASK,T_,{ks:k});}
   // Osvětová/osvětlovací dům v U-tvaru: šikmá střecha místo ploché
   {const P=DET.osv,cx=-693,cy=324,f=P_(cx,cy,0,.1,.1,1760,9999);let b=1e9;for(const p of P)b=Math.min(b,hgt(p[0],p[1]));cc({base:b});const Q=P.map(p=>[p[0]-cx,p[1]-cy]);prizma(f,ofs(Q,.4),7.5,ofs(Q,-3.6),11,B.TASK,T_);}
-  // pivovar: varna, sladovna, moderní část
-  {const cv=lin([152,80,68]),bi=lin([234,226,206]),m=(p,q,s,y,H,r,rad,o={})=>{const L=hyp(q[0]-p[0],q[1]-p[1]),f=P_((p[0]+q[0])/2,(p[1]+q[1])/2,Math.atan2(q[1]-p[1],q[0]-p[0])*180/PI,L/2,s/2,y,9999);blok(f,L/2,s/2,0,0,-3.5,H,rad,o.k||cv,o.roz||3.4);if(o.liz)for(const v of[-1,1])for(let u=-L/2;u<=L/2+.1;u+=L/Math.round(L/6.8))kvadr(f,.45,.12,u,v*s/2,-3,H,bi);rimsa(f,R(L/2,s/2),H-.3,.4,.3,bi);if(r)valba(f,0,0,L/2,s/2,H,r,o.kr||B.TASK,T_);else{prizma(f,R(L/2+.2,s/2+.2),H,R(L/2+.2,s/2+.2),H+.35,B.PLECH);}return f;};
-   const rr=n=>Array.from({length:n},(_,i)=>OK2(1.4+i*3.3,1.3,.95,{kr:bi}));m([-632.4,341.5],[-611,395.5],11.6,1867,9.6,4.4,rr(3),{liz:1});m([-613,392],[-592,387],13,1867,9.2,4.2,rr(3),{liz:1});m([-637.9,343.6],[-572.1,321.7],11.9,1867,9.8,4.6,rr(3),{liz:1});
-   const f=m([-592,384.5],[-577.5,385.5],10.5,1867,18.6,3.2,rr(5),{liz:1});kvadr(f,1.2,1.2,3,0,20,24.6,bi,O_);soustr(f,3,0,[[1,24.4],[1,25.6],[1.5,25.7],[.2,26.6]],10,B.PLECH);m([-580,406.5],[-558.7,407.4],15.6,1938,14.6,0,[OK2(1.4,1,.9),OK2(5.5,3.2,2.1,{kr:lin([120,40,34])}),OK2(11.4,.8,.8)],{k:lin([226,218,196]),roz:3});}
   // Lexova vila je v lexa.js
   // Beránkova vila je v mista_okoli.js
   // pomník bratří Burianů: bílá věž s reliéfem a dvě nižší křídla nad terasou s hroby
@@ -8816,114 +9318,6 @@ function obleceni(rok,r,zima=0){const z=r()<.5,c3=lin(vyb(r,VLA)),vys=(z?.925:.9
  return o;}
 
 return {postavy,lin,vyb,obleceni};})();
-const MOD_pohyb=(()=>{"use strict";// Pohyb postavy hráče: kostra ze 17 kostí se počítá každý snímek. Chodidlo ve stoji zůstává na místě ve světě,
-// noha se k němu dopočítá přes koleno (dvě kosti), váha těla se přenáší, trup se naklání do zatáček a do svahu.
-// kosti: 0 pánev, 1 hrudník, 2 hlava, 3/4 levá paže a předloktí, 5/6 pravá, 7–10 levé stehno, holeň, chodidlo, prsty, 11–14 pravá noha, 15/16 ruce
-const RAD=Math.PI/180,PI2=Math.PI*2,mez=(x,a,b)=>Math.min(Math.max(x,a),b),hl=(a,b,x)=>{const t=mez((x-a)/(b-a),0,1);return t*t*(3-2*t);},mix=(a,b,t)=>a+(b-a)*t,uhel=a=>((a%360)+540)%360-180,ex=(k,dt)=>1-Math.exp(-k*dt);
-// délka kroku podle rychlosti: chůze 0,6 až 0,8 m, běh 1,9 m, sprint 2,4 m (kadence 2,4 kroku za sekundu při chůzi, 3,2 při běhu)
-const krokD=u=>u<2.4?.36+.217*u:.881+(u-2.4)*(.335-.0165*(u-2.4));
-const KR=(w,K)=>{for(let i=1;i<K.length;i++)if(w<=K[i][0]){const a=K[i-1],b=K[i];return mix(a[1],b[1],hl(a[0],b[0],w));}return K[K.length-1][1];};
-// ohnutí kolene stojné nohy během opory (naměřené křivky lidské chůze a běhu, stupně): podle něj se dopočítá výška pánve
-const KOLw=[[0,5],[.20,17],[.56,6],[.80,9],[1,36]],KOLr=[[0,19],[.42,42],[1,16]];
-const RAM=[.185,1.395],LOK=[.234,1.115],ZAP=[.244,.875],KYC=[.090,.905],KOL=[.092,.50],KOT=[.092,.085],L1=.405,L2=.415;
-// gesta ve stoji: ruka v bok, ruce za zády, ruka na popruhu nebo klopě [rameno, loket, upažení, stočení, zápěstí, dlaň]
-const GE=[[-.42,1.62,.66,1.02,.10,.2],[-.62,.92,.10,1.25,.1,-.6],[.62,2.12,.06,.62,.1,.9]];
-function pohyb(THREE){const B=Array.from({length:17},()=>new THREE.Matrix4()),M=new THREE.Matrix4(),R=new THREE.Matrix4(),E=new THREE.Euler(),v=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),H=v(),A=v(),Kn=v(),u_=v(),f_=v(),X=v(),Y=v(),Z=v(),t_=v(),UD=[];
- // otočení kolem kloubu, který leží v klidové póze v bodě j
- const kost=(o,rod,x,y,z,rx,ry,rz,por='YXZ')=>{E.set(rx,ry,rz,por);R.makeRotationFromEuler(E);R.setPosition(x-(R.elements[0]*x+R.elements[4]*y+R.elements[8]*z),y-(R.elements[1]*x+R.elements[5]*y+R.elements[9]*z),z-(R.elements[2]*x+R.elements[6]*y+R.elements[10]*z));return o.multiplyMatrices(rod,R);};
- const N=[{s:-1,of:0,i:7},{s:1,of:.5,i:11}].map(n=>({...n,st:1,x:0,y:0,z:0,az:0,x0:0,y0:0,z0:0,a0:0,w:1,T:.25,pt:0,tb:0,sl:0,f:0,s0:.6,pp:0,br:0}));
- let nov=1,vzl=0,vF=0,hF=0,lx=0,ly=0,lz=0,mv=false,cas=0,h=0,dl=0,sp=0,sv=0,vz0=0,na0=true,af=0,al=0,sk=0,dx_=0,dy_=1,lu=0,va=0,zed=0,bok=[0,0],mav=0,mavT=0,hy=0,hp=0,idle=0,roz=0,rozC=0,dech=0,podle=0,cekN=0,pr=0,Jm=0;
- // klidný stoj: váha na jedné noze, drobná gesta a pohled, který se otáčí plynule; látky mají setrvačnost
- let drz=false,zen=0,gest_=0,vaha=0,vahaC=0,vahaT=1.2,vahaV=0,gest=0,gestV=0,gestT=9,hyv=0,hpv=0,pozor=0,cY=0,cP=0,tel=null,uto=0;const VL={x:0,f:0,o:0,vx:0,vf:0,vo:0};
- let mic=1,micT=.35;const B0=B.map(()=>new THREE.Matrix4()),michej=(t=.35)=>{B.forEach((m,i)=>B0[i].copy(m));mic=0;micT=t;},smichej=dt=>{if(mic>=1)return;mic=Math.min(1,mic+dt/micT);const e=hl(0,1,mic);for(let i=0;i<17;i++){const a=B0[i].elements,b=B[i].elements;for(let k=0;k<16;k++)b[k]=a[k]+(b[k]-a[k])*e;}};
- const zakladni=(P,sc)=>{const a=P.te*RAD;for(const n of N){n.x=P.x+Math.cos(a)*n.s*.095*sc;n.y=P.y-Math.sin(a)*n.s*.095*sc;n.z=P.z;n.az=P.te+n.s*7;n.st=1;n.w=1;n.pt=n.tb=n.sl=0;}};
- function krok(dt,P,{KO,sc=1,cil=null,bezec=1}){dt=Math.max(dt,1e-3);cas+=dt;UD.length=0;
-  if(nov||Math.hypot(P.x-lx,P.y-ly)>2.6){zakladni(P,sc);lx=P.x;ly=P.y;lz=P.z;h=0;dl=0;sp=sv=0;nov=0;mv=false;hy=hp=0;af=al=0;}
-  const a=P.te*RAD,Fx=Math.sin(a),Fy=Math.cos(a),Rx=Math.cos(a),Ry=-Math.sin(a),mx=P.x-lx,my=P.y-ly,dd=Math.hypot(mx,my),u=P.zed?0:P.sp;
-  // směr a zrychlení
-  if(dd>.002){const q=ex(18,dt),x=dx_+(mx/dd-dx_)*q,y=dy_+(my/dd-dy_)*q,l=Math.hypot(x,y)||1,nx=x/l,ny=y/l,w=(nx*dy_-ny*dx_)/dt;va+=(w*u-va)*ex(7,dt);dx_=nx;dy_=ny;}else va*=1-ex(7,dt);
-  const cf=dx_*Fx+dy_*Fy,A_=hl(.15,1.3,u),r=hl(2.5,4.4,u),spr=hl(6.4,9,u);{const x=mez((u-lu)/dt,-16,16)*cf;af+=(x-af)*ex(9,dt);lu=u;}{const x=dd>.004&&P.na?mez((P.z-lz)/dd,-.7,.7):0;sk+=(x-sk)*ex(5,dt);}
-  const krD=krokD(u)*(cf<-.2?.72:1)*sc,str=2*krD,s=mix(mix(.62,.565,hl(.4,1.8,u)),mez(.87*sc/str,.17,.40),r),ved=mez(s*str*.44,.05,mix(.33,.35,r))*sc,lat=mix(.082-.022*zen,.040-.008*zen,r)*sc*(1+.5*(1-Math.abs(cf)));
-  // rozejití a zastavení: první vykročí noha, která je víc vzadu
-  if(P.na){if(!mv&&u>.24){mv=true;const d=N.map(n=>(n.x-P.x)*dx_+(n.y-P.y)*dy_),i=d[1]<d[0]-.02?1:0;P.faze=(Math.ceil(P.faze/2)+1)*2+2*s+(i?1:0)+.001;}else if(mv&&u<.14){mv=false;for(const n of N)if(!n.st){n.T=.24;n.m=0;n.w=Math.min(n.w,.7);}}}
-  const pL=((P.faze/2)%1+1)%1;pr=pL;
-  if(P.na&&!na0){sv-=mez(-vz0*.20,0,1.9);for(const n of N){n.st=0;n.m=0;n.w=.86;n.T=.10;n.x0=n.x;n.y0=n.y;n.z0=n.z;n.a0=n.az;}UD.push({t:'skok',x:P.x,y:P.y,z:P.z,u:-vz0});}
-  na0=P.na;vz0=P.vz;sv+=(-150*sp-17*sv)*dt;sp+=sv*dt;sp=mez(sp,-.30,.05);
-  const TD=cf>0?mix(21,6,r)*cf:26*cf,TO=cf>0?-mix(50,60,r)*cf:-13*cf;
-  for(const n of N){let cp=0,ct=0,zv=0;
-   if(!P.na){// ve vzduchu: jedno koleno nahoru, při pádu se nohy natáhnou k zemi
-    const g=hl(1.5,-4,P.vz),fw=(n.s<0?mix(.20,.10,g):mix(-.26,-.10,g))*(1-.4*(1-A_)),up=(n.s<0?mix(.36,.10,g):mix(.20,.06,g));n.st=0;n.x+=mx;n.y+=my;n.z+=P.z-lz;const q=ex(13,dt);n.x+=(P.x+Fx*fw+Rx*n.s*.10-n.x)*q;n.y+=(P.y+Fy*fw+Ry*n.s*.10-n.y)*q;n.z+=(P.z+up-n.z)*q;n.az+=uhel(P.te+n.s*6-n.az)*q;cp=n.s<0?mix(-12,8,g):mix(-52,-14,g);n.zv=0;}
-   else if(mv){const p=((P.faze/2+n.of)%1+1)%1,kolo=p<n.pp-.3;if(kolo)n.br=0;n.pp=p;
-    // noha ve vzduchu svůj krok vždy dokončí; kdo zůstal příliš pozadu, vykročí hned; při brzdění noha došlápne dřív
-    let op=n.st||!n.m?p<s||n.br===1:kolo;if(n.st&&op&&Math.hypot(n.x-P.x,n.y-P.y)>mix(.60,.70,r)*sc&&N[n.s<0?1:0].st)op=false;if(!n.st&&n.m&&!kolo&&af<-5&&n.w>=.999){op=true;n.br=1;}
-    if(op){if(!n.st){n.st=1;n.z=KO.podlaha(n.x,n.y,P.z+.05,.5);UD.push({t:'krok',x:n.x,y:n.y,z:n.z,az:n.az,s:n.s,u});}const t=p/s;cp=t<.2?TD*(1-hl(.02,.2,t)):TO*hl(mix(.46,.36,r),1,t);}
-    else{if(n.st||!n.m){if(n.st){n.x0=n.x;n.y0=n.y;n.z0=n.z;n.a0=n.az;}n.st=0;n.m=1;n.br=0;n.w=0;n.s0=Math.min(.85,p);}
-     const w=mez(Math.max((p-n.s0)/(1-n.s0),n.w+(af<-5?dt/.30:0)),0,1),zb=(1-w)*(1-n.s0)*str*(af<-5?0:1)+ved+(af<-5?u*.07:0),tx=P.x+dx_*zb+Rx*n.s*lat,ty=P.y+dy_*zb+Ry*n.s*lat;let zt=KO.podlaha(tx,ty,P.z+.1,.5);if(Math.abs(zt-P.z)>.62)zt=P.z;n.zt=zt;const e=w*w*(3-2*w),ez=zt>n.z0?1-(1-w)**2.6:w**2.2;
-     n.w=w;n.x=mix(n.x0,tx,e);n.y=mix(n.y0,ty,e);n.z=mix(n.z0,zt,ez)+(mix(.030+.030*A_,.235+.13*spr,r)+(Math.abs(zt-n.z0)>.09?.05:0))*Math.sin(Math.PI*w**mix(.85,.68,r));n.az=n.a0+uhel(P.te+n.s*mix(7,2,r)-n.a0)*hl(.05,.8,w);
-     cp=KR(w,[[0,TO],[mix(.14,.30,r),TO*mix(1.18,1.62+.2*spr,r)],[mix(.62,.80,r),mix(4,-8,r)*Math.max(cf,0)],[1,TD]]);}}
-   else{const vf=(n.vf||0)*sc+n.s*.014,hx=P.x+Rx*n.s*.100*sc+Fx*vf,hy_=P.y+Ry*n.s*.100*sc+Fy*vf,ha=P.te+n.s*(7+(n.va||0));
-    if(!n.st){n.w=Math.min(1,n.w+dt/n.T);const e=hl(0,1,n.w),zt=KO.podlaha(hx,hy_,P.z+.1,.5);if(!n.m0){n.m0=1;}n.x+=(hx-n.x)*mez(e*.9+dt*6,0,1);n.y+=(hy_-n.y)*mez(e*.9+dt*6,0,1);n.az+=uhel(ha-n.az)*mez(e+dt*6,0,1);n.z=mix(n.z,zt,e)+.030*Math.sin(Math.PI*n.w)*(1-e*.4);cp=-16*Math.sin(Math.PI*n.w);if(n.w>=1){n.st=1;n.m0=0;n.x=hx;n.y=hy_;n.z=zt;n.az=ha;UD.push({t:'krok',x:n.x,y:n.y,z:n.z,az:n.az,s:n.s,u:0});cekN=.05;}}
-    else{const o=N[n.s<0?1:0],er=Math.hypot(n.x-hx,n.y-hy_),ea=Math.abs(uhel(n.az-ha));if(cekN<=0&&o.st&&(er>.10||ea>32)&&er+ea*.004>=Math.hypot(o.x-(P.x+Rx*o.s*.095*sc),o.y-(P.y+Ry*o.s*.095*sc))+Math.abs(uhel(o.az-P.te-o.s*7))*.004-.001){n.st=0;n.m=0;n.w=0;n.T=er>.35?.20:.27;}}}
-   // chodidlo podle sklonu země
-   if(n.st&&(n.f-=dt)<0){n.f=.12;const q=n.az*RAD,c=.12*sc,d=KO.podlaha(n.x+Math.sin(q)*c,n.y+Math.cos(q)*c,n.z,.2)-KO.podlaha(n.x-Math.sin(q)*c*.6,n.y-Math.cos(q)*c*.6,n.z,.2);n.sc=Math.abs(d)<.11?Math.atan2(d,c*1.6)/RAD:0;}
-   n.sl+=((n.st?n.sc||0:0)-n.sl)*ex(12,dt);n.pt+=(cp-n.pt)*ex(mv?42:18,dt);ct=n.pt<0?Math.min(52,-n.pt)*(n.st?1:Math.max(0,1-n.w*3.2)):0;n.tb+=(ct-n.tb)*ex(30,dt);}
-  cekN-=dt;
-  // ---------- pánev: výška, houpání, přenášení váhy
-  const J=P.J;Jm+=(J-Jm)*ex(12,dt);const c2=PI2*pL,zem=1-J;idle=mv||!P.na?0:idle+dt;
-  const ht=-.007;
-  const klid=idle>.9&&!P.zed&&!P.poza&&zem>.9;if(klid){if((vahaT-=dt)<0){vahaT=5.5+6*Math.random();vahaC=vahaC===0?(Math.random()<.5?-1:1):Math.random()<.18?0:-vahaC;if(vahaC&&Math.random()<.55){const o=N[vahaC>0?0:1];if(o.st&&N[vahaC>0?1:0].st){o.vf=.02+.06*Math.random();o.va=4+12*Math.random();o.st=0;o.m=0;o.w=0;o.T=.42;}}}}else{vahaC=0;vahaT=1.2+Math.random();if(mv)for(const n of N)n.vf=n.va=0;}
-  {const w=klid?2.6:7;vahaV+=((vahaC-vaha)*w*w-2*w*vahaV)*dt;vaha=mez(vaha+vahaV*dt,-1.1,1.1);}
-  if(klid&&idle>5){if((gestT-=dt)<0){if(gest){gest=0;gestT=9+10*Math.random();}else{gest=drz?(Math.random()<.5?1:3):1+Math.floor(Math.random()*3);gestT=gest===3?2.6:5+4*Math.random();}}}else{gest=0;gestT=4+5*Math.random();}
-  const kv=Math.cos(c2-Math.PI*s),bs=(-(.024+.008*zen)*kv*A_*(1-.55*r)+(1-A_)*(.005*Math.sin(cas*.42)+.030*vaha))*zem,sch=mez(sk,-.5,.6);
-  const nak=((.030*A_+.135*r+.075*spr)*mez(cf*1.2,-.55,1)+mez(af*.0125,-.17,.17)+sch*.22*Math.abs(cf))*(1-.4*J)+.10*J+.30*mez(-sp,0,.3)*3,nb=mez(va*.021,-.26,.26);al+=(nb-al)*ex(8,dt);
-  const pyw=(mix(.085,.15,r)*Math.cos(c2)*A_*mez(cf*1.4,-1,1)+.045*vaha*(1-A_))*zem,prl=(mix(.042+.026*zen,.055+.008*zen,r)*kv*A_-.058*vaha*(1-A_))*zem+al*.55;
-  // ---------- zeď před sebou nebo vedle, pozdrav
-  zed+=((P.zed?1:0)-zed)*ex(P.zed?9:7,dt);for(const i of[0,1])bok[i]+=((P.bok===(i?1:-1)&&!P.zed?1:0)-bok[i])*ex(6,dt);if(mavT>0)mavT-=dt;mav+=((mavT>0&&u<4.6&&P.na?1:0)-mav)*ex(8,dt);
-  const hB=(h+sp)*sc,dhs=[];const S=M.makeRotationY(-a).scale(t_.set(sc,sc,sc)),nk=nak-.10*zed;S.setPosition(Rx*bs*sc+Fx*(.5*nk*.10-.05*zed),hB,-(Ry*bs*sc+Fy*(.5*nk*.10-.05*zed)));
-  kost(B[0],S,0,.905,0,-nk*.42,-pyw,-prl);
-  // výška pánve: opřená noha má v každé chvíli koleno ohnuté jako u živého člověka, v letu běhu tělo opíše oblouk
-  const cile=[];let hs=0,hw=0;for(const n of N){const q=n.az*RAD,fx=Math.sin(q),fy=Math.cos(q),pt=(n.pt+n.sl)*RAD,pp=n.pt*RAD,pf=(n.pt>0?-.050:.110)*sc,ph=n.pt>0?0:.010*sc,vf=-pf,vu=.085*sc-ph,c=Math.cos(pp),d=Math.sin(pp),af_=pf+vf*c-vu*d,au=ph+vf*d+vu*c;A.set(n.x+fx*af_-P.x,n.z+au-P.yz,-(n.y+fy*af_-P.y));cile.push([A.clone(),q,pt]);H.set(n.s*KYC[0],KYC[1],0).applyMatrix4(B[0]);const dh2=(A.x-H.x)**2+(A.z-H.z)**2;if(mv&&n.st&&P.na){const t=mez((((P.faze/2+n.of)%1+1)%1)/s,0,1),k=mix(5,mix(KR(t,KOLw),KR(t,KOLr),r),A_)*RAD,l2=(L1*L1+L2*L2+2*L1*L2*Math.cos(k))*sc*sc,w=r>.5?1:hl(-.12,.12,t)*(1-hl(.66,.92,t))+.004;hs+=w*(A.y+Math.sqrt(Math.max(.09,l2-dh2))-(H.y-hB));hw+=w;}
-   // noha těsně před došlapem už přebírá váhu, ať pánev neposkočí
-   else if(mv&&P.na&&r<.5&&n.w>.62&&n.zt!==undefined){const w=.5*hl(.62,1.0,n.w),v=ved*.9;hs+=w*(n.zt-P.yz+.097*sc+Math.sqrt(Math.max(.09,(L1+L2)**2*sc*sc*.997-v*v))-(H.y-hB));hw+=w;}
-   dhs.push([n,A.x-H.x,A.z-H.z,A.y]);}
-  {let c=ht;if(mv&&P.na){if(hw>0){c=mez(hs/hw/sc,-.17,.012);vzl=0;}else{const tf=Math.max(.03,(.5-s)*str/Math.max(u,1));if(!vzl){vzl=1;const l=Math.sqrt(Math.max(.1,(L1*L1+L2*L2+2*L1*L2*Math.cos(KOLr[0][1]*RAD))-(ved/sc)**2))+.095-.905;hF=h;vF=mez((l-h)/tf+4.9*tf,-.6,1.3);}vF-=9.8*dt;hF+=vF*dt;c=mez(hF,-.17,.06);}c=mix(ht,c,mez(A_*1.15,0,1));}else vzl=0;{const d=(c-h)*ex(vzl?60:mv?mix(26,36,r):16,dt),m=dt*1.1;h+=mez(d,-m,m);}}
-  B[0].elements[13]+=(h+sp)*sc-hB;let potr=0;for(const [n,dx,dz,Ay] of dhs){H.set(n.s*KYC[0],KYC[1],0).applyMatrix4(B[0]);const L=(L1+L2)*sc*.997,dh=Math.hypot(dx,dz),mv_=Math.sqrt(Math.max(.02,L*L-dh*dh)),p=(H.y-Ay-mv_)*(n.st?1:hl(.80,1,n.w)*.8);if(p>potr)potr=p;}
-  potr=Math.min(potr,Math.max(.03,.20+h+sp));dl+=mez((potr-dl)*ex(potr>dl?38:mix(20,16,r),dt),-dt*.9,dt*1.6);B[0].elements[13]-=dl;
-  // ---------- hrudník, hlava
-  dech+=((r>.5?1:.0)-dech)*ex(r>.5?.25:.12,dt);const du=Math.sin(cas*mix(1.55,4.4,dech)),dy=(.006+.020*dech)*du*(1-.6*A_);
-  const cyw=-mix(.125,.23,r)*Math.cos(c2-.12)*A_*zem+(P.kr||0)*RAD*.9,crl=-prl*1.05+al*.65;kost(B[1],B[0],0,1.02,0,-(nk*.62+dy),-cyw,-crl);
-  // kam se dívá: kamera, zajímavé místo nebo člověk poblíž; když stojí, občas se rozhlédne
-  // cíl pohledu se drží, dokud nezmizí za rameno, a přechod mezi cíli je plynulý
-  let ty=(P.hl||0)*RAD*.9,tp=mez((P.el||0)*.25*RAD,-.2,.35),vidi=false;if(cil){const x=cil.x-P.x,y=cil.y-P.y,l=Math.hypot(x,y),g=uhel(Math.atan2(x,y)/RAD-P.te);if(Math.abs(g)<(pozor>.3?104:78)&&l>.5){vidi=true;cY=mez(g,-66,66)*RAD;cP=mez(Math.atan2((cil.z??0)-(P.yz+1.62*sc),Math.max(l,1)),-.45,.55);}}
-  pozor=mez(pozor+(vidi?dt/.55:-dt/.8),0,1);if(!vidi&&idle>3.5){if((rozC-=dt)<0){rozC=2.6+4.2*Math.random();roz=(Math.random()*2-1)*.80;}ty=ty*.3+roz;}{const w=hl(0,1,pozor);ty=mix(ty,cY,w);tp=mix(tp,cP,w);}
-  {const w=mv?7.5:5.2,q=Math.min(dt,.05);hyv=mez(hyv+((ty-hy)*w*w-2*w*hyv)*q,-3.2,3.2);hpv=mez(hpv+((tp-hp)*w*w-2*w*hpv)*q,-2.2,2.2);hy+=hyv*q;hp+=hpv*q;}const cel=cyw+pyw;kost(B[2],B[1],0,1.500,.004,nk*.95+dy+hp-.02*r-.05*zed*0,-(hy-cel*.9),crl*.7+prl*.4);
-  // ---------- paže
-  if(gest)gest_=gest;gestV=mez(gestV+(gest?dt/.9:-dt/(klid?.8:.3)),0,1);const gv_=gestV;gestV=hl(0,1,gestV);
-  const am=mix(.06+.27*A_,mix(.66,.98,spr),r)*mix(.55,1,mez(cf,0,1));for(const n of N){const sd=n.s,f=sd<0?-Math.cos(c2-.10):Math.cos(c2-.10),i=sd<0?3:5,I=sd<0?0:1;let sh=am*f*A_+mix(mix(.03,-.075,A_),-.16,r)+.02*Math.sin(cas*.9+sd),el=mix(.20+.08*A_+.20*A_*hl(-.4,1,f),1.50+.26*f,r),ab=mix(.075+.02*A_,.17,r)+.012*du*dech,tw=mix(.12,.52,r),ru=mix(.05,.12,r),pro=.25;
-   const jr=(x,w)=>{sh=mix(sh,x[0],w);el=mix(el,x[1],w);ab=mix(ab,x[2],w);tw=mix(tw,x[3],w);ru=mix(ru,x[4],w);pro=mix(pro,x[5]??.25,w);};
-   jr([sd<0?-.35:.55,.85,.62,.2,.1],Jm);if(sp<-.02)jr([.35,.9,.42,.2,.1],mez(-sp*5,0,.8));if(gestV>.005){if(gest_===1&&(drz?sd<0:sd*(vaha||1)>0))jr(GE[0],gestV);else if(gest_===2)jr(GE[1],gestV);else if(gest_===3&&sd<0)jr(GE[2],gestV);}jr([.80,1.46,.16,-.05,.80,1.5],zed);jr([.30,.95,.62,-.35,.55,1.3],bok[I]*(1-.6*r));if((drz?sd<0:sd>0)&&mav>.01)jr([.45,1.95,1.02+.05*Math.sin(cas*9),-.45+.30*Math.sin(cas*9),.1,1.4],mav);if(drz&&sd>0){sh=mix(sh,sh*.35+.04,1-r*.5);tw*=.5;ru*=.4;}
-   kost(B[i],B[1],sd*RAM[0],RAM[1],0,sh,0,sd*ab,'ZXY');kost(B[i+1],B[i],sd*LOK[0],LOK[1],0,el,sd*tw,0,'YXZ');kost(B[sd<0?15:16],B[i+1],sd*ZAP[0],ZAP[1],-.014,ru,sd*pro,0,'XYZ');}
-  gestV=gv_;
-  // látky: sukně, šosy a pláště se opožďují za tělem, vlají za během a dotáčejí se po otočce
-  {const vr=u*(dx_*Rx+dy_*Ry),vf=u*cf,ot=tel===null?0:mez(uhel(P.te-tel)*RAD/dt,-9,9);tel=P.te;uto+=(ot-uto)*ex(14,dt);const tx=mez(-vr*.030,-.12,.12)+.020*A_*Math.sin(c2)*(1-r*.4),tf=mez(-vf*.024-af*.007,-.18,.12)-.012*Math.abs(kv)*A_,to=mez(-uto*.085,-.62,.62)-pyw*.5,q=Math.min(dt,.033),k=95,t=11;VL.vx+=((tx-VL.x)*k-t*VL.vx)*q;VL.vf+=((tf-VL.f)*k-t*VL.vf)*q;VL.vo+=((to-VL.o)*k*.6-t*.62*VL.vo)*q;VL.x+=VL.vx*q;VL.f+=VL.vf*q;VL.o+=VL.vo*q;}
-  // ---------- nohy: koleno se dopočítá tak, aby chodidlo zůstalo, kde stojí
-  nohyK(cile,P.te,sc);lx=P.x;ly=P.y;lz=P.z;smichej(dt);}
- const nohyK=(cile,te,sc,kol)=>N.forEach((n,k)=>{const [T,q,pt,ch]=cile[k],i=n.i;H.set(n.s*KYC[0],KYC[1],0).applyMatrix4(B[0]);u_.subVectors(T,H);let d=u_.length();const l1=L1*sc,l2=L2*sc,mx_=(l1+l2)*.9985;if(d>mx_){T.copy(H).addScaledVector(u_,mx_/d);u_.multiplyScalar(mx_/d);d=mx_;}if(d<.16){d=.16;}u_.normalize();
-   const smk=uhel(n.az-te)*.5+te+n.s*4,kq=smk*RAD;f_.set(Math.sin(kq),.0,-Math.cos(kq));if(kol)f_.set(...kol[k]);f_.addScaledVector(u_,-f_.dot(u_)).normalize();const ca=mez((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1),sa=Math.sqrt(1-ca*ca);Kn.copy(H).addScaledVector(u_,l1*ca).addScaledVector(f_,l1*sa);X.crossVectors(f_,t_.copy(u_).negate()).normalize();
-   const cast=(o,j,k2,rx,ry,rz)=>{Y.subVectors(j,k2).normalize();Z.crossVectors(X,Y).normalize();const e=o.elements;e[0]=X.x*sc;e[1]=X.y*sc;e[2]=X.z*sc;e[4]=Y.x*sc;e[5]=Y.y*sc;e[6]=Y.z*sc;e[8]=Z.x*sc;e[9]=Z.y*sc;e[10]=Z.z*sc;e[3]=e[7]=e[11]=0;e[15]=1;e[12]=j.x-(e[0]*rx+e[4]*ry+e[8]*rz);e[13]=j.y-(e[1]*rx+e[5]*ry+e[9]*rz);e[14]=j.z-(e[2]*rx+e[6]*ry+e[10]*rz);};
-   cast(B[i],H,Kn,n.s*KYC[0],KYC[1],0);cast(B[i+1],Kn,T,n.s*KOL[0],KOL[1],-.004);
-   E.set(pt,-q,0,'YXZ');const F=B[i+2].makeRotationFromEuler(E);if(ch){Z.set(...ch[0]).negate().normalize();Y.set(...ch[1]).negate();Y.addScaledVector(Z,-Y.dot(Z)).normalize();X.crossVectors(Y,Z);F.makeBasis(X,Y,Z);}F.scale(t_.set(sc,sc,sc));const e=F.elements,ax=n.s*KOT[0],ay=KOT[1];e[12]=T.x-(e[0]*ax+e[4]*ay);e[13]=T.y-(e[1]*ax+e[5]*ay);e[14]=T.z-(e[2]*ax+e[6]*ay);kost(B[i+3],F,n.s*.094,.016,-.108,n.tb*RAD,0,0);});
- // póza v osách postavy: r vpravo, u nahoru, f dopředu; nohy = kam patří chodidla [r,u,f,natočení,sklon]
- function trup(P,q,sc=1){const te=(q.te??P.te)+(q.ot||0),a=te*RAD,ca=Math.cos(a),sa=Math.sin(a),na=(r,u,f)=>[ca*r+sa*f,u,sa*r-ca*f],S=M.makeRotationY(-a).scale(t_.set(sc,sc,sc));const [px,py,pz]=na(q.r||0,q.u||0,q.f||0);S.setPosition(px,py*sc,pz);
-  const d=Math.sin(cas*1.4)*.008;kost(B[0],S,0,.905,0,-(q.pan??0),-(q.pyw||0),-(q.rol||0));kost(B[1],B[0],0,1.02,0,-(q.nak||0)-d,-(q.tyw||0),-(q.trl||0));kost(B[2],B[1],0,1.5,.004,-(q.hn||0),-(q.hy||0),q.hr||0);return [te,na];}
- // kde bude dlaň k-té ruky při úhlech u (vůči postavě), podle posledního trupu
- const r1=new THREE.Matrix4(),r2=new THREE.Matrix4(),r3=new THREE.Matrix4(),ruka=(k,[sh,el,ab,tw,ru=.1,pro=.3],o)=>{const sd=N[k].s;kost(r1,B[1],sd*RAM[0],RAM[1],0,sh,0,sd*ab,'ZXY');kost(r2,r1,sd*LOK[0],LOK[1],0,el,sd*tw,0,'YXZ');kost(r3,r2,sd*ZAP[0],ZAP[1],-.014,ru,sd*pro,0,'XYZ');return o.set(sd*ZAP[0],ZAP[1]-.085,-.014).applyMatrix4(r3);};
- function poza(dt,P,q,sc=1){cas+=dt;nov=1;UD.length=0;const [te,na]=trup(P,q,sc);
-  for(const n of N){const sd=n.s,i=sd<0?3:5,[sh,el,ab,tw,ru=.05,pro=.25]=q.ruce[sd<0?0:1];kost(B[i],B[1],sd*RAM[0],RAM[1],0,sh,0,sd*ab,'ZXY');kost(B[i+1],B[i],sd*LOK[0],LOK[1],0,el,sd*tw,0,'YXZ');kost(B[sd<0?15:16],B[i+1],sd*ZAP[0],ZAP[1],-.014,ru,sd*pro,0,'XYZ');}
-  const cile=N.map((n,k)=>{const [r,u,f,az=0,pt=0]=q.nohy[k],[x,y,z]=na(r,u,f),c=q.chod&&q.chod[k];n.az=te+az;n.tb=q.prsty?.[k]||0;return [v(x*(q.chod?sc:1),y*sc+.085*sc,z*(q.chod?sc:1)),(te+az)*RAD,pt*RAD,c?[na(c[0],c[1],c[2]),na(c[3],c[4],c[5])]:null];});nohyK(cile,te,sc,q.kol?q.kol.map(k=>na(...k)):null);lx=P.x;ly=P.y;lz=P.z;smichej(dt);}
- return {B,VL,GE,krok,poza,trup,ruka,drzi(v){drz=v;},zena(v){zen=v?1:0;},gesto(i,t=4){gest=i;gestT=t;idle=Math.max(idle,6);},michej,UD,N,znovu(){nov=1;},mavni(t=1.7){mavT=t;},get stav(){return {mv,h,dl,sp,p:pr,zed,mav};}};}
-
-return {krokD,pohyb};})();
 const MOD_hrac=(()=>{"use strict";// Postava hráče při procházce: oblečení podle roku, stín pod nohama, mapka v rohu a objevování míst.
 const {postavy,lin}=MOD_lide;
 const {pusa}=MOD_hlasky;
@@ -8965,7 +9359,7 @@ function hrac(S,{V,ulice,stoji,maly,pam}){const {THREE,scene,hgt,rokOf}=S,PO=pos
   // portrét pro výběr: postava se na chvíli postaví do bodu X, Y, Z a hned se vrátí, jak byla
   portret(i,rok,zima,X,Y,Z,ot){const k0=kdo,o0=odev,B0=PH.B.map(m=>m.clone()),m=M.material,s=[M.visible,m.colorWrite,m.depthWrite,PO.uHp.value.x,PO.uHp.value.y],v=PO.KJ.kjV.value.clone(),p=Array.from(PO.A.iP.array.slice(0,4)),g=M.geometry.instanceCount;kdo=i;odev=0;klic='';oblec(rok,zima);const R=new THREE.Matrix4().makeRotationY(Math.PI+ot).scale(new THREE.Vector3(1,1,1).multiplyScalar(KDO[i][6]));for(const b of PH.B)b.copy(R);PO.KJ.kjV.value.set(0,0,0);PO.uHp.value.set(1,rok>1989.5?1:0);m.colorWrite=m.depthWrite=true;PO.A.iP.array.set([X,Y,Z,0]);PO.hotovo(1,cas);M.layers.enable(6);
    return ()=>{kdo=k0;odev=o0;klic='';oblec(rok,zima);PH.B.forEach((b,j)=>b.copy(B0[j]));PO.KJ.kjV.value.copy(v);PO.uHp.value.set(s[3],s[4]);m.colorWrite=s[1];m.depthWrite=s[2];PO.A.iP.array.set(p);PO.A.iP.needsUpdate=true;M.geometry.instanceCount=g;M.visible=s[0];M.layers.disable(6);};},
-  PH,krok(dt,P,rok,zima,KO,cil=null){const hgt=KO.zem||S.hgt;cas+=dt;oblec(rok,zima);const vid=P.dk>.45,op=Math.min(1,Math.max(0,(P.dk-.45)/.55));PO.uHp.value.set(vid?op:0,rok>1989.5&&!odev?1:0);M.material.colorWrite=M.material.depthWrite=vid;if(P.poza)PH.poza(dt,P,P.poza(dt,KDO[kdo][6]),KDO[kdo][6]);else PH.krok(dt,P,{KO,sc:KDO[kdo][6],cil});{const v=PH.VL;PO.KJ.kjV.value.set(v.x,v.f,v.o);}PO.pusa(pusa('hrac'));PO.poloha(0,P.x,P.y,P.yz,0,0,0,0);PO.hotovo(1,cas);
+  PH,krok(dt,P,rok,zima,KO,cil=null){const hgt=KO.zem||S.hgt;cas+=dt;oblec(rok,zima);const vid=P.dk>.45,op=Math.min(1,Math.max(0,(P.dk-.45)/.55));PO.uHp.value.set(vid?op:0,rok>1989.5&&!odev?1:0);M.material.colorWrite=M.material.depthWrite=vid;if(P.poza)PH.poza(dt,P,P.poza(dt,KDO[kdo][6]),KDO[kdo][6]);else PH.krok(dt,P,{KO,sc:KDO[kdo][6],cil});{const v=PH.VL;PO.KJ.kjV.value.set(v.x,v.f,v.o);}PO.pusa(Math.max(pusa('hrac'),P.usta||0));PO.poloha(0,P.x,P.y,P.yz,0,0,0,0);PO.hotovo(1,cas);
    const gx=hgt(P.x+.4,P.y)-hgt(P.x-.4,P.y),gy=hgt(P.x,P.y+.4)-hgt(P.x,P.y-.4);n.set(-gx/.8,1,gy/.8).normalize();const vy=Math.max(0,P.z-hgt(P.x,P.y)),z=P.na?P.z:Math.min(P.z,hgt(P.x,P.y)+(vy>1.3?0:0));B.quaternion.setFromUnitVectors(osZ,n);B.position.set(P.x,z+.035,-P.y);const r=1.05+(P.na?0:.25);B.scale.set(r,r,1);bm.uniforms.s.value=(maly?.62:.42)*(P.na?1:.6);B.visible=vid&&P.rezim!=='plav';},
   get sc(){return KDO[kdo][6];},set bezTasky(v){bezT=v?1:0;},get odev(){return odev;},set odev(v){odev=v||0;klic='';},vsale(z){for(const m of[M,B])z?m.layers.enable(2):m.layers.disable(2);PH.znovu();},
   konec(){PH.znovu();PO.hotovo(0,cas);B.visible=false;}};}
@@ -10448,7 +10842,7 @@ const {delnicky,ROKV,vDome}=MOD_delnicky;
 const {budovy}=MOD_budovy;
 const {dnes}=MOD_dnes;
 const {koryta}=MOD_voda;
-const {roviny,naHristi}=MOD_hriste;
+const {roviny,naHristi}=MOD_hriste; const {zemSmetanova,zahusti,SIT_SMETANOVA}=MOD_smetanova;
 const {dlazdice,kresba}=MOD_dlazdice;
 const {trat,naMoste}=MOD_mosty;
 const {VLAK_OKNO}=MOD_vlaky;
@@ -10487,7 +10881,7 @@ const EX=1.5;      // kopce jsou v modelu o polovinu vyšší než ve skutečnos
 const sitKas=(()=>{const st=cas.maly?40:25,nx=Math.round((-1800-SX0)/st),ny=Math.round(3600/st),dx=(-1800-SX0)/nx,dy=3600/ny,M=new Map(),u=(i,j)=>{const k=i*4096+j;let h=M.get(k);if(h===undefined)M.set(k,h=hgt0(SX0+i*dx,-1800+j*dy));return h;};return (x,y)=>{const a=(x-SX0)/dx,b=(y+1800)/dy,i=Math.min(nx-1,Math.floor(a)),j=Math.floor(b),f=a-i,g=b-j,p=u(i,j),q=u(i+1,j+1);return f>=g?p+(u(i+1,j)-p)*f+(q-u(i+1,j))*g:p+(q-u(i,j+1))*f+(u(i,j+1)-p)*g;};})();
 // hradní ostroh: okraj jemného výřezu sedí přesně na hrubou síť kraje
 const sitHradu=(()=>{const st=cas.maly?150:90,w=HRAD[2]-HRAD[0],v=HRAD[3]-HRAD[1],nx=Math.round(w/st),ny=Math.round(v/st),U=[];return (x,y)=>{if(!U.length)for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)U.push(EX*hgt0(HRAD[0]+w*i/nx,HRAD[1]+v*j/ny));const a=Math.min(nx,Math.max(0,(x-HRAD[0])/w*nx)),b=Math.min(ny,Math.max(0,(y-HRAD[1])/v*ny)),i=Math.min(nx-1,a|0),j=Math.min(ny-1,b|0),f=a-i,g=b-j,q=j*(nx+1)+i;return (U[q]*(1-f)+U[q+1]*f)*(1-g)+(U[q+nx+1]*(1-f)+U[q+nx+2]*f)*g;};})();
-let SVET=null,ROV=null;const hgt=(x,y)=>{let h=EX*(x<-1800&&x>-2420&&y>820&&y<1580?sitKas(x,y):hgt0(x,y));if(x>HRAD[0]-.05&&x<HRAD[2]+.05&&y>HRAD[1]-.05&&y<HRAD[3]+.05)h=zemHradu(x,y,sitHradu(x,y));return ROV?ROV(x,y,h):h;},hgt0=(x,y)=>{const a=1800-Math.max(Math.abs(x),Math.abs(y));if(a>=90)return hN(x,y);const b=Math.min(x-SX0,SX1-x,y-SY0,SY1-y);let h=b<=0?hK(x,y):b>=300?hS(x,y):hK(x,y)+(hS(x,y)-hK(x,y))*b/300;if(a>0)h+=(hN(x,y)-h)*a/90;return h;};
+let SVET=null,ROV=null;const hgt=(x,y)=>{let h=EX*(x<-1800&&x>-2420&&y>820&&y<1580?sitKas(x,y):hgt0(x,y));if(x>HRAD[0]-.05&&x<HRAD[2]+.05&&y>HRAD[1]-.05&&y<HRAD[3]+.05)h=zemHradu(x,y,sitHradu(x,y));return ROV?zemSmetanova(x,y,ROV(x,y,h)):h;},hgt0=(x,y)=>{const a=1800-Math.max(Math.abs(x),Math.abs(y));if(a>=90)return hN(x,y);const b=Math.min(x-SX0,SX1-x,y-SY0,SY1-y);let h=b<=0?hK(x,y):b>=300?hS(x,y):hK(x,y)+(hS(x,y)-hK(x,y))*b/300;if(a>0)h+=(hN(x,y)-h)*a/90;return h;};
 ROV=roviny(hgt);const V3D=await J('voda3d.json'),KOR=koryta(V3D,hgt);      // hřiště a sportoviště leží v rovině
 const U={uKal:{value:0},uZad:{value:1},uT:{value:0},uG:{value:.62},uVy:{value:1},uYear:{value:1119},uJist:{value:0},uPes:{value:0},uWave:{value:-1e4},uWaveC:{value:new THREE.Vector2(-330,120)},uEst:{value:new THREE.Color(.62,.44,.255)}};
 const renderer=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
@@ -10544,7 +10938,7 @@ const kreslena=(X,Y,H,hgt)=>{const nx=X.length,ny=Y.length,tab=A=>{const n=Math.
   for(const t of til){if(!t.length)continue;const map=new Map(),pp=[],n2=[],uu=[],ii=[];for(const v of t){let k=map.get(v);if(k===undefined){k=map.size;map.set(v,k);for(let c=0;c<3;c++){pp.push(p[v*3+c]);n2.push(nn[v*3+c]);}uu.push(uv[v*2],uv[v*2+1]);}ii.push(k);}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n2,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uu,2));g.setIndex(ii);const M=new THREE.Mesh(g,m);M.receiveShadow=true;scene.add(M);}};
  const ax=(lo,hi,a,b,f,c)=>{const o=[lo-.01];let x=lo;while(x<hi-.01){o.push(x);x+=(x>=a&&x<b)?f:c;}o.push(hi,hi+.01);return o;}, rov=(lo,hi,st)=>{const n=Math.round((hi-lo)/st);return [lo-.01,...Array.from({length:n+1},(_,i)=>lo+(hi-lo)*i/n),hi+.01];}, slo=(...a)=>a.flatMap((q,i)=>i?q.slice(1):q);
- const jem=cas.maly?1.5:1;ZEM.m=material(0);ZEM.m.userData.un=UN;ZEM.pes=()=>material(0,1);ZEM.uv=(x,y)=>[(x+1800)/3600,(1800-y)/3600];sit(ax(-1800,1800,-990,480,3*jem,9*jem),ax(-1800,1800,-520,700,3*jem,9*jem),ZEM.m,9,null,ZEM.uv,9);
+ const jem=cas.maly?1.5:1;ZEM.m=material(0);ZEM.m.userData.un=UN;ZEM.pes=()=>material(0,1);ZEM.uv=(x,y)=>[(x+1800)/3600,(1800-y)/3600];sit(zahusti(ax(-1800,1800,-990,480,3*jem,9*jem),SIT_SMETANOVA.x),zahusti(ax(-1800,1800,-520,700,3*jem,9*jem),SIT_SMETANOVA.y),ZEM.m,9,null,ZEM.uv,9);
  const kS=cas.maly?40:25,usS=(a,b)=>rov(a,b,kS).slice(1,-1);const Xs=slo(usS(SX0,-1800),usS(-1800,1800),usS(1800,SX1)),Ys=slo(usS(SY0,-1800),usS(-1800,1800),usS(1800,SY1));const lem=A=>[A[0]-.01,...A,A[A.length-1]+.01],mS=material(1),uvS=(x,y)=>[hgt(x,y)/1000,0],vyS=vyrezy(lem(Xs),lem(Ys));sit(lem(Xs),lem(Ys),mS,5,[[-1800,-1800,1800,1800],...vyS.V],uvS,14);vyS.kresli(mS,uvS);
  const kK=cas.maly?150:90,usK=(a,b)=>rov(a,b,kK).slice(1,-1),mK=material(2),uvK=(x,y)=>[hgt(x,y)/1000,0];const Xk=slo(usK(KX0,SX0),usK(SX0,SX1),usK(SX1,HRAD[0]),usK(HRAD[0],HRAD[2]),usK(HRAD[2],KX1)),Yk=slo(usK(KY0,HRAD[1]),usK(HRAD[1],HRAD[3]),usK(HRAD[3],SY0),usK(SY0,SY1),usK(SY1,KY1)),vyK=vyrezy(Xk,Yk);sit(Xk,Yk,mK,6,[[SX0,SY0,SX1,SY1],HRAD,...vyK.V],uvK,0);vyK.kresli(mK,uvK);
   {const kH=cas.maly?8:5;sit(rov(HRAD[0],HRAD[2],kH),rov(HRAD[1],HRAD[3],kH),mK,1,null,uvK,14,1);}      // hradní ostroh Křivoklátu
@@ -10678,7 +11072,8 @@ const povrch=s=>{s.fragmentShader=s.fragmentShader.replace('#include <common>',`
    if(t<21.5){float x=q.x,y=q.y,W=max(w.w,.2);float f=1.-smoothstep(.10,.32,px),n=max(1.,floor(W/.62+.5)),s=(.5-abs(fract(x/W*n)-.5))*W/n;float ra=n>1.5?smoothstep(.10,.07,s)*step(.07,min(x,W-x)):0.;vec2 l=vec2(x+y*.0,y)/.24;float ol=max(smoothstep(.08,.02,abs(fract(l.x)-.5)),smoothstep(.08,.02,abs(fract(l.y)-.5)));vec3 g=mix(vec3(.028,.036,.046),vec3(.13,.17,.20),hh(floor(l+.5))*.8+.1);g=mix(g,vec3(.02),ol*.7);return mix(vec3(.075,.085,.095),mix(g,vec3(.50,.40,.27),ra),f);}
    return kc;}`)
  .replace('#include <color_fragment>',`vec3 kc=vColor;float dW=uWave-distance(vec2(vP.x,-vP.z),uWaveC);float vD=floor(vDoc+.02),paint=1.;bool old=vD>.5&&(vD>1.5?uYear<1841.5:dW<14.);
-  float t=vWi.z;if(t>29.5){float k=t>30.5&&t<31.5?1.:smoothstep(1888.,1912.,uYear);if(t<31.5){if(hh(gl_FragCoord.xy*.37+vP.xy)>k+.001)discard;kc=texture2D(uAt,vWi.xy).rgb*vColor*1.16;{float so=smoothstep(1949.,1956.,uYear)*(1.-smoothstep(1989.,1996.,uYear)),pr=1.-smoothstep(1936.,1952.,uYear),l=dot(kc,vec3(.34,.5,.16));kc=mix(kc,l*vec3(.98,.91,.80)*(.74+.22*sn(vec2(vP.x+vP.z,vP.y)*.35)),.62*so);kc=mix(kc,l*vec3(1.04,.97,.84),.34*pr);}}else if(hh(gl_FragCoord.xy*.37+vP.xy)>k+.001)discard;}
+  float t=vWi.z;if(t>39.5&&t<40.5)kc*=2.7;   // omítka osvětlená lampou (klenba průchodu)
+   else if(t>29.5){float k=t>30.5&&t<31.5?1.:smoothstep(1888.,1912.,uYear);if(t<31.5){if(hh(gl_FragCoord.xy*.37+vP.xy)>k+.001)discard;kc=texture2D(uAt,vWi.xy).rgb*vColor*1.16;{float so=smoothstep(1949.,1956.,uYear)*(1.-smoothstep(1989.,1996.,uYear)),pr=1.-smoothstep(1936.,1952.,uYear),l=dot(kc,vec3(.34,.5,.16));kc=mix(kc,l*vec3(.98,.91,.80)*(.74+.22*sn(vec2(vP.x+vP.z,vP.y)*.35)),.62*so);kc=mix(kc,l*vec3(1.04,.97,.84),.34*pr);}}else if(hh(gl_FragCoord.xy*.37+vP.xy)>k+.001)discard;}
   else if(old&&uYear<1560.&&t>17.5&&t<18.5)discard;
   else if((uPes>.5&&uYear<1930.||old)&&vD>.5&&(t<.5||t>13.5&&t<16.5)&&vColor.r>vColor.g*1.28&&vColor.r<.46&&vColor.g>vColor.b){vec3 nn=normalize(cross(dFdx(vP),dFdy(vP)));float u=dot(vP.xz,normalize(vec2(-nn.z,nn.x)+1e-5)),e=fwidth(u),id=floor(u/.21),fr=abs(fract(u/.21)-.5)*.21,h1=hh(vec2(id,floor(vP.x*.05)));vec3 dk=mix(vec3(.205,.165,.125),vColor*vec3(.62,.72,.95),.45)*(.74+.42*h1)*(.82+.34*sn(vec2(u*17.,vP.y*1.6)));kc=mix(dk,dk*.35,smoothstep(.095-e,.103,fr)*(1.-smoothstep(.04,.16,e)));kc*=.72+.28*smoothstep(0.,.0+1.6,sn(vec2(u*.6,1.))+.9);}
   else if(old&&t>.5&&(t<11.5||t>22.5&&t<24.5)){   // domy před rokem 1841: roubené, hrázděné a kamenné, od 16. století postupně omítnuté; vše je odhad
@@ -13261,7 +13656,7 @@ const PRI=(u,v)=>osa(-469.1,233.33,59.09,u,v);   // dům čp. 55: u od náměst�
 function hosp(n,X,Y,deg,dv){return {n,co:'Zajít na pivo: '+n,od:2005,v:osa(X,Y,deg,-1.1,0),o:osa(X,Y,deg,.3,-dv),deg,dv,vstup:[1.15,dv],ulice:deg+180,ven:'Ven na ulici',povrch:'dlazba',ex:1.05};}
 const MISTNOSTI={
  divadlo:{n:'Tylovo divadlo',co:'Vejít do divadla',od:2001,v:osa(-258.8,-30.6,-20.75,13.7,-.4),o:osa(-258.8,-30.6,-20.75,5.6,2),deg:-20.75+90,cti:'tylovo-divadlo',vstup:[2.0,0],ven:'Ven z divadla',povrch:'trava',ex:1.12},
- kavarna:{n:'My Café',co:'Zajít na kafe',od:2012,v:osa(-148.76,-10.98,69.8,4.45,-1.0),o:osa(-148.76,-10.98,69.8,4.45,.3),deg:69.8+90,vstup:[2.7,.75],ven:'Ven na ulici',povrch:'dlazba',ex:1.05},
+ kavarna:{n:'My Café',co:'Zajít na kafe',od:2012,v:osa(-148.76,-10.98,69.8,4.45,-1.0),o:osa(-148.76,-10.98,69.8,4.45,.3),deg:69.8+90,vstup:[2.0,.30],pohled:[1,-.16],ven:'Ven na ulici',povrch:'dlazba',ex:1.05},
  bazen:{n:'Plavecký bazén',co:'Jít si zaplavat',od:2020,v:VCH.bazen,o:osa(-11,-326,-28.8,58,24),deg:-28.8,vstup:[6.6,8.35],pohled:[.35,-1],ulice:-28.8+90,ven:'Ven z bazénu',povrch:'dlazba',ex:.74},
  jogoteka:{n:'Jógotéka',co:'Vejít do Jógotéky',od:2018,v:[-222.36,92.95],o:osa(-227,92.4,-106,1.2,0),deg:-106,vstup:[1.25,.05],ulice:74,ven:'Ven na náměstí',d2:{v:VCH.joga,ulice:74,vstup:[6.6,-2.6],pohled:[-.25,1],ven:'Ven do průjezdu'},povrch:'trava',ex:1.0},
  strelnice:hosp('Na Střelnici',266.98,-126.36,65,1.3),orel:hosp('U Černého orla',-367.08,207.22,70,1.0),hrozen:hosp('U Zlatého hroznu',-492.47,275.45,59.1,.9),
@@ -13305,7 +13700,7 @@ async function mistnost(S,jm,{maly=false,adresa=jm+'/',obal=()=>{}}={}){const M=
  let s0=jm==='divadlo'?29:11;const rn=()=>(s0=(s0*16807)%2147483647)/2147483647,vyb=L=>L[Math.floor(rn()*L.length)],obs=new Set(),LI=[];
  if(jm==='divadlo'){const poc=maly?26:64;while(LI.length<poc){const i=Math.floor(rn()*J.sedy.length),[a,b,h,rd]=J.sedy[i],k=Math.round(b/.53)+8;if(obs.has(i)||k>=7&&k<=9||rd>9&&rn()<.6)continue;obs.add(i);LI.push({x:a,y:b,z:h+.03,po:4,a:smer(1,0),zena:rn()<.55});}
   LI.push({x:19.0,y:-1.5,z:.92,po:2,a:smer(-.6,.9),zena:1,her:1,f:0},{x:18.8,y:2.5,z:.92,po:2,a:smer(-.6,-.9),zena:0,her:1,f:2});}
- else{if(kaf)LI.push({x:4.6,y:-2.02,z:0,po:0,a:smer(0,1),zena:1,obs:1});const LH=LIDE_H[jm];if(LH)LI.push({x:LH.b[0],y:LH.b[1],z:0,po:0,a:smer(0,1),zena:jm!=='orel',obs:1,role:'vycep'});for(const i of kaf?[7,8,11]:LH?LH.s:[]){if(!J.sedy[i])continue;const [a,b,az]=J.sedy[i];obs.add(i);LI.push({x:a,y:b,z:-.03,po:4,a:smer(Math.cos(az),Math.sin(az)),zena:LH?i%3===2:i!==8,...(LH?{role:'host',uh:az,z:.03}:{})});}
+ else{if(kaf)LI.push({x:3.75,y:2.04,z:0,po:0,a:smer(0,-1),zena:1,obs:1});const LH=LIDE_H[jm];if(LH)LI.push({x:LH.b[0],y:LH.b[1],z:0,po:0,a:smer(0,1),zena:jm!=='orel',obs:1,role:'vycep'});for(const i of kaf?[7,8,11]:LH?LH.s:[]){if(!J.sedy[i])continue;const [a,b,az]=J.sedy[i];obs.add(i);LI.push({x:a,y:b,z:-.03,po:4,a:smer(Math.cos(az),Math.sin(az)),zena:LH?i%3===2:i!==8,...(LH?{role:'host',uh:az,z:.03}:{})});}
   if(LH){LI.push({x:LH.st[0],y:LH.st[1],z:0,po:9,a:smer(0,-1),zena:0,role:'stoj',deska:LH.st[2]},{x:LH.vy[0],y:LH.vy[1],z:0,po:10,a:smer(0,-1),zena:jm==='orel',obs:1,role:'cisnik'});}}
  const SP=postavy(S,{max:LI.length+1,seg:maly?6:9});SP.mesh.layers.set(2);SP.mesh.castShadow=SP.mesh.receiveShadow=false;obal(SP.mesh.material,4);
  const HER=jm==='divadlo'?postavy(S,{max:2,seg:maly?8:14}):null,HL=LI.filter(q=>q.her);if(HER){HER.mesh.layers.set(2);HER.mesh.castShadow=HER.mesh.receiveShadow=false;obal(HER.mesh.material,4);LI.splice(LI.length-HL.length);}
@@ -13340,12 +13735,12 @@ const KAFE=[['espresso','Espresso',.030,.034,0x2a140a],['cappuccino','Cappuccino
 function kafe({S,r,CH,HR_,ZVU,$,MALY,obal,titul,rada,setmi,DOTYK}){const {THREE,scene}=S,P=CH.P,RZ=rozhovor($),RN=rec(),RJ=rec(),H=(...L)=>pust(ZVU,HR_,...L);let t=0,hov=0,vk=-1,vd=-1,obj=false,sed=null,J=null,hud=null,nash=0,kolik=0;
  const text=k=>{const q=KAVA[k];return Array.isArray(q)?q[HR_.zena?1:0]:q;};
  // ---------- obsluha za pultem
- const BAR=[4.6,-2.02],F=clovek(S,{kdo:5,c1:0x23262b,c2:0x2b2f36,c3:0x4a2c18,MALY,obal});{const [x,y]=r.svet(...BAR);Object.assign(F.P,{x,y,z:r.Z0,yz:r.Z0,te:r.smer(0,1),sm:0});}
+ const BAR=[3.75,2.04],F=clovek(S,{kdo:5,c1:0x23262b,c2:0x2b2f36,c3:0x4a2c18,MALY,obal});{const [x,y]=r.svet(...BAR);Object.assign(F.P,{x,y,z:r.Z0,yz:r.Z0,te:r.smer(0,-1),sm:0});}
  // ---------- šálek, zákusek, vidlička
  const G=new THREE.Group();G.visible=false;scene.add(G);const m=c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide}),PO=m(0xf4f2ec),lat=(L,q)=>new THREE.Mesh(new THREE.LatheGeometry(L.map(([a,h])=>new THREE.Vector2(a,h)),28),q),salek=new THREE.Group(),kapka=new THREE.Mesh(new THREE.CircleGeometry(.90,24).rotateX(-Math.PI/2),m(0xffffff)),talir=lat([[0,.004],[.045,.004],[.075,.014],[.077,.011],[.045,0],[0,0]],PO),dort=new THREE.Group(),vid=new THREE.Group(),para=[];let KS=[];
  salek.add(lat([[0,0],[.6,0],[.62,.05],[.95,.55],[1,1],[.94,1],[.88,.55],[.55,.10],[0,.09]],PO));{const u=new THREE.Mesh(new THREE.TorusGeometry(.30,.07,8,16,Math.PI),PO);u.rotation.z=-Math.PI/2;u.position.set(.93,.55,0);salek.add(u,kapka);}
  dort.add(lat([[0,.005],[.066,.005],[.100,.016],[.102,.013],[.064,0],[0,0]],PO));
- {const ko=m(0xc9ccd0),b=(w,h,d,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),ko);q.position.set(x,y,z);vid.add(q);};b(.007,.003,.11,0,0,.055);b(.020,.0025,.020,0,0,-.008);for(let i=0;i<3;i++)b(.0035,.0022,.026,(i-1)*.0075,0,-.030);const s=new THREE.Mesh(new THREE.BoxGeometry(.018,.013,.018),m(0xd9a45a));s.position.set(0,.008,-.034);vid.add(s);vid.so=s;}
+ {const ko=m(0xc9ccd0),b=(w,h,d,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),ko);q.position.set(x,y,z);vid.add(q);};b(.0075,.003,.100,0,.0,.110);b(.0045,.003,.022,0,0,.052);b(.019,.0025,.016,0,0,.034);for(let i=0;i<3;i++)b(.0035,.0022,.030,(i-1)*.0072,0,.013);const s=new THREE.Mesh(new THREE.BoxGeometry(.018,.013,.018),m(0xd9a45a));s.position.set(0,.006,.010);vid.add(s);vid.so=s;}
  const pm=k=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},k:{value:k},s:{value:1}},vertexShader:'varying vec2 v;void main(){v=uv;vec4 p=modelViewMatrix*vec4(0.,0.,0.,1.);p.xy+=position.xy;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform float t,k,s;varying vec2 v;void main(){float x=v.x-.5+.10*sin(v.y*7.+t*1.7+k)*v.y,w=mix(.05,.20,v.y),a=smoothstep(w,0.,abs(x))*smoothstep(0.,.12,v.y)*smoothstep(1.,.35,v.y);gl_FragColor=vec4(vec3(.95),a*.20*s*(.7+.3*sin(t*1.3+k*2.)));}'});
  for(let i=0;i<2;i++){const q=new THREE.Mesh(new THREE.PlaneGeometry(.10,.22),pm(i*2.4));q.renderOrder=6;G.add(q);para.push(q);}G.add(salek,talir,dort,vid);
  const zapis=o=>o.traverse(q=>{q.layers.set(2);q.frustumCulled=false;q.userData.nekol=true;});zapis(G);
@@ -13361,7 +13756,7 @@ function kafe({S,r,CH,HR_,ZVU,$,MALY,obal,titul,rada,setmi,DOTYK}){const {THREE,
  function cinkni(g){const C=ZVU.C;if(!C)return;for(const [f,k] of[[2900,1],[4350,.6],[6100,.3]]){const o=C.createOscillator(),e=C.createGain(),q=C.currentTime;o.frequency.value=f*(.97+.06*Math.random());e.gain.setValueAtTime(.10*g*k,q);e.gain.exponentialRampToValueAtTime(.0003,q+.35);o.connect(e).connect(ZVU.ven);o.start(q);o.stop(q+.4);}}
  // ---------- rozhovor u pultu
  const ukaz=(h,L)=>RZ.ukaz('Obsluha za pultem','<p>'+h+'</p>',L.map((a,i)=>i===L.length-1?{t:a[0],tr:'pryc'}:a[0]),i=>L[i][1]());
- function pult(){hov=1;nash=0;const [u]=r.dovnitr(P.x,P.y),[x,y]=r.svet(mez(u,3.6,5.6),-.62),az=r.smer(0,-1);HR_.PH.michej(.35);CH.rezim('sed',{cilP:[x,y,r.Z0,az],vstan:konecH,akce:null,poza:()=>({...stoj(t),...gesta(t,RJ.krok(.016,mluvi()&&mluvci()==='hrac'),.4)})});Object.assign(P,pohledPultu(az));$('pesNavod').hidden=true;H(kolik?'kav-jeste':'kav-vitej',kolik?'kava-jeste':'kava-kafe');kafeL(kolik?KAV.jeste:KAV.vitej);}
+ function pult(){hov=1;nash=0;const [u]=r.dovnitr(P.x,P.y),[x,y]=r.svet(mez(u,3.45,4.1),.56),az=r.smer(0,1);HR_.PH.michej(.35);CH.rezim('sed',{cilP:[x,y,r.Z0,az],vstan:konecH,akce:null,poza:()=>({...stoj(t),...gesta(t,RJ.krok(.016,mluvi()&&mluvci()==='hrac'),.4)})});Object.assign(P,pohledPultu(az));$('pesNavod').hidden=true;H(kolik?'kav-jeste':'kav-vitej',kolik?'kava-jeste':'kava-kafe');kafeL(kolik?KAV.jeste:KAV.vitej);}
  function kafeL(h){ukaz(h,[...KAFE.map((q,i)=>[q[1],()=>{vk=i;cinkni(.3);H('kava-'+q[0],'kav-sladke');dortL(KAV.sladke);}]),['Poraďte mi',()=>{vk=1;H('kava-poradte','kav-porad');ukaz(KAV.porad,[['Dám na vás, cappuccino a medovník',()=>dej(0)],['Radši si vyberu',()=>kafeL(KAV.vitej)]]);}],['Nic, děkuju',()=>{H('kava-nash','kav-nash');nash=1;konecH();}]]);}
  function dortL(h){ukaz(h,[...DORT.map((q,i)=>[q[1],()=>dej(i)]),['Jenom kafe',()=>dej(-1)]]);}
  function dej(i){vd=i;obj=true;const k=i<0?'nic':DORT[i][0];cinkni(.4);H('kava-'+k,'kav-'+k,'kav-sedni');nash=1;konecH();titul(KAFE[vk][1]+(i<0?'':' a '+DORT[i][1].toLowerCase()),'Objednáno');rada('Sedni si k volnému <b>stolu</b>, donesou ti to.');}
@@ -13370,31 +13765,57 @@ function kafe({S,r,CH,HR_,ZVU,$,MALY,obal,titul,rada,setmi,DOTYK}){const {THREE,
  const volne=()=>{const [x,y]=r.dovnitr(P.x,P.y);let n=null,d0=1e9;r.SEDY.forEach((q,i)=>{if(r.obs.has(i))return;const d=Math.hypot(q[0]-x,q[1]-y);if(d<d0){d0=d;n=i;}});return d0<1.15?n:null;};
  function sedni(i){setmi(()=>{const [u,v,a]=r.SEDY[i],[x,y]=r.svet(u+.02*Math.cos(a),v),z=r.Z0,az=r.smer(Math.cos(a),Math.sin(a));let c=0;sed={i,u,v,a};HR_.PH.michej(.05);CH.rezim('sed',{cilP:[x,y,z,az],vstan,akce:()=>{const n=nab();if(n)delej(n[0]);},poza:(dt,sc)=>{c+=dt;return poza(c,dt,sc);}});const kz=r.smer(-Math.cos(a)*.62,Math.sign(v)*.78);Object.assign(P,{x,y,z,yz:z,te:az,sm:az,az:kz,az0:kz,el:9,el0:9,d0:2.0,d:2.0,dk:.6,niz:.42});
    if(obj)dones();else{titul('Nejdřív si objednej','U pultu');rada('Objednává se u <b>pultu</b>. Pohybem vstaneš.');}});}
- function dones(){const [,jm,rr,vv,b]=KAFE[vk];J={k:1,d:vd<0?0:1,nk:0,nd:0,p:0,co:0,sr:rr,sv:vv,vd,pk:0};salek.scale.set(rr,vv,rr);kapka.material.color.setHex(b);dort.visible=vd>=0;if(vd>=0)upec(vd);G.visible=true;obj=false;kolik++;cinkni(.5);titul(vd<0?'Na stole už se kouří':'Dobrou chuť',jm+(vd<0?'':' a '+DORT[vd][1].toLowerCase()));H('kav-nos','kava-dik');rada((DOTYK?'Tlačítko dole ':'<b>F</b> nebo <b>mezerník</b> ')+(vd<0?'je jeden doušek.':'střídá doušek a sousto.')+' Pohybem vstaneš.');}
- function vstan(){if(!sed)return;const {u,v,a}=sed;setmi(()=>{if(!sed)return;sed=null;G.visible=false;J=null;const [x,y]=r.svet(u-Math.cos(a)*.05,v+(v>0?-.75:.75));CH.rezim(null);Object.assign(P,{x,y,z:r.Z0,yz:r.Z0,d0:3.0,niz:0});});}
- const dech=c=>.012*Math.sin(c*1.3),ZED=[[.55,1.12,.10,-.15,.05,.5],[.62,1.10,.10,-.12,.05,.5]],USTA=[1.11,2.05,-.15,.81,-.60,-.31];
- function poza(c,dt,sc){let k=0,z=0;if(J&&J.p>0){J.p+=dt;const T=J.co?2.3:3.0;if(J.p>T)J.p=0;else{k=J.co?hl(.05,.75,J.p)*(1-hl(1.4,2.1,J.p)):hl(.05,.85,J.p)*(1-hl(2.0,2.8,J.p));z=J.co?0:hl(.9,1.2,J.p)*(1-hl(1.75,2.0,J.p));}}if(J)J.zved=k;
-  const e=RJ.krok(dt,mluvi()&&mluvci()==='hrac')*(1-k),g=gesta(c,e,.4,ZED),us=USTA.map((q,i)=>q+[.03,.05,0,0,0,0][i]*z);
-  return {u:(.46+.09)/sc-.905,f:.02,nak:.06+dech(c)-.05*z,hn:.06*(1-k)-.06*k-.10*z+g.hn,hr:g.hr,hy:(1-k)*.35*Math.sin(c*.27)*(1-e)+g.hy,nohy:[[-.13,0,.36,-7],[.13,0,.40,9]],ruce:[g.ruce[0],g.ruce[1].map((q,i)=>mix(q,us[i],k))]};}
- const V3=new THREE.Vector3();
+ function dones(){const [,jm,rr,vv,b]=KAFE[vk];J={k:1,d:vd<0?0:1,nk:0,nd:0,p:0,co:0,sr:rr,sv:vv,vd,pk:0};KLIC=null;salek.scale.set(rr,vv,rr);kapka.material.color.setHex(b);dort.visible=vd>=0;if(vd>=0)upec(vd);G.visible=true;obj=false;kolik++;cinkni(.5);titul(vd<0?'Na stole už se kouří':'Dobrou chuť',jm+(vd<0?'':' a '+DORT[vd][1].toLowerCase()));H('kav-nos','kava-dik');rada((DOTYK?'Tlačítko dole ':'<b>F</b> nebo <b>mezerník</b> ')+(vd<0?'je jeden doušek.':'střídá doušek a sousto.')+' Pohybem vstaneš.');}
+ function vstan(){if(!sed)return;const {u,v,a}=sed;setmi(()=>{if(!sed)return;sed=null;G.visible=false;J=null;KLIC=null;P.usta=0;const [x,y]=r.svet(u-Math.cos(a)*.05,v+(v>0?-.75:.75));CH.rezim(null);Object.assign(P,{x,y,z:r.Z0,yz:r.Z0,d0:3.0,niz:0});});}
+ const dech=c=>.012*Math.sin(c*1.3),ZED=[[.55,1.12,.10,-.15,.05,.5],[.62,1.10,.10,-.12,.05,.5]];
+ // ---------- ruka k cíli: úhly paže se dopočítají tak, aby dlaň došla přesně tam, kde leží vidlička, sousto nebo ucho šálku
+ const D3=new THREE.Vector3(),C3=new THREE.Vector3(),PLOCHA=.752,TAL=[.37,-.03],SAL=[.38,.24],KLID=[.33,.13],SM={dort:[.52,-.38,-.77],pusa:[-.74,-.50,.20],klid:[.86,-.42,-.10]};let KLIC=null;
+ const telo=(k,c,sc)=>({u:(.46+.09)/sc-.905,f:.02,nak:.06+.16*k+dech(c),hn:.05+.05*k,hr:0,hy:0});
+ const usta=o=>o.set(0,1.588,-.100).applyMatrix4(HR_.PH.B[2]);
+ // bod u stolu [dopředu, vpravo, výška nad deskou] vůči postavě
+ const bod=(f,b,h,o)=>{const {u,v,a}=sed,c=Math.cos(a),s=Math.sin(a),[x,y]=r.svet(u+f*c+b*s,v+f*s-b*c);return o.set(x-P.x,PLOCHA+h,-(y-P.y));};
+ const osy=(q,o)=>{const l=P.te*RAD,c=Math.cos(l),s=Math.sin(l);return o.set(q[1]*c+q[0]*s,q[2],q[1]*s-q[0]*c).normalize();};
+ function dosah(q,cil,z){HR_.PH.trup(P,q,SC);let p=[...z],e=1e9,kr=.35;const chyba=p=>{HR_.PH.ruka(1,p,D3);return D3.distanceToSquared(cil)+.0006*p.reduce((a,x,i)=>a+(i<4?(x-z[i])**2:0),0);};e=chyba(p);while(kr>.004){let l=0;for(let i=0;i<4;i++)for(const s of[1,-1]){const n=[...p];n[i]+=s*kr;if(i===1&&(n[1]<.05||n[1]>2.35))continue;const x=chyba(n);if(x<e){e=x;p=n;l=1;}}if(!l)kr*=.6;}return p;}
+ let SC=1;
+ // klíčové polohy pravé ruky: klid u talířku, zapíchnutí do dortu, nabrání, pusa; u šálku ucho a pusa
+ function nachystej(sc){SC=sc;const c=new THREE.Vector3(),d=new THREE.Vector3(),T=(k,cil,smer,z)=>{osy(smer,d);cil.addScaledVector(d,-.135);return dosah(telo(k,0,sc),cil,z);},z=[.62,1.10,.10,-.12,.05,.5],K={};
+  K.klid=T(0,bod(KLID[0],KLID[1],.008,c),SM.klid,z);K.nad=T(.45,bod(TAL[0],TAL[1]+.01,.12,c),SM.dort,K.klid);K.rez=T(.6,bod(TAL[0]-.012,TAL[1]+.006,.022,c),SM.dort,K.nad);K.nab=T(.5,bod(TAL[0]-.03,TAL[1]+.02,.10,c),SM.dort,K.rez);
+  HR_.PH.trup(P,telo(1,0,sc),sc);usta(c);K.pusa=T(1,c.clone(),SM.pusa,[1.2,1.9,.05,.3,-.2,-.1]);
+  c.copy(bod(SAL[0]-.0,SAL[1]+.055,.045,c));K.ucho=dosah(telo(.25,0,sc),c,K.klid);HR_.PH.trup(P,telo(.35,0,sc),sc);usta(c);osy([.055,.075,-.055],d);c.addScaledVector(d,.068);K.lok=dosah(telo(.35,0,sc),c,[1.15,1.95,.05,.3,-.3,-.2]);KLIC=K;}
+ const DRAHA={sousto:[[0,'klid',0],[.42,'nad',.45],[.72,'rez',.6],[.98,'nab',.5],[1.75,'pusa',1],[2.02,'pusa',1],[2.62,'klid',.1],[4.1,'klid',0]],lok:[[0,'klid',0],[.45,'ucho',.25],[.62,'ucho',.25],[1.35,'lok',.35],[2.25,'lok',.35],[2.95,'ucho',.2],[3.15,'ucho',.2],[3.6,'klid',0]]};
+ function naDraze(D,p){let i=1;while(i<D.length-1&&p>D[i][0])i++;const [a,A,x]=D[i-1],[b,B,y]=D[i],t=hl(a,b,p);return {ruka:KLIC[A].map((q,j)=>mix(q,KLIC[B][j],t)),lean:mix(x,y,t)};}
+ const TS=4.1,TL=3.6;
+ function poza(c,dt,sc){if(J&&!KLIC)nachystej(sc);let k=0,p=0;if(J&&J.p>0){J.p+=dt;if(J.p>(J.co?TS:TL)){J.p=0;P.usta=0;}else p=J.p;}
+  const mlu=mluvi()&&mluvci()==='hrac',e=RJ.krok(dt,mlu)*(p?0:1),g=gesta(c,e,.4,ZED),S_=J&&KLIC?naDraze(DRAHA[p&&!J.co?'lok':'sousto'],p):null,w=S_?S_.lean:0,q=telo(w,c,sc);
+  // žvýkání po soustu, polknutí po doušku, pusa se otevře, jen když je sousto u ní
+  const zv=p&&J.co?hl(2.05,2.3,p)*(1-hl(3.6,4.0,p)):0,cv=Math.sin((p-2.05)*8.4);if(J)P.usta=p?J.co?.95*hl(1.35,1.65,p)*(1-hl(1.84,2.0,p))+zv*(.16+.16*cv):.30*hl(1.15,1.4,p)*(1-hl(2.1,2.3,p)):0;
+  const zak=p&&!J.co?hl(1.35,1.7,p)*(1-hl(2.0,2.4,p)):0,kouk=p?0:1;q.nak-=.05*zak;q.hn+=(p&&J.co?.16*hl(.1,.4,p)*(1-hl(1.1,1.6,p)):0)-.24*zak+.012*zv*cv+g.hn*kouk;q.hr=g.hr+.03*zv*Math.sin((p-2)*4.2);q.hy=kouk*(.30*Math.sin(c*.27)*(1-e)+g.hy)+.10*zv;
+  const L=[.52+.10*w,1.02,.06,-.30,.05,.6];
+  return {...q,nohy:[[-.13,0,.36,-7],[.13,0,.40,9]],ruce:[J&&p?L:g.ruce[0].map((x,i)=>J?mix(L[i],x,e):x),S_?S_.ruka.map((x,i)=>mix(x,g.ruce[1][i],e)):g.ruce[1]]};}
+ const V3=new THREE.Vector3(),W3=new THREE.Vector3(),Q4=new THREE.Quaternion(),Q5=new THREE.Quaternion(),OZ=new THREE.Vector3(0,0,1);
  // při závěrečné chvále se kamera přiblíží k obličeji, dvě vteřiny, potom ji zase řídí hráč
- function stul(dt){if(!G.visible||!J||!sed)return;if(J.kam&&J.kam.t<2.2){J.kam.t+=dt;const e=1-Math.exp(-dt*2.6);P.az0+=(((J.kam.az-P.az0)%360+540)%360-180)*e;P.d0+=(1.3-P.d0)*e;P.niz+=(.60-P.niz)*e;P.el0+=(3-P.el0)*e;}const {u,v,a}=sed,c=Math.cos(a),s=Math.sin(a),misto=(f,b)=>r.svet(u+f*c+b*s,v+f*s-b*c),[x,y]=misto(.40,.13),z=r.Z0+.752,k=J.zved||0,[dx,dy]=misto(.42,-.09);talir.position.set(x,z,-y);dort.position.set(dx,z,-dy);dort.rotation.y=-(P.te+200)*RAD;
-  V3.set(.225,.80,-.075).applyMatrix4(HR_.PH.B[16]);const la=P.te*RAD,hx=P.x+V3.x-.055*Math.cos(la)-.01*Math.sin(la),hy=P.y-V3.z+.055*Math.sin(la)-.01*Math.cos(la),hz=P.yz+V3.y,w=J.co?0:hl(.12,.45,k),X=mix(x,hx,w),Y=mix(y,hy,w),Z=mix(z+.012,hz-J.sv*.55,w),nakl=!J.co&&J.p>.9&&J.p<2?Math.sin(hl(.9,2,J.p)*Math.PI)*.75:0;salek.position.set(X,Z,-Y);salek.rotation.set(nakl,-la,0,'YXZ');
-  if(!J.co&&J.p>1.5&&!J.vy){J.vy=1;J.k=Math.max(0,J.k-.25);J.nk++;cinkni(.12);const dop=J.k<.05;titul(dop?'Dopito':'Mňam',J.nk+'. doušek');if(dop)chval('k');else if(J.nk===1)H('kava-lok');}
-  if(!J.co&&J.p>2.55&&!J.ci){J.ci=1;cinkni(.35);}
-  vid.visible=J.vd>=0;if(J.co&&J.p>0){vid.position.set(P.x+V3.x-.045*Math.cos(la),P.yz+V3.y+.015,-(P.y-V3.z+.045*Math.sin(la)));vid.rotation.set(.35-.5*k,-la+Math.PI*.10,0,'YXZ');vid.so.visible=J.p<1.05;if(J.p>1.05&&!J.vy){J.vy=1;J.nd++;J.d=Math.max(0,1-J.nd/SOUST);const sn=J.d<.05;titul(sn?'Snědeno':'Dobrota',J.nd+'. sousto');if(sn)chval('d');else if(J.nd===1)H('kava-sousto');}}
-  else if(vid.visible){const [vx,vy]=misto(.40,-.235);vid.position.set(vx,z+.004,-vy);vid.rotation.set(0,-la,0,'YXZ');vid.so.visible=false;}
-  KS.forEach((q,i)=>q.visible=i>=J.nd+(J.co&&J.p>.12&&!J.vy?1:0));
-  kapka.visible=J.k>.03;{const h=.12+.74*J.k;kapka.position.y=h;kapka.scale.setScalar(.66+.36*h);}para.forEach((q,i)=>{q.position.set(X+.008*(i?1:-1),Z+J.sv+.10,-Y);q.material.uniforms.t.value=t;q.material.uniforms.s.value=J.k*(1-w*.6);});}
+ function stul(dt){if(!G.visible||!J||!sed)return;if(J.kam&&J.kam.t<2.2){J.kam.t+=dt;const e=1-Math.exp(-dt*2.6);P.az0+=(((J.kam.az-P.az0)%360+540)%360-180)*e;P.d0+=(1.3-P.d0)*e;P.niz+=(.60-P.niz)*e;P.el0+=(3-P.el0)*e;}const z=r.Z0+PLOCHA,la=P.te*RAD,p=J.p,doS=(o,l)=>l.set(P.x+o.x,P.yz+o.y,-P.y+o.z),dl=V3.set(.244,.79,-.014).applyMatrix4(HR_.PH.B[16]);
+  // šálek stojí na podšálku, v ruce drží za ucho a u pusy se nakloní
+  bod(SAL[0],SAL[1],0,W3);talir.position.set(P.x+W3.x,z,-P.y+W3.z);const X0=P.x+W3.x,Y0=z+.012,Z0_=-P.y+W3.z,w=!J.co&&p?hl(.50,.66,p)*(1-hl(2.92,3.08,p)):0;osy([.02,-.055,0],C3);const hx=P.x+dl.x+C3.x*.055,hz=-P.y+dl.z+C3.z*.055,hy=P.yz+dl.y-.045,nakl=!J.co&&p?hl(1.35,1.65,p)*(1-hl(2.05,2.35,p))*mix(.35,.85,1-J.k):0,X=mix(X0,hx,w),Y=mix(Y0,Math.max(Y0,hy),w),Z=mix(Z0_,hz,w);salek.position.set(X,Y,Z);salek.rotation.set(nakl,-la,0,'YXZ');
+  bod(TAL[0],TAL[1],0,W3);dort.position.set(P.x+W3.x,z,-P.y+W3.z);dort.rotation.y=-la+Math.PI;
+  if(!J.co&&p>1.75&&!J.vy){J.vy=1;J.k=Math.max(0,J.k-.25);J.nk++;const dop=J.k<.05;titul(dop?'Dopito':'Mňam',J.nk+'. doušek');if(dop)chval('k');else if(J.nk===1)H('kava-lok');}
+  if(!J.co&&p>3.0&&!J.ci){J.ci=1;cinkni(.35);}
+  vid.visible=J.vd>=0;if(vid.visible){// vidlička jde z dlaně přes prsty; mezi sousty leží na kraji talířku
+   const k=J.co&&p?hl(.0,.12,p)*(1-hl(2.55,2.75,p)):0,a=hl(.05,.42,p),b=hl(1.0,1.7,p),m=i=>mix(mix(SM.klid[i],SM.dort[i],a),SM.pusa[i],b),n=hl(2.05,2.6,p);osy([0,1,2].map(i=>J.co&&p?mix(m(i),SM.klid[i],n):SM.klid[i]),C3);Q4.setFromUnitVectors(OZ,C3.negate());
+   bod(TAL[0]+.035,TAL[1]+.074,.022,W3);osy([1,-.18,-.02],D3);Q5.setFromUnitVectors(OZ,D3.negate());vid.quaternion.copy(Q5).slerp(Q4,k);W3.set(P.x+W3.x,P.yz+W3.y,-P.y+W3.z);doS(dl,D3).addScaledVector(C3,-.135);vid.position.lerpVectors(W3,D3,k);vid.so.visible=!!(J.co&&p>.80&&p<1.86);
+   if(J.co&&p>.70&&!J.ci){J.ci=1;cinkni(.14);}
+   if(J.co&&p>1.86&&!J.vy){J.vy=1;J.nd++;J.d=Math.max(0,1-J.nd/SOUST);const sn=J.d<.05;titul(sn?'Snědeno':'Dobrota',J.nd+'. sousto');if(sn)chval('d');else if(J.nd===1)setTimeout(()=>J&&H('kava-sousto'),1700);}}
+  KS.forEach((q,i)=>q.visible=i>=J.nd+(J.co&&J.p>.80&&!J.vy?1:0));
+  kapka.visible=J.k>.03;{const h=.12+.74*J.k;kapka.position.y=h;kapka.scale.setScalar(.66+.36*h);}para.forEach((q,i)=>{q.position.set(X+.008*(i?1:-1),Y+J.sv+.10,Z);q.material.uniforms.t.value=t;q.material.uniforms.s.value=J.k*(1-w*.6);});}
  // chvála: až je všechno pryč, pochválí se obojí, obsluha odpoví od pultu
  function chval(co){const vse=J.k<.05&&(J.vd<0||J.d<.05),n=kolik%2?1:2;if(vse&&sed){const c=Math.cos(sed.a);J.kam={t:0,az:r.smer(-c*.93,Math.sign(sed.v)*.36)};}if(co==='k'){const k=J.vd>=0&&vse?'oboji':'kafe'+n;setTimeout(()=>J&&H('kava-'+k,vse?'kav-radost':null),900);if(vse)titul(text(k),KAFE[vk][1]+' je vypité');}
   else{const k=vse?'oboji':'dort'+n;setTimeout(()=>J&&H('kava-'+k,vse?'kav-radost':null),900);if(vse)titul(text(k),'Všechno snědeno');}if(vse)rada('Pohybem vstaneš. U <b>pultu</b> si můžeš dát ještě něco.');}
  const nab=()=>{if(hov)return null;if(sed){if(!J)return ['vstan','Vstát'];if(J.p>0)return null;const a=J.k>.05,b=J.vd>=0&&J.d>.05;return !a&&!b?['vstan','Vstát']:a&&(!b||J.nk<=J.nd)?['napij','Napít se']:['kousni','Vzít si sousto'];}
-  const [x,y]=r.dovnitr(P.x,P.y);if(!obj&&x>2.2&&x<7.4&&y>-1.2&&y<-.1)return ['pult',kolik?'Objednat si ještě něco':'Objednat u pultu'];const i=volne();return i!==null?['stul',obj?'Sednout si, už to nesou':'Sednout si ke stolu',i]:null;};
+  const [x,y]=r.dovnitr(P.x,P.y);if(!obj&&x>3&&x<8.7&&y>.1&&y<1.0)return ['pult',kolik?'Objednat si ještě něco':'Objednat u pultu'];const i=volne();return i!==null?['stul',obj?'Sednout si, už to nesou':'Sednout si ke stolu',i]:null;};
  function delej(k,q){if(k==='pult')pult();else if(k==='stul')sedni(q??volne());else if(k==='vstan')vstan();else if((k==='napij'||k==='kousni')&&J&&!(J.p>0)){J.co=k==='kousni'?1:0;J.p=.001;J.vy=J.ci=0;}else return false;return true;}
  return {den:.30,ex:1.05,odev:0,uvod:['Co si dáš dobrého?',r.M.n],napoveda:'U <b>pultu</b> si objednáš kafe a zákusek, u <b>stolu</b> ti to donesou.',
-  ven:()=>{const [x,y]=r.dovnitr(P.x,P.y);return x<1.15&&Math.abs(y-.55)<1.2;},nabidka:nab,udelej:delej,
-  zacni(){kolik=0;obj=false;vk=vd=-1;if(ZVU.C)hud=pianko(ZVU.C,ZVU.ven);},konec(){if(hov)konecH();RZ.zavri();if(hud)hud.konec();hud=null;sed=J=null;G.visible=false;if(!(kolik&&mluvi()))ticho();F.skryj();},get stav(){return {hov,vk,vd,obj,J,kolik};},_dej:dej,_sedni:sedni,F,
+  ven:()=>{const [x,y]=r.dovnitr(P.x,P.y);return x<1.25&&Math.abs(y-2.05)<1.05;},nabidka:nab,udelej:delej,
+  zacni(){kolik=0;obj=false;vk=vd=-1;if(ZVU.C)hud=pianko(ZVU.C,ZVU.ven);},konec(){if(hov)konecH();RZ.zavri();if(hud)hud.konec();hud=null;P.usta=0;KLIC=null;sed=J=null;G.visible=false;if(!(kolik&&mluvi()))ticho();F.skryj();},get stav(){return {hov,vk,vd,obj,J,kolik};},_dej:dej,_sedni:sedni,F,
   krok(dt){t+=dt;if(hov&&P.rezim!=='sed'){hov=0;ticho();RZ.zavri();}const m=mluvi()&&mluvci()==='jiny',e=RN.krok(dt,m),q=F.P,d=((r.smer(...(([u,v])=>[u-BAR[0],v-BAR[1]])(r.dovnitr(P.x,P.y)))-q.te+540)%360+360)%360-180;q.te+=d*(1-Math.exp(-dt*2.2));
    F.poza(dt,{...stoj(t+2),...gesta(t,e,.31,[[.40,1.02,.10,-.12,.05,.4],[.40,1.02,.10,-.12,.05,.4]])});F.PO.pusa(pusa('jiny'));stul(dt);}};}
 
