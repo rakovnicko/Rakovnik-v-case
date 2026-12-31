@@ -12769,18 +12769,19 @@ function platba(p){const K=[...$(p+'K').children],P=$(p+'Qr').lastElementChild,v
    $(p+'Qr').setAttribute('aria-label',+k?`QR kód pro platbu ${k} Kč`:'QR kód pro platbu, částku zadáte sami');$(p+'C').textContent=+k?`${k} Kč`:'Vlastní částka';$(p+'T').textContent=+k?'Kód načtete v aplikaci své banky.':'Kód načtete v aplikaci své banky a částku doplníte.';};
   K.forEach((b,i)=>{b.onclick=()=>{vyber(b);$(p+'Qr').parentNode.scrollIntoView({block:'nearest'});};b.onkeydown=e=>{const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!s)return;e.preventDefault();e.stopPropagation();const n=K[(i+s+4)%4];vyber(n);n.focus();};});vyber(K[1]);}
 function podpora({pamet,volno,uvolni,odber,dotyk,rok,snimek}){
- const D=$('pom'),R=$('pomO'),F=$('pomF'),M=$('pomMail'),S=$('pomS'),H=$('pomHlas'),I=$('pomIg');let foto=null,vratF=null,bezi=false,byl=pamet.cti('rvc-podpora')!==null,naposled=-1e9;
+ const D=$('pom'),R=$('pomO'),F=$('pomF'),M=$('pomMail'),S=$('pomS'),H=$('pomHlas'),I=$('pomIg');let foto=null,vratF=null,bezi=false,byl=pamet.cti('rvc-podpora')!==null,naposled=-1e9;let vRamu=false;try{vRamu=self!==top;}catch{vRamu=true;}
  $('pomFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(ADRESA);platba('pom');
  // obrázek na Instagram: pohled, který má hráč právě před sebou, s názvem a adresou hry
  async function obrazek(){const c=snimek(),n=document.createElement('canvas'),X=1080,Y=1350,v=1090,g=n.getContext('2d'),q=Math.max(X/c.width,v/c.height),w=X/q,h=v/q;n.width=X;n.height=Y;g.drawImage(c,(c.width-w)/2,(c.height-h)/2,w,h,0,0,X,v);
   g.fillStyle='#18202e';g.fillRect(0,v,X,Y-v);g.textBaseline='alphabetic';const r=String(rok());g.fillStyle='#fff';g.font='600 76px Literata,Georgia,serif';g.fillText('Rakovník v čase',56,v+104);g.textAlign='right';g.fillStyle='#f0b98a';g.fillText(r,X-56,v+104);g.textAlign='left';
   g.fillStyle='#d5dae3';g.font='500 34px "Avenir Next","Segoe UI",Roboto,sans-serif';g.fillText('Projdi si město od roku 1119 do dneška.',56,v+162);g.fillStyle='#fff';g.font='700 34px "Avenir Next","Segoe UI",Roboto,sans-serif';g.fillText(ADRESA.slice(8,-1),56,v+214);
   const b=await new Promise(o=>n.toBlob(o,'image/jpeg',.9));return new File([b],'Rakovnik-v-case-'+r+'.jpg',{type:'image/jpeg'});}
- const rekni=(t,o)=>{I.textContent=t;if(o){const a=document.createElement('a');a.href='https://www.instagram.com/';a.target='_blank';a.rel='noopener';a.textContent='Otevřít Instagram';I.append(' ',a);}};
+ const rekni=(t,o)=>{I.textContent=t;if(o){const a=document.createElement('a');a.href=o[0];a.target='_blank';a.rel='noopener';a.textContent=o[1];I.append(' ',a);}};
  $('pomInsta').onclick=async()=>{const f=foto;if(!f)return rekni('Obrázek se ještě chystá, zkuste to za chvilku.');
   if(dotyk&&navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  if(vRamu)return rekni('Obrázek se dá uložit jen ve',[ADRESA+'#podpora','veřejné verzi hry']); // rámec na claude.ai stahování nepouští
   const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);
-  let k=false;try{await navigator.clipboard.writeText(ADRESA);k=true;}catch{}rekni(k?'Obrázek ze hry se stahuje a adresa je zkopírovaná. Přidejte je na Instagramu do příspěvku nebo příběhu.':'Obrázek ze hry se stahuje, adresa hry je na něm. Přidejte ho na Instagramu do příspěvku nebo příběhu.',true);};
+  let k=false;try{await navigator.clipboard.writeText(ADRESA);k=true;}catch{}rekni(k?'Obrázek ze hry se stahuje a adresa je zkopírovaná. Přidejte je na Instagramu do příspěvku nebo příběhu.':'Obrázek ze hry se stahuje, adresa hry je na něm. Přidejte ho na Instagramu do příspěvku nebo příběhu.',['https://www.instagram.com/','Otevřít Instagram']);};
  const novinky=()=>{const m=odber.odebira,z=odber.zapnuto;F.hidden=m||!z;$('pomJinde').hidden=m||z;$('pomMa').hidden=!m;};
  function otevri(){if(!D.hidden)return;uvolni();vratF=document.activeElement;foto=null;obrazek().then(f=>{foto=f;}).catch(()=>{});I.textContent='';H.textContent='';S.checked=false;novinky();D.hidden=false;R.scrollTop=0;document.body.classList.add('pise');$('pomO').focus({preventScroll:true});}
  function zavri(){if(bezi)return;D.hidden=true;document.body.classList.remove('pise');odber.odloz();if(vratF&&vratF.focus)vratF.focus({preventScroll:true});}
