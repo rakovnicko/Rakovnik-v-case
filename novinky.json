@@ -1,6 +1,20 @@
 [
  {
   "dne": "2026-12-31",
+  "cas": "13:00",
+  "nazev": "Postavy mluví, lepší ovládání na mobilu a nová adresa",
+  "body": [
+   "Nová adresa: rakovnikvcase.cz. Úvodní stránka je na /uvod, hra na /hra a mapa na /mapa. Rozehraný postup se ze staré adresy převede sám.",
+   "Lidé v misích mluví. Každá postava má vlastní hlas a odpovědi slyšíš hlasem svojí postavy.",
+   "Hospodští Na Střelnici, u Černého orla a u Zlatého hroznu mají taky vlastní hlas.",
+   "Na mobilu je kolo na chození napevno vlevo dole a běh je o 15 procent rychlejší. Nabídka počasí je výš a zavře se křížkem nebo klepnutím mimo.",
+   "Podrž posuvník na časové ose a ukáže se rok. Pak se dá posouvat po jednotlivých letech.",
+   "S lidmi na ulici se dá mluvit znovu, dokud se nezeptáš na všechno.",
+   "Na úvodní stránce hraje hudba a z mapy i ze hry se na ni vrátíš tlačítkem Úvod. Postavu si na začátku vybíráš v dnešním oblečení."
+  ]
+ },
+ {
+  "dne": "2026-12-31",
   "cas": "11:30",
   "nazev": "Mise podle vašich připomínek a nová Vysoká ulice",
   "body": [
