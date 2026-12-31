@@ -1,6 +1,16 @@
 [
  {
   "dne": "2026-12-31",
+  "cas": "07:31",
+  "nazev": "Jak hru podpořit",
+  "body": [
+   "Po 15 minutách hraní se jednou ukáže okno s prosbou o podporu. Hru z něj jde sdílet na Facebooku a Instagramu, přispět přes QR kód nebo si zapnout novinky e-mailem.",
+   "Na Instagram hra připraví obrázek místa, kde právě jste, s letopočtem a adresou hry.",
+   "Okno se zavírá křížkem. Přispět nebo si zapnout novinky se dá i kdykoliv později, pod otazníkem v části Podpořit projekt."
+  ]
+ },
+ {
+  "dne": "2026-12-31",
   "cas": "02:00",
   "nazev": "Deset míst podle vašich připomínek",
   "body": [
