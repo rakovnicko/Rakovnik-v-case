@@ -1,6 +1,20 @@
 [
  {
   "dne": "2026-12-31",
+  "cas": "11:30",
+  "nazev": "Mise podle vašich připomínek a nová Vysoká ulice",
+  "body": [
+   "Písmena ani listy se už nesbírají. Po misi se ukáže okno, že je splněná, s odměnou a tlačítkem Zahrát znovu.",
+   "První čtyři mise jsou předělané. Klepe se u opravdových dveří, lidé vyjdou a promluví, na ulici je panika a ke každé misi hraje hudba.",
+   "Zábrany, nástroje i arch s podpisy teď postava nese v rukou a při chůzi se hýbou. Na plese si při tanci i popovídáte.",
+   "Vysoká ulice je vymodelovaná dům po domu: krámky, cedule, výlohy, dům s průjezdem i oranžová hala. Na náměstí přibyly obchodní pasáž, cestovní agentura, papírnictví, knihkupectví a nárožní dům čp. 81.",
+   "Dům čp. 54 na Husově náměstí má v každé době jiný obchod, od smíšeného zboží až po optiku.",
+   "V 19. století jezdí městem koňské povozy a klapot je slyšet, jen když jedou kolem. Chodci se vám vyhnou.",
+   "Letopočet je vidět pořád vlevo nahoře a bubliny s úkoly se zavírají křížkem, kliknutím mimo nebo klávesou Esc."
+  ]
+ },
+ {
+  "dne": "2026-12-31",
   "cas": "07:31",
   "nazev": "Jak hru podpořit",
   "body": [
